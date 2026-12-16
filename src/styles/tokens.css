@@ -1,0 +1,23 @@
+:root {
+  /* 배경 */
+  --color-bg: #FDFCF8;
+  --color-bg-sub: #F3F0E9;
+
+  /* 텍스트 */
+  --color-text: #20331D;          /* 기본 (짙은 초록) */
+  --color-text-inverse: #FDFCF8;  /* 어두운 배경 위 */
+  --color-text-soft: #3A332C;     /* TODO(확인 필요): 갈색/덜 쨍한 검정 — 임시값 */
+
+  /* 보조 (초록·아이보리·우드 계열, 추후 확정) */
+  --color-accent-green: initial;
+  --color-accent-ivory: initial;
+  --color-accent-wood: initial;
+
+  /* 폰트 */
+  --font-title: 'NostalgicGukhanbakOchungiWriterKim', serif;
+  --font-body: 'Presentation', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+
+  /* 레이아웃: PC/태블릿에서도 폰 비율 유지 */
+  --frame-ratio: 9 / 19.5;
+  --page-padding: 20px;
+}

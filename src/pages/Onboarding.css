@@ -1,0 +1,196 @@
+/*
+  사진 원본: 1125 × 2000
+  문:     x 378~808, y 447~1690  → left 33.6%, top 22.35%, w 38.2%, h 62.15%
+  손잡이: 중심 (787, 1078)      → left 69.96%, top 53.9%
+*/
+.onboarding {
+  --fade: 800ms;
+  --open: 1400ms;
+  --ratio: 0.5625;               /* 1125 / 2000 */
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--color-bg-sub);
+}
+
+/* ── 사진: cover 방식이지만 좌표 기준을 유지하기 위해 박스 자체를 키움 ── */
+.onboarding__scene {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, 100cqh * var(--ratio));
+  height: max(100cqh, 100cqw / var(--ratio));
+  transform: translate(-50%, -50%) scale(1);
+  transform-origin: 52.7% 55%;    /* 문 중심 */
+  transition: transform var(--open) cubic-bezier(0.55, 0, 0.3, 1);
+}
+
+.onboarding__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+}
+
+.onboarding__img--open {
+  opacity: 0;
+  transition: opacity 600ms ease;
+}
+
+/* ── 문 탭 영역 ── */
+.onboarding__door {
+  position: absolute;
+  left: 33.6%;
+  top: 22.35%;
+  width: 38.2%;
+  height: 62.15%;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.onboarding__door:disabled { cursor: default; }
+.onboarding__door:focus-visible { outline: 2px solid var(--color-text); outline-offset: 4px; }
+
+/* ── 손잡이 반짝임 ── */
+.onboarding__glow {
+  position: absolute;
+  left: 69.96%;
+  top: 53.9%;
+  width: 16%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(255, 244, 210, 0.95) 0%,
+    rgba(255, 226, 160, 0.45) 30%,
+    rgba(255, 226, 160, 0) 65%);
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.onboarding__glow::after {             /* 작은 별 반짝임 */
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  width: 26%;
+  aspect-ratio: 1;
+  background: #fffaf0;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  transform: translate(-50%, -50%) scale(0);
+}
+
+/* ── 오버레이: 전체 반투명 + 하단 그라데이션 ── */
+.onboarding__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom,
+    rgba(243, 240, 233, 0.35) 0%,
+    rgba(243, 240, 233, 0.45) 55%,
+    rgba(243, 240, 233, 0.9) 85%,
+    rgb(243, 240, 233) 100%);
+  opacity: 0;
+  transition: opacity var(--fade) ease;
+  pointer-events: none;
+}
+
+/* ── 타이틀 ── */
+.onboarding__titles {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 42%;
+  text-align: center;
+  color: var(--color-text);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--fade) ease, transform var(--fade) ease;
+  pointer-events: none;
+}
+.onboarding__title {
+  font-size: 11cqw;
+  line-height: 1.2;
+}
+.onboarding__subtitle {
+  margin-top: 6cqw;
+  font-size: 4.6cqw;
+  line-height: 1.6;
+  letter-spacing: 0.2em;
+}
+
+/* ── 안내 문구 ── */
+.onboarding__guide {
+  position: absolute;
+  left: 50%;
+  bottom: calc(9% + env(safe-area-inset-bottom));
+  transform: translate(-50%, 6px);
+  padding: 0.6em 1.4em;
+  border-radius: 999px;
+  background: rgba(253, 252, 248, 0.85);
+  color: var(--color-text);
+  font-size: 4cqw;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 600ms ease, transform 600ms ease;
+  pointer-events: none;
+}
+
+/* ── 페이지 전환용 페이드 ── */
+.onboarding__fade {
+  position: absolute;
+  inset: 0;
+  background: var(--color-bg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ================= 단계별 상태 ================= */
+.is-intro .onboarding__overlay { opacity: 1; }
+.is-intro .onboarding__titles { opacity: 1; transform: none; }
+
+.is-prompt .onboarding__glow {
+  animation: glow-pulse 1.8s ease-in-out infinite;
+}
+.is-prompt .onboarding__glow::after {
+  animation: twinkle 1.8s ease-in-out infinite;
+}
+.is-prompt .onboarding__guide {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  animation: guide-float 2.4s ease-in-out 600ms infinite;
+}
+
+.is-opening .onboarding__scene { transform: translate(-50%, -50%) scale(1.15); }
+.is-opening .onboarding__img--open { opacity: 1; }
+.is-opening .onboarding__fade {
+  animation: fade-out-to-page 500ms ease calc(var(--open) - 500ms) forwards;
+}
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.2; }
+  50%      { opacity: 1; }
+}
+@keyframes twinkle {
+  0%, 30%, 100% { transform: translate(-50%, -50%) scale(0) rotate(0deg); }
+  50%           { transform: translate(-50%, -50%) scale(1) rotate(45deg); }
+  70%           { transform: translate(-50%, -50%) scale(0) rotate(90deg); }
+}
+@keyframes guide-float {
+  0%, 100% { transform: translate(-50%, 0); }
+  50%      { transform: translate(-50%, -4px); }
+}
+@keyframes fade-out-to-page {
+  to { opacity: 1; }
+}
+
+/* 모션 줄이기 설정 사용자 */
+@media (prefers-reduced-motion: reduce) {
+  .onboarding__scene { transition: none; }
+  .is-opening .onboarding__scene { transform: translate(-50%, -50%); }
+  .is-prompt .onboarding__glow { animation: none; opacity: 0.8; }
+  .is-prompt .onboarding__glow::after,
+  .is-prompt .onboarding__guide { animation: none; }
+}

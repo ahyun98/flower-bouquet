@@ -1,0 +1,10 @@
+/* 타이틀 폰트: GriunXHangeul OCHUNGI.KIM */
+@font-face {
+  font-family: 'NostalgicGukhanbakOchungiWriterKim';
+  src: url('https://cdn.jsdelivr.net/gh/Project-Noonnu/2607161334@griunxhangeulochungikim-regular/griunxhangeulochungikim-regular/GriunXHangeulOCHUNGIKIM-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* 기본 폰트: Presentation
+   TODO(확인 필요): @font-face 소스 URL을 받으면 여기에 추가 */

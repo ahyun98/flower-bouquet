@@ -1,0 +1,41 @@
+@import './fonts.css';
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root { height: 100%; }
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  word-break: keep-all;
+}
+
+h1, h2, h3, .title { font-family: var(--font-title); font-weight: 400; }
+
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+
+/* ── 앱 프레임: 모바일은 화면 전체, 넓은 화면은 폰 비율로 가운데 ── */
+.app-frame {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  margin: 0 auto;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: var(--color-bg);
+  container-type: size;   /* 하위에서 cqw/cqh 단위 사용 */
+}
+
+@media (min-width: 600px) {
+  body { background: var(--color-bg-sub); }
+  .app-frame {
+    width: calc(100dvh * 9 / 19.5);
+    max-width: 100vw;
+    box-shadow: 0 0 40px rgba(32, 51, 29, 0.08);
+  }
+}

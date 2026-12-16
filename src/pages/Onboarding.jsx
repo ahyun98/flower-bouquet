@@ -1,76 +1,52 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import doorClosed from '../assets/onboarding/door-closed.webp';
 import doorOpen from '../assets/onboarding/door-open.webp';
+import HelpModal from '../components/HelpModal';
 import './Onboarding.css';
 
 // 타이밍 (ms)
 const T = {
-  start: 1000,   // 시작 → 오버레이 등장
+  start: 400,    // 진입 → 오버레이/타이틀 페이드인 시작
   fade: 800,     // 페이드 인/아웃 시간 (CSS --fade 와 동일)
-  hold: 2500,    // 타이틀 유지
-  open: 1400,    // 문 열림 → 페이지 이동
+  hold: 3000,    // 페이드인 완료 후 자동 진행까지
 };
 
-// 아무 곳이나 탭하면 바로 테마로 이동 (검토 중인 기능, true로 켜기)
-const SKIP_ON_ANY_TAP = false;
-
-// phase: closed → intro → outro → prompt → opening
 export default function Onboarding() {
   const navigate = useNavigate();
-  const [phase, setPhase] = useState('closed');
+  const [visible, setVisible] = useState(false);   // 오버레이·타이틀 표시
+  const [leaving, setLeaving] = useState(false);   // 페이드아웃 중
+  const [helpOpen, setHelpOpen] = useState(false);
 
-  // 열린 문 이미지 미리 불러오기
+  // 페이드인
   useEffect(() => {
-    const img = new Image();
-    img.src = doorOpen;
-  }, []);
-
-  // 자동 진행
-  useEffect(() => {
-    const t1 = T.start;
-    const t2 = t1 + T.fade + T.hold;
-    const t3 = t2 + T.fade;
-    const timers = [
-      setTimeout(() => setPhase('intro'), t1),
-      setTimeout(() => setPhase('outro'), t2),
-      setTimeout(() => setPhase('prompt'), t3),
-    ];
-    return () => timers.forEach(clearTimeout);
-  }, []);
-
-  // 문 열림 후 이동
-  useEffect(() => {
-    if (phase !== 'opening') return;
-    const t = setTimeout(() => navigate('/theme'), T.open);
+    const t = setTimeout(() => setVisible(true), T.start);
     return () => clearTimeout(t);
-  }, [phase, navigate]);
+  }, []);
 
-  const openDoor = () => {
-    if (phase === 'prompt') setPhase('opening');
+  // 자동 진행: 도움말이 열려 있으면 멈춤, 닫으면 다시 3초
+  useEffect(() => {
+    if (!visible || leaving || helpOpen) return;
+    const t = setTimeout(() => setLeaving(true), T.fade + T.hold);
+    return () => clearTimeout(t);
+  }, [visible, leaving, helpOpen]);
+
+  // 페이드아웃 후 이동
+  useEffect(() => {
+    if (!leaving) return;
+    const t = setTimeout(() => navigate('/theme'), T.fade);
+    return () => clearTimeout(t);
+  }, [leaving, navigate]);
+
+  const handleTap = () => {
+    if (helpOpen || leaving) return;
+    setLeaving(true);
   };
 
-  const handleSkip = () => {
-    if (SKIP_ON_ANY_TAP && phase !== 'opening') navigate('/theme');
-  };
+  const stateClass = leaving ? 'is-leaving' : visible ? 'is-visible' : '';
 
   return (
-    <div className={`onboarding is-${phase}`} onClick={handleSkip}>
-      {/* 사진 영역: 원본 비율 유지하며 프레임을 꽉 채움 */}
-      <div className="onboarding__scene">
-        <img className="onboarding__img" src={doorClosed} alt="" />
-        <img className="onboarding__img onboarding__img--open" src={doorOpen} alt="" />
-
-        <span className="onboarding__glow" aria-hidden="true" />
-
-        <button
-          type="button"
-          className="onboarding__door"
-          onClick={(e) => { e.stopPropagation(); openDoor(); handleSkip(); }}
-          disabled={phase !== 'prompt' && !SKIP_ON_ANY_TAP}
-          aria-label="문을 열고 들어가기"
-        />
-      </div>
+    <div className={`onboarding ${stateClass}`} onClick={handleTap}>
+      <img className="onboarding__bg" src={doorOpen} alt="" />
 
       <div className="onboarding__overlay" aria-hidden="true" />
 
@@ -79,9 +55,20 @@ export default function Onboarding() {
         <p className="onboarding__subtitle">시들지 않는 꽃으로<br />마음을 전해요</p>
       </div>
 
-      <p className="onboarding__guide">문을 열어보세요</p>
+      <button
+        type="button"
+        className="onboarding__help"
+        aria-label="도움말"
+        onClick={(e) => { e.stopPropagation(); setHelpOpen(true); }}
+      >
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="1.6" />
+          <path d="M9.4 9.3a2.7 2.7 0 1 1 3.8 2.5c-.8.4-1.2.9-1.2 1.7v.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+          <circle cx="12" cy="17" r="1" fill="currentColor" />
+        </svg>
+      </button>
 
-      <div className="onboarding__fade" aria-hidden="true" />
+      <HelpModal open={helpOpen} onClose={() => setHelpOpen(false)} />
     </div>
   );
 }

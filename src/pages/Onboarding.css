@@ -3,7 +3,7 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: var(--color-bg-sub);
+  background: var(--color-bg);   /* 페이드아웃 후 다음 페이지 배경과 동일 */
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -18,6 +18,7 @@
   object-position: 52% center;
   user-select: none;
   pointer-events: none;
+  transition: opacity var(--fade) ease;
 }
 
 /* 오버레이: 전체 반투명 + 하단 그라데이션 */
@@ -77,6 +78,7 @@
 /* 상태 */
 .is-visible .onboarding__overlay { opacity: 1; }
 .is-visible .onboarding__titles { opacity: 1; transform: none; }
+.is-leaving .onboarding__bg { opacity: 0; }   /* 배경까지 함께 페이드아웃 */
 
 @media (prefers-reduced-motion: reduce) {
   .onboarding__titles { transform: none; }

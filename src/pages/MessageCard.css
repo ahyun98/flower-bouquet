@@ -72,3 +72,8 @@
   border-top: 1px solid rgba(60, 41, 29, 0.06);
 }
 .msg__hint { flex: 1; font-size: 13px; color: var(--color-muted); word-break: keep-all; }
+.msg__skip {
+  flex: 1; height: 48px; border-radius: 14px;
+  border: 1.5px solid var(--color-progress); color: var(--color-progress);
+  font-size: 16px; font-weight: 700;
+}

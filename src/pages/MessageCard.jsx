@@ -110,8 +110,15 @@ export default function MessageCard() {
       </div>
 
       <footer className="msg__footer">
-        <p className="msg__hint">{hasText ? '카드가 준비됐어요' : '메시지를 비워 두면 카드 없이 건네요'}</p>
-        <button type="button" className="builder__next" onClick={() => navigate('/complete')}>
+        {hasText ? (
+          <p className="msg__hint">카드가 준비됐어요</p>
+        ) : (
+          // 메시지가 비어 있으면 건너뛰기를 크게 보여줌
+          <button type="button" className="msg__skip" onClick={() => navigate('/complete')}>
+            카드 없이 건너뛰기
+          </button>
+        )}
+        <button type="button" className="builder__next" disabled={!hasText} onClick={() => navigate('/complete')}>
           다음
         </button>
       </footer>

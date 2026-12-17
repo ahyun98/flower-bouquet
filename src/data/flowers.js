@@ -2362,7 +2362,7 @@ export const FLOWERS = [
 export const LEAVES = [
   {
     "id": "eucalyptus1",
-    "name": "유칼립투스 1",
+    "name": "유칼립투스 폴리안",
     "images": [
       {
         "src": "leaf/eucalyptus1_front.webp",
@@ -2376,7 +2376,7 @@ export const LEAVES = [
   },
   {
     "id": "eucalyptus2",
-    "name": "유칼립투스 2",
+    "name": "유칼립투스 시네레아",
     "images": [
       {
         "src": "leaf/eucalyptus2_front.webp",
@@ -2390,7 +2390,7 @@ export const LEAVES = [
   },
   {
     "id": "eucalyptus3",
-    "name": "유칼립투스 3",
+    "name": "유칼립투스 파르비폴리아",
     "images": [
       {
         "src": "leaf/eucalyptus3_front.webp",
@@ -2404,7 +2404,7 @@ export const LEAVES = [
   },
   {
     "id": "eucalyptus4",
-    "name": "유칼립투스 4",
+    "name": "올리브",
     "images": [
       {
         "src": "leaf/eucalyptus4_front.webp",
@@ -2418,7 +2418,7 @@ export const LEAVES = [
   },
   {
     "id": "eucalyptus5",
-    "name": "유칼립투스 5",
+    "name": "이스라엘 루스커스",
     "images": [
       {
         "src": "leaf/eucalyptus5_front.webp",

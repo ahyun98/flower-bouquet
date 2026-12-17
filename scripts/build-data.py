@@ -77,9 +77,10 @@ F = [
 ]
 
 LEAVES = [  # id, 이름, 파일 접두어
- ('eucalyptus1', '유칼립투스 1', 'eucalyptus1'), ('eucalyptus2', '유칼립투스 2', 'eucalyptus2'),
- ('eucalyptus3', '유칼립투스 3', 'eucalyptus3'), ('eucalyptus4', '유칼립투스 4', 'eucalyptus4'),
- ('eucalyptus5', '유칼립투스 5', 'eucalyptus5'),
+ # eucalyptus1~5 이름: 사용자 전달 자료 기준. 4·5번은 자료에 후보가 둘 이상이라 첫 번째 이름 사용 (확인 필요)
+ ('eucalyptus1', '유칼립투스 폴리안', 'eucalyptus1'), ('eucalyptus2', '유칼립투스 시네레아', 'eucalyptus2'),
+ ('eucalyptus3', '유칼립투스 파르비폴리아', 'eucalyptus3'), ('eucalyptus4', '올리브', 'eucalyptus4'),
+ ('eucalyptus5', '이스라엘 루스커스', 'eucalyptus5'),
  ('ruscus', '루스커스', 'ruscus'), ('waxflower', '왁스플라워 잎', 'waxflower'),
  ('lemonleaf', '레몬잎', 'lemonleaf'), ('asparagus', '아스파라거스', 'asparagus'),
  ('pittosporum', '피토스포룸', 'pittosporum'),

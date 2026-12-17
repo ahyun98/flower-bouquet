@@ -1,7 +1,9 @@
 import { useEffect, useRef } from 'react';
 import './HelpModal.css';
 
-// TODO(확인 필요): 대상·사용방법 문구는 임시 초안
+const STEPS = ['꽃과 포장지 고르기', '카드 쓰기', '링크로 건네기'];
+
+// 서비스 소개·사용 방법 모달 (온보딩·꽃다발 만들기 공용)
 export default function HelpModal({ open, onClose }) {
   const closeRef = useRef(null);
 
@@ -24,28 +26,33 @@ export default function HelpModal({ open, onClose }) {
         aria-labelledby="help-title"
         onClick={(e) => e.stopPropagation()}
       >
-        <button ref={closeRef} type="button" className="help-modal__close" onClick={onClose} aria-label="닫기">
-          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-            <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-          </svg>
-        </button>
+        <div className="help-modal__head">
+          <h2 id="help-title" className="help-modal__title">꽃을 건네다</h2>
+          <button ref={closeRef} type="button" className="help-modal__close" onClick={onClose} aria-label="닫기">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            </svg>
+          </button>
+        </div>
 
-        <h2 id="help-title" className="help-modal__title">꽃을 건네다</h2>
+        <p className="help-modal__text">
+          '꽃을 건네다'는 전하고 싶은 마음은 있지만<br />꽃다발을 직접 주기 어려운 분들을 위해 만들었습니다.
+        </p>
+        <ul className="help-modal__who">
+          <li>반려동물 때문에 꽃을 두기 어려운 분</li>
+          <li>꽃값이 부담되어 마음을 미뤄 둔 분</li>
+          <li>멀리 있어 직접 만나기 어려운 분</li>
+        </ul>
+        <p className="help-modal__text">'꽃을 건네다'를 통해서 따듯한 마음을 전달하길 바라요.</p>
 
-        <section className="help-modal__section">
-          <h3>이런 분께</h3>
-          <p>생일, 기념일, 고마운 날에<br />시들지 않는 꽃으로 마음을 전하고 싶은 누구나</p>
-        </section>
+        <hr className="help-modal__divider" />
 
-        <section className="help-modal__section">
-          <h3>사용 방법</h3>
-          <ol>
-            <li>원하는 테마를 고르고</li>
-            <li>꽃을 골라 꽃다발을 만들고</li>
-            <li>메시지 카드를 적은 뒤</li>
-            <li>완성된 꽃다발을 링크로 건네요</li>
-          </ol>
-        </section>
+        <h3 className="help-modal__sub">꽃을 건네는 방법</h3>
+        <ol className="help-modal__steps">
+          {STEPS.map((s, i) => (
+            <li key={s}><span className="help-modal__num">{i + 1}</span>{s}</li>
+          ))}
+        </ol>
       </div>
     </div>
   );

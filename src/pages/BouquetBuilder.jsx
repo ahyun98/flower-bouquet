@@ -2,11 +2,12 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import BouquetPreview from '../components/BouquetPreview';
 import CanvasImg from '../components/CanvasImg';
+import HelpModal from '../components/HelpModal';
 import PickSheet from '../components/PickSheet';
 import FilterSheet from '../components/FilterSheet';
 import CartSheet from '../components/CartSheet';
 import RecommendSheet from '../components/RecommendSheet';
-import { IconBack, IconSearch, IconFilter, IconShuffle, IconSparkle, IconChevronUp } from '../components/Icons';
+import { IconHelp, IconBack, IconSearch, IconFilter, IconShuffle, IconSparkle, IconChevronUp } from '../components/Icons';
 import { FLOWERS, LEAVES, THEMES, WRAPPINGS, RIBBONS } from '../data/flowers';
 import { imgUrl, repColor, allMeanings, SWATCH, MAT_SWATCH, COLOR_GROUPS, materialSummary, wrappingById, linerById, ribbonById, findColor } from '../lib/catalog';
 import { linerKindFor, sizeFor } from '../lib/compose';
@@ -123,7 +124,13 @@ export default function BouquetBuilder() {
           <IconBack />
         </button>
         <h1 className="builder__title">꽃다발 만들기</h1>
-        <span className="icon-btn" aria-hidden="true" />
+        <button type="button" className="icon-btn builder__help" onClick={() => setOpen('help')} aria-label="도움말">
+          <IconHelp />
+        </button>
+        {/* 진행 단계: 1 꽃과 포장지 고르기 / 2 카드 쓰기 / 3 링크로 건네기 */}
+        <ol className="builder__progress" aria-label="1 / 3 단계">
+          {[0, 1, 2].map((i) => <li key={i} className={i === 0 ? 'is-on' : ''} />)}
+        </ol>
       </header>
 
       <section className="builder__preview" style={PREVIEW_BG}>
@@ -328,6 +335,7 @@ export default function BouquetBuilder() {
         onChangeMaterial={() => { setOpen(null); setTab('wrap'); }}
       />
       <RecommendSheet open={open === 'recommend'} onClose={() => setOpen(null)} />
+      <HelpModal open={open === 'help'} onClose={() => setOpen(null)} />
 
       <PickSheet open={!!sheet} onClose={() => setPicking(null)} {...(sheet || {})}
         onSubmit={(d) => { sheet.onSubmit(d); setPicking(null); }} />

@@ -12,12 +12,23 @@
 .builder__header {
   flex: none;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  height: 52px;
   margin-top: env(safe-area-inset-top);
-  padding: 0 8px;
+  padding: 4px 8px 0;
 }
+.builder__help { color: var(--color-meaning); }
+.builder__progress {
+  list-style: none;
+  flex: 0 0 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  padding: 6px 16px 8px;
+}
+.builder__progress li { height: 4px; border-radius: 2px; background: var(--color-progress-off); }
+.builder__progress li.is-on { background: var(--color-progress); }
 .builder__title {
   font-family: var(--font-body);
   font-size: 18px;

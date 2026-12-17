@@ -7,3 +7,13 @@ export const IconSparkle = () => (<svg viewBox="0 0 24 24" width="20" height="20
 export const IconChevronUp = () => (<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 15l6-6 6 6" {...P} /></svg>);
 export const IconMinus = () => (<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 12h12" {...P} /></svg>);
 export const IconPlus = () => (<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 12h12M12 6v12" {...P} /></svg>);
+
+export function IconHelp(props) {
+  return (
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" {...props}>
+      <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M9.4 9.3a2.7 2.7 0 1 1 3.8 2.5c-.8.4-1.2.9-1.2 1.7v.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <circle cx="12" cy="17" r="1" fill="currentColor" />
+    </svg>
+  );
+}

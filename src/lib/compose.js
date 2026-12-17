@@ -29,9 +29,12 @@ const twineSize = (n) => (n <= 2 ? 's' : n <= 9 ? 'm' : 'l');
 const SIZES = [
   { max: 3, size: 's', width: 470, liner: 'single', rx: 90, flowerScale: 0.62 },   // 1~3송이: 꽃을 크게
   { max: 6, size: 's', width: 500, liner: 'single', rx: 120 },
-  { max: 9, size: 'm', width: 680, liner: 'medium1', rx: 175 },
+  { max: 9, size: 'm', width: 680, liner: 'medium2', rx: 175 },
   { max: Infinity, size: 'l', width: 800, liner: 'full1', rx: 225 },
 ];
+
+// 포장지 크기별 속지 모양: S=single, M=medium2, L=full1 (medium1·full2는 사용 안 함)
+export const linerKindFor = (total) => pickSize(total).liner;
 
 function pickSize(total) {
   return SIZES.find((s) => total <= s.max);
@@ -135,7 +138,7 @@ export function composeBouquet(state) {
   if (hasWrap) layers.push({ key: 'wrap-back', src: wImg.back, ...wRect });
 
   // 속지 (포장지가 있을 때만)
-  const lType = hasWrap && state.liner && linerById[state.liner.type];
+  const lType = hasWrap && state.liner && linerById[sz.liner];   // 모양은 크기로 자동, 색만 선택
   if (lType) {
     const lc = findColor(lType.colors, state.liner.color) || lType.colors[0];
     // 포장지보다 작게, 조금 높게 → 옆·아래로 삐져나오지 않게

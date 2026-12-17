@@ -278,3 +278,11 @@
 @media (max-height: 700px) {
   .builder__panel { height: 270px; }
 }
+
+/* 선택 없음 카드: 빗금 원 */
+.card__noneicon {
+  position: absolute; inset: 0; margin: auto;
+  width: 52px; height: 52px; border-radius: 50%;
+  border: 2px solid #c9bfb2;
+  background: linear-gradient(135deg, transparent calc(50% - 1px), #c9bfb2 calc(50% - 1px), #c9bfb2 calc(50% + 1px), transparent calc(50% + 1px));
+}

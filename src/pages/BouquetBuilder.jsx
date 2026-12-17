@@ -6,8 +6,9 @@ import FilterSheet from '../components/FilterSheet';
 import CartSheet from '../components/CartSheet';
 import RecommendSheet from '../components/RecommendSheet';
 import { IconBack, IconSearch, IconFilter, IconShuffle, IconSparkle, IconChevronUp } from '../components/Icons';
-import { FLOWERS, LEAVES, THEMES, WRAPPINGS, LINERS, RIBBONS } from '../data/flowers';
+import { FLOWERS, LEAVES, THEMES, WRAPPINGS, RIBBONS } from '../data/flowers';
 import { imgUrl, shortMeaning, SWATCH, MAT_SWATCH, COLOR_GROUPS, materialSummary, wrappingById, linerById, ribbonById, findColor } from '../lib/catalog';
+import { linerKindFor } from '../lib/compose';
 import { useBouquet, flowerTotal, leafTotal, MAX_FLOWERS, MAX_LEAVES } from '../store/BouquetContext';
 import './BouquetBuilder.css';
 
@@ -31,10 +32,10 @@ const WRAP_ITEMS = WRAPPINGS.flatMap((w) => w.colors.map((c) => {
   const img = c.sizes.m || c.sizes.l;
   return { key: `${w.id}:${c.id}`, type: w.id, color: c.id, label: c.label, sub: w.name, imgs: [img.back, img.front] };
 }));
-const LINER_ORDER = ['single', 'medium1', 'medium2', 'full1', 'full2'];   // 속지 1 → 5
-const LINER_ITEMS = [...LINERS].sort((a, b) => LINER_ORDER.indexOf(a.id) - LINER_ORDER.indexOf(b.id)).flatMap((l) => l.colors.map((c) => ({
-  key: `${l.id}:${c.id}`, type: l.id, color: c.id, label: c.label, sub: l.name, imgs: [c.src],
-})));
+// 속지: 색만 고름 (모양은 꽃다발 크기로 자동). 썸네일은 현재 크기의 모양으로
+const linerItems = (kind) => linerById[kind].colors.map((c) => ({
+  key: `liner:${c.id}`, color: c.id, label: c.label, sub: '속지', imgs: [c.src],
+}));
 const RIBBON_ITEMS = RIBBONS.flatMap((r) => r.colors.map((c) => ({
   key: `${r.id}:${c.id}`, type: r.id, color: c.id, label: c.label, sub: r.name, imgs: [c.src],
 })));
@@ -64,7 +65,7 @@ export default function BouquetBuilder() {
   // 포장지 / 속지 / 리본 세그먼트
   const MAT = {
     wrapping: { items: WRAP_ITEMS, value: state.wrapping, byId: wrappingById, action: 'setWrapping', none: '포장지 없음' },
-    liner: { items: LINER_ITEMS, value: state.liner, byId: linerById, action: 'setLiner', none: '속지 없음' },
+    liner: { items: linerItems(linerKindFor(Math.max(fTotal, 1))), value: state.liner, action: 'setLiner', none: '속지 없음' },
     ribbon: { items: RIBBON_ITEMS, value: state.ribbon, byId: ribbonById, action: 'setRibbon', none: '리본 없음' },
   }[matTab];
   const matItems = MAT.items;
@@ -72,6 +73,7 @@ export default function BouquetBuilder() {
   const current = MAT.value;
   const currentLabel = (() => {
     if (!current) return MAT.none;
+    if (matTab === 'liner') return `${findColor(linerById.single.colors, current.color)?.label ?? ''} 속지`;
     const t = MAT.byId[current.type];
     return `${t.name} ${findColor(t.colors, current.color)?.label ?? ''}`;
   })();
@@ -250,13 +252,21 @@ export default function BouquetBuilder() {
               <p className="builder__hint">속지는 포장지를 고르면 함께 보여요</p>
             )}
             <ul className="cards">
+              <li>
+                <button type="button" className={`card card--mat card--none ${current ? '' : 'is-picked'}`} aria-pressed={!current}
+                  onClick={() => dispatch({ type: MAT.action, value: null })}>
+                  <span className="card__thumb"><i className="card__noneicon" aria-hidden="true" /></span>
+                  <strong className="card__name">선택 없음</strong>
+                  <span className="card__sub">{MAT.none}</span>
+                </button>
+              </li>
               {matShown.map((i) => {
                 const picked = !!current && current.type === i.type && current.color === i.color;
                 return (
                   <li key={i.key}>
                     <button type="button" className={`card card--mat ${picked ? 'is-picked' : ''}`} aria-pressed={picked}
                       onClick={() => {
-                        const value = { type: i.type, color: i.color };
+                        const value = matTab === 'liner' ? { color: i.color } : { type: i.type, color: i.color };
                         // 선택된 카드를 다시 누르면 해제 (없음)
                         dispatch({ type: MAT.action, value: picked ? null : value });
                       }}>

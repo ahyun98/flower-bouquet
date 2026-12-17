@@ -5,7 +5,7 @@ import { createContext, useContext, useEffect, useReducer } from 'react';
   flowers: { "rose:blue": 2, ... }   꽃id:색id → 송이 수
   leaves:  { "ruscus": 1, ... }
   wrapping / ribbon: { type, color } | null (없음)
-  liner: { type, color } | null (없음) — 포장지가 있을 때만 보임
+  liner: { color } | null (없음) — 모양은 포장지 크기로 자동, 포장지가 있을 때만 보임
   seed: 배치 시드 (섞기 버튼)
 */
 export const MAX_FLOWERS = 20;
@@ -67,7 +67,7 @@ function reducer(state, action) {
   }
 }
 
-const KEY = 'bouquet-draft-v4';   // 기본값이 바뀌어 저장 키 변경
+const KEY = 'bouquet-draft-v5';   // 기본값이 바뀌어 저장 키 변경
 const Ctx = createContext(null);
 
 export function BouquetProvider({ children }) {

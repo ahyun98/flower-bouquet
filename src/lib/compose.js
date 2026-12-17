@@ -62,7 +62,8 @@ function headTargets(n, rx, cy, rand) {
     const r = n === 1 ? 0 : Math.sqrt((i + 0.5) / n);   // 1송이는 가운데
     const a = i * 2.39996 + rand() * 0.25;
     out.push({
-      x: NECK.x + Math.cos(a) * r * rx,
+      // 1송이는 가운데에서 살짝 좌우로 기울임 (섞기로 바뀜)
+      x: NECK.x + (n === 1 ? (rand() - 0.5) * 0.7 * rx : Math.cos(a) * r * rx),
       y: cy + Math.sin(a) * r * ry - (1 - r) * 25,   // 가운데를 살짝 높게(돔 모양)
     });
   }

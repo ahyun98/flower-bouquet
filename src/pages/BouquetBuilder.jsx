@@ -136,7 +136,7 @@ export default function BouquetBuilder() {
           type="button"
           className="builder__shuffle"
           onClick={() => dispatch({ type: 'shuffle' })}
-          disabled={fTotal + lTotal < 2}
+          disabled={fTotal + lTotal < 1}
           aria-label="배치 섞기"
         >
           <IconShuffle />

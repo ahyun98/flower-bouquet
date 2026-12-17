@@ -13,7 +13,8 @@ body {
   word-break: keep-all;
 }
 
-h1, h2, h3, .title { font-family: var(--font-title); font-weight: 400; }
+/* 제목 폰트(오청이)는 .title 을 붙인 곳에만. 화면 안 제목·설명은 모두 프리젠테이션 */
+.title { font-family: var(--font-title); font-weight: 400; }
 
 button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
 img { display: block; max-width: 100%; }

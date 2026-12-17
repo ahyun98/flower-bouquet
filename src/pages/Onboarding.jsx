@@ -51,7 +51,7 @@ export default function Onboarding() {
       <div className="onboarding__overlay" aria-hidden="true" />
 
       <div className="onboarding__titles">
-        <h1 className="onboarding__title">꽃을 건네다</h1>
+        <h1 className="title onboarding__title">꽃을 건네다</h1>
         <p className="onboarding__subtitle">시들지 않는 꽃으로<br />마음을 전해요</p>
       </div>
 

@@ -25,7 +25,7 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 5px;
-  padding: 6px 16px 8px;
+  padding: 6px 56px 8px;   /* 제목 폭에 가깝게 좌우를 더 비움 */
 }
 .builder__progress li { height: 4px; border-radius: 2px; background: var(--color-progress-off); }
 .builder__progress li.is-on { background: var(--color-progress); }
@@ -102,7 +102,7 @@
   flex: none;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  background: var(--color-tabbar);
+  background: var(--color-chip);
 }
 .builder__tab {
   position: relative;
@@ -293,7 +293,7 @@
   width: 120px;
   height: 48px;
   border-radius: 14px;
-  background: var(--color-point);
+  background: var(--color-progress);
   color: #FDFCF8;
   font-size: 17px;
   font-weight: 700;

@@ -11,7 +11,7 @@
 
   /* 디자인 시안 기준 */
   --color-title: #20331D;         /* 제목 (SemiBold 600) */
-  --color-point: #20331D;         /* 포인트: 선택 테두리·수량 배지·다음 버튼 */
+  --color-point: #20331D;         /* 포인트: 선택 테두리·수량 배지 */
   --color-brown: #3C291D;         /* 기본 글자·주요 버튼 */
   --color-brown-soft: #75593F;    /* 꽃말·보조 글자 */
   --color-muted: #6E6355;         /* 설명 글자 */
@@ -20,7 +20,7 @@
   --color-tabbar: #C6CEAF;
   --color-meaning: #66872E;       /* 꽃말 글씨 */
   --color-step: #75593F;          /* 도움말 단계 번호 원·연결선 */
-  --color-progress: #66872E;      /* 진행 바 현재 단계 */
+  --color-progress: #66872E;      /* 진행 바 현재 단계·다음 버튼 */
   --color-progress-off: #C6CEAF;  /* 진행 바 남은 단계 */
   --color-card: #FFFFFF;
 

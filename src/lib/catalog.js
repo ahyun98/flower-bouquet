@@ -50,5 +50,10 @@ export function materialSummary(state) {
   if (!state.wrapping) return `포장지 없음 · ${ribbon}`;
   const w = wrappingById[state.wrapping.type];
   const wc = findColor(w.colors, state.wrapping.color);
-  return `${w.name} ${wc?.label ?? ''} 포장지 · ${ribbon}`;
+  let liner = '속지 없음';
+  if (state.liner) {
+    const l = linerById[state.liner.type];
+    liner = `${l.name} ${findColor(l.colors, state.liner.color)?.label ?? ''}`;
+  }
+  return `${w.name} ${wc?.label ?? ''} 포장지 · ${liner} · ${ribbon}`;
 }

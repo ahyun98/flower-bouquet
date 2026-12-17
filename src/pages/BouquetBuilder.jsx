@@ -6,8 +6,8 @@ import FilterSheet from '../components/FilterSheet';
 import CartSheet from '../components/CartSheet';
 import RecommendSheet from '../components/RecommendSheet';
 import { IconBack, IconSearch, IconFilter, IconShuffle, IconSparkle, IconChevronUp } from '../components/Icons';
-import { FLOWERS, LEAVES, THEMES, WRAPPINGS, RIBBONS } from '../data/flowers';
-import { imgUrl, shortMeaning, SWATCH, MAT_SWATCH, COLOR_GROUPS, materialSummary, wrappingById, ribbonById, findColor } from '../lib/catalog';
+import { FLOWERS, LEAVES, THEMES, WRAPPINGS, LINERS, RIBBONS } from '../data/flowers';
+import { imgUrl, shortMeaning, SWATCH, MAT_SWATCH, COLOR_GROUPS, materialSummary, wrappingById, linerById, ribbonById, findColor } from '../lib/catalog';
 import { useBouquet, flowerTotal, leafTotal, MAX_FLOWERS, MAX_LEAVES } from '../store/BouquetContext';
 import './BouquetBuilder.css';
 
@@ -31,6 +31,10 @@ const WRAP_ITEMS = WRAPPINGS.flatMap((w) => w.colors.map((c) => {
   const img = c.sizes.m || c.sizes.l;
   return { key: `${w.id}:${c.id}`, type: w.id, color: c.id, label: c.label, sub: w.name, imgs: [img.back, img.front] };
 }));
+const LINER_ORDER = ['single', 'medium1', 'medium2', 'full1', 'full2'];   // 속지 1 → 5
+const LINER_ITEMS = [...LINERS].sort((a, b) => LINER_ORDER.indexOf(a.id) - LINER_ORDER.indexOf(b.id)).flatMap((l) => l.colors.map((c) => ({
+  key: `${l.id}:${c.id}`, type: l.id, color: c.id, label: c.label, sub: l.name, imgs: [c.src],
+})));
 const RIBBON_ITEMS = RIBBONS.flatMap((r) => r.colors.map((c) => ({
   key: `${r.id}:${c.id}`, type: r.id, color: c.id, label: c.label, sub: r.name, imgs: [c.src],
 })));
@@ -57,12 +61,18 @@ export default function BouquetBuilder() {
   );
   const filterCount = filter.themes.length + filter.colors.length;
 
-  const matItems = matTab === 'wrapping' ? WRAP_ITEMS : RIBBON_ITEMS;
+  // 포장지 / 속지 / 리본 세그먼트
+  const MAT = {
+    wrapping: { items: WRAP_ITEMS, value: state.wrapping, byId: wrappingById, action: 'setWrapping', none: '포장지 없음' },
+    liner: { items: LINER_ITEMS, value: state.liner, byId: linerById, action: 'setLiner', none: '속지 없음' },
+    ribbon: { items: RIBBON_ITEMS, value: state.ribbon, byId: ribbonById, action: 'setRibbon', none: '리본 없음' },
+  }[matTab];
+  const matItems = MAT.items;
   const matShown = matItems.filter((i) => matFilter.colors.length === 0 || matFilter.colors.includes(i.color));
-  const current = matTab === 'wrapping' ? state.wrapping : state.ribbon;
+  const current = MAT.value;
   const currentLabel = (() => {
-    if (!current) return matTab === 'wrapping' ? '포장지 없음' : '리본 없음';
-    const t = (matTab === 'wrapping' ? wrappingById : ribbonById)[current.type];
+    if (!current) return MAT.none;
+    const t = MAT.byId[current.type];
     return `${t.name} ${findColor(t.colors, current.color)?.label ?? ''}`;
   })();
   const leafCards = useMemo(() => LEAVES.filter((l) => matches(q, l.name)), [q]);
@@ -223,7 +233,7 @@ export default function BouquetBuilder() {
           <>
             <div className="builder__tools">
               <div className="segment" role="tablist">
-                {[['wrapping', '포장지'], ['ribbon', '리본']].map(([id, label]) => (
+                {[['wrapping', '포장지'], ['liner', '속지'], ['ribbon', '리본']].map(([id, label]) => (
                   <button key={id} type="button" role="tab" aria-selected={matTab === id}
                     className={matTab === id ? 'is-active' : ''}
                     onClick={() => { setMatTab(id); setMatFilter({ themes: [], colors: [] }); }}>
@@ -236,6 +246,9 @@ export default function BouquetBuilder() {
               </button>
             </div>
             <p className="builder__count">{matShown.length}개 · {current ? `${currentLabel} 선택` : currentLabel}</p>
+            {matTab === 'liner' && !state.wrapping && (
+              <p className="builder__hint">속지는 포장지를 고르면 함께 보여요</p>
+            )}
             <ul className="cards">
               {matShown.map((i) => {
                 const picked = !!current && current.type === i.type && current.color === i.color;
@@ -245,7 +258,7 @@ export default function BouquetBuilder() {
                       onClick={() => {
                         const value = { type: i.type, color: i.color };
                         // 선택된 카드를 다시 누르면 해제 (없음)
-                        dispatch({ type: matTab === 'wrapping' ? 'setWrapping' : 'setRibbon', value: picked ? null : value });
+                        dispatch({ type: MAT.action, value: picked ? null : value });
                       }}>
                       <span className="card__thumb">
                         {i.imgs.map((src) => <img key={src} src={imgUrl(src)} alt="" loading="lazy" />)}

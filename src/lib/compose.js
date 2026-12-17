@@ -10,6 +10,8 @@ export const VIEW = { w: 1000, h: 1200 };
 const NECK = { x: 500, y: 930 };
 const FLOWER_SCALE = 0.5;
 const LEAF_SCALE = 0.55;
+const LINER_WIDTH = 0.74;   // 포장지 너비 대비 속지 너비
+const LINER_RAISE = 140;    // 속지를 묶는 지점보다 위로 올리는 정도
 // 포장지 너비 대비 리본 너비 (새틴 리본은 나비가 커서 작게)
 const RIBBON_WIDTH = { ribbon1: 0.42, ribbon2: 0.3 };
 
@@ -133,14 +135,16 @@ export function composeBouquet(state) {
   if (hasWrap) layers.push({ key: 'wrap-back', src: wImg.back, ...wRect });
 
   // 속지 (포장지가 있을 때만)
-  const lType = hasWrap && linerById[state.liner.type === 'auto' ? sz.liner : state.liner.type];
+  const lType = hasWrap && state.liner && linerById[state.liner.type];
   if (lType) {
     const lc = findColor(lType.colors, state.liner.color) || lType.colors[0];
-    const lScale = (sz.width * 0.86) / (lc.box[2] - lc.box[0]);
+    // 포장지보다 작게, 조금 높게 → 옆·아래로 삐져나오지 않게
+    const lScale = (sz.width * LINER_WIDTH) / (lc.box[2] - lc.box[0]);
     layers.push({
       key: 'liner', src: lc.src,
-      x: NECK.x - lc.nx * lScale, y: NECK.y - lc.ny * lScale + 10,
+      x: NECK.x - lc.nx * lScale, y: NECK.y - lc.ny * lScale - LINER_RAISE,
       w: lc.w * lScale, h: lc.h * lScale,
+      clipBelow: NECK.y - 60,   // 묶는 지점 근처 아래는 그리지 않음 (옆으로 비치지 않게)
     });
   }
 

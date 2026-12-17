@@ -18,8 +18,16 @@ const REP_COLOR = {
 };
 export const repColor = (f) => f.colors.find((c) => c.id === REP_COLOR[f.id]) || f.colors[0];
 
-// 카드용: 모든 색의 꽃말(첫 구절)을 대표 색부터, 중복 없이
+// 카드용 대표 꽃말 (꽃말이 많은 꽃만 직접 지정)
+const CARD_MEANING = {
+  rose: '사랑, 기적, 새로운 시작, 영원한 성취',
+  tulip: '새로운 시작, 사랑의 고백, 수줍음',
+  ranunculus: '매력, 밝은 에너지',
+};
+
+// 카드용: 지정값이 없으면 모든 색의 꽃말(첫 구절)을 대표 색부터, 중복 없이
 export const allMeanings = (f) => {
+  if (CARD_MEANING[f.id]) return CARD_MEANING[f.id];
   const rep = repColor(f);
   const list = [rep, ...f.colors.filter((c) => c !== rep)].map((c) => shortMeaning(c.meaning)).filter(Boolean);
   return [...new Set(list)].join(', ');

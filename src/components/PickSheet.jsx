@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import BottomSheet from './BottomSheet';
 import Stepper from './Stepper';
-import { imgUrl, shortMeaning } from '../lib/catalog';
+import { imgUrl } from '../lib/catalog';
 import './PickSheet.css';
 
 /*
@@ -40,7 +40,7 @@ function Body({ title, subtitle, rows, initial, room, unit, onSubmit }) {
             <img className="pick__img" src={imgUrl(r.img)} alt="" loading="lazy" />
             <div className="pick__text">
               <strong>{r.title}</strong>
-              {r.sub && <span>{shortMeaning(r.sub)}</span>}
+              {r.sub && <span>{r.sub}</span>}   {/* 색별 꽃말 전체 */}
             </div>
             <Stepper
               value={draft[r.key] || 0}

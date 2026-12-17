@@ -164,7 +164,7 @@ LINER_NAMES = {'single': '속지 S', 'medium2': '속지 M', 'full1': '속지 L'}
 
 wrappings = {}
 for f in sorted(os.listdir(os.path.join(IMG, 'wrapping'))):
-    m = re.match(r'^(wrapping\d)_([sml])_([a-z]+)_front\.webp$', f)
+    m = re.match(r'^(wrapping\d)_(xs|[sml])_([a-z]+)_front\.webp$', f)
     if not m: continue
     t, size, color = m.groups()
     front = 'wrapping/' + f; back = front.replace('_front', '_back')

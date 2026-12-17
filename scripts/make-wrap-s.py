@@ -1,8 +1,9 @@
 """S 사이즈 포장지: 색상 시트 이미지 → 앞면(front)·뒷면(back) WebP
 
-사용: python3 scripts/make-wrap-s.py <시트1(5색)> <시트2(7색)> <출력폴더>
-  시트1 = wrapping1: 흰색 검정 파랑 노랑 분홍
-  시트2 = wrapping2: 연보라 보라 하늘색 빨강 와인 연두 초록
+사용: python3 scripts/make-wrap-s.py <s|xs> <wrapping1 시트(5색)> <wrapping2 시트(7색)> <출력폴더>
+  wrapping1 시트: 흰색 검정 파랑 노랑 분홍
+  wrapping2 시트: 연보라 보라 하늘색 빨강 와인 연두 초록
+  s  = S 사이즈 (2~6송이), xs = 1송이 전용
 
 자르는 기준 (모든 색이 같은 그림이라 한 번 정한 선을 그대로 씀)
   - 뒷면: 그림 전체 (꽃 뒤에 깔림)
@@ -21,10 +22,15 @@ SHEETS = [
     ('wrapping1', ['white', 'black', 'blue', 'yellow', 'pink']),
     ('wrapping2', ['lilac', 'purple', 'skyblue', 'red', 'burgundy', 'lightgreen', 'green']),
 ]
-# 그림 bbox 왼쪽 위 기준 좌표 (흰색 그림에서 측정)
-TL, CROSS, TR = (2, 69), (108, 231), (213, 64)
-SCALE = 1.8      # 기존 S 포장지 높이(약 683px)에 맞춤
+# 크기별 설정: 그림 bbox 왼쪽 위 기준 자르는 좌표(흰색 그림에서 측정), 글자 영역 높이, 확대 비율
+PRESETS = {
+    's': {'TL': (2, 69), 'CROSS': (108, 231), 'TR': (213, 64), 'text': 105, 'scale': 1.8},
+    'xs': {'TL': (1, 66), 'CROSS': (75, 188), 'TR': (148, 58), 'text': 260, 'scale': 1.8},
+}
 PAD = 10
+TL = CROSS = TR = None
+SCALE = 1.8
+TEXT = 105
 
 
 def figures(im, n):
@@ -33,7 +39,7 @@ def figures(im, n):
     lab, _ = ndi.label(near)
     edge = set(np.unique(np.r_[lab[0], lab[-1], lab[:, 0], lab[:, -1]])) - {0}
     fg = ~np.isin(lab, list(edge))
-    fg[:105] = False                                        # 위쪽 글자 제외
+    fg[:TEXT] = False                                        # 위쪽 글자 제외
     fg = ndi.binary_opening(fg, iterations=1)
     lab2, k = ndi.label(fg)
     sizes = ndi.sum(fg, lab2, range(1, k + 1))
@@ -87,17 +93,20 @@ def to_rgba(crop, mask):
     return canvas
 
 
-def main(paths, out):
+def main(size, paths, out):
+    global TL, CROSS, TR, SCALE, TEXT
+    pr = PRESETS[size]
+    TL, CROSS, TR, SCALE, TEXT = pr['TL'], pr['CROSS'], pr['TR'], pr['scale'], pr['text']
     os.makedirs(out, exist_ok=True)
     for path, (wid, colors) in zip(paths, SHEETS):
         im = np.array(Image.open(path).convert('RGB')).astype(int)
         for box, color in zip(figures(im, len(colors)), colors):
             crop, mask, front = cut(im, box)
             for part, mk in (('back', mask), ('front', front)):
-                f = os.path.join(out, f'{wid}_s_{color}_{part}.webp')
+                f = os.path.join(out, f'{wid}_{size}_{color}_{part}.webp')
                 to_rgba(crop, mk).save(f, 'WEBP', quality=90, method=4)
             print(wid, color, 'ok')
 
 
 if __name__ == '__main__':
-    main(sys.argv[1:3], sys.argv[3])
+    main(sys.argv[1], sys.argv[2:4], sys.argv[4])

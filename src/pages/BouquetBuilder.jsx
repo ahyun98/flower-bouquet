@@ -248,7 +248,7 @@ export default function BouquetBuilder() {
               </button>
             </div>
             <p className="builder__count">{matShown.length}개 · {current ? `${currentLabel} 선택` : currentLabel}</p>
-            {matTab === 'liner' && (sizeFor(Math.max(fTotal, 1)) === 's' ? (
+            {matTab === 'liner' && (['xs', 's'].includes(sizeFor(Math.max(fTotal, 1))) ? (
               <p className="builder__hint">속지는 7송이부터 보여요 (S 사이즈는 속지 없음)</p>
             ) : !state.wrapping && (
               <p className="builder__hint">속지는 포장지를 고르면 함께 보여요</p>

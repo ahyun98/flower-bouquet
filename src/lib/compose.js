@@ -28,7 +28,8 @@ const twineSize = (n) => (n <= 2 ? 's' : n <= 9 ? 'm' : 'l');
 
 // 송이 수 → 포장지 크기, 너비, 꽃 크기
 const SIZES = [
-  { max: 3, size: 's', width: 470, liner: 'single', rx: 90, flowerScale: 0.7 },    // 1~3송이: 꽃을 크게
+  { max: 1, size: 'xs', width: 340, liner: 'single', rx: 0, flowerScale: 0.7 },    // 1송이 전용 초미니
+  { max: 3, size: 's', width: 470, liner: 'single', rx: 90, flowerScale: 0.7 },    // 2~3송이: 꽃을 크게
   { max: 6, size: 's', width: 500, liner: 'single', rx: 120, flowerScale: 0.57 },
   { max: 9, size: 'm', width: 680, liner: 'medium2', rx: 175 },
   { max: Infinity, size: 'l', width: 800, liner: 'full1', rx: 225 },
@@ -44,7 +45,7 @@ function pickSize(total) {
 
 // 해당 크기가 없으면 가까운 크기로 (예: 포장지2 버건디는 s 없음)
 function wrapImage(colorObj, size) {
-  const order = { s: ['s', 'm', 'l'], m: ['m', 'l', 's'], l: ['l', 'm', 's'] }[size];
+  const order = { xs: ['xs', 's', 'm', 'l'], s: ['s', 'm', 'l'], m: ['m', 'l', 's'], l: ['l', 'm', 's'] }[size];
   for (const k of order) if (colorObj.sizes[k]) return colorObj.sizes[k];
   return null;
 }
@@ -140,7 +141,7 @@ export function composeBouquet(state) {
   if (hasWrap) layers.push({ key: 'wrap-back', src: wImg.back, ...wRect });
 
   // 속지 (포장지가 있을 때만)
-  const lType = hasWrap && sz.size !== 's' && state.liner && linerById[sz.liner];   // S 포장지는 속지 없음   // 모양은 크기로 자동, 색만 선택
+  const lType = hasWrap && !['xs', 's'].includes(sz.size) && state.liner && linerById[sz.liner];   // XS·S 포장지는 속지 없음, 모양은 크기로 자동
   if (lType) {
     const lc = findColor(lType.colors, state.liner.color) || lType.colors[0];
     // 포장지보다 작게, 조금 높게 → 옆·아래로 삐져나오지 않게

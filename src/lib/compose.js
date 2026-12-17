@@ -36,6 +36,7 @@ const SIZES = [
 
 // 포장지 크기별 속지 모양: S=single, M=medium2, L=full1
 export const linerKindFor = (total) => pickSize(total).liner;
+export const sizeFor = (total) => pickSize(total).size;
 
 function pickSize(total) {
   return SIZES.find((s) => total <= s.max);
@@ -139,7 +140,7 @@ export function composeBouquet(state) {
   if (hasWrap) layers.push({ key: 'wrap-back', src: wImg.back, ...wRect });
 
   // 속지 (포장지가 있을 때만)
-  const lType = hasWrap && state.liner && linerById[sz.liner];   // 모양은 크기로 자동, 색만 선택
+  const lType = hasWrap && sz.size !== 's' && state.liner && linerById[sz.liner];   // S 포장지는 속지 없음   // 모양은 크기로 자동, 색만 선택
   if (lType) {
     const lc = findColor(lType.colors, state.liner.color) || lType.colors[0];
     // 포장지보다 작게, 조금 높게 → 옆·아래로 삐져나오지 않게

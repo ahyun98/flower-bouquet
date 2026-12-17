@@ -8,7 +8,7 @@ import RecommendSheet from '../components/RecommendSheet';
 import { IconBack, IconSearch, IconFilter, IconShuffle, IconSparkle, IconChevronUp } from '../components/Icons';
 import { FLOWERS, LEAVES, THEMES, WRAPPINGS, RIBBONS } from '../data/flowers';
 import { imgUrl, shortMeaning, SWATCH, MAT_SWATCH, COLOR_GROUPS, materialSummary, wrappingById, linerById, ribbonById, findColor } from '../lib/catalog';
-import { linerKindFor } from '../lib/compose';
+import { linerKindFor, sizeFor } from '../lib/compose';
 import { useBouquet, flowerTotal, leafTotal, MAX_FLOWERS, MAX_LEAVES } from '../store/BouquetContext';
 import './BouquetBuilder.css';
 
@@ -248,9 +248,11 @@ export default function BouquetBuilder() {
               </button>
             </div>
             <p className="builder__count">{matShown.length}개 · {current ? `${currentLabel} 선택` : currentLabel}</p>
-            {matTab === 'liner' && !state.wrapping && (
+            {matTab === 'liner' && (sizeFor(Math.max(fTotal, 1)) === 's' ? (
+              <p className="builder__hint">속지는 7송이부터 보여요 (S 사이즈는 속지 없음)</p>
+            ) : !state.wrapping && (
               <p className="builder__hint">속지는 포장지를 고르면 함께 보여요</p>
-            )}
+            ))}
             <ul className="cards">
               <li>
                 <button type="button" className={`card card--mat card--none ${current ? '' : 'is-picked'}`} aria-pressed={!current}

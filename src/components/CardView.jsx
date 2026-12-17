@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { designOf, fontOf, isHalfCard, phraseOf } from '../data/cards';
+import { designOf, fontOf, isHalfCard, phraseOf, hasHangul } from '../data/cards';
 import { imgUrl } from '../lib/catalog';
 import '../styles/card-fonts.css';
 import './CardView.css';
@@ -20,9 +20,15 @@ export default function CardView({ message, side = 'inside', size = 'full', clas
 
   const phrase = phraseOf(message);
   // 표지: 그림 + (단색 표지면) 필기체 문구
+  // 한글이 있으면 오춘기체, 아니면 Dancing Script. 길면 표지 폭(약 80%)에 맞게 글자 크기를 줄임
+  const ko = hasHangul(phrase);
+  const units = [...phrase].reduce((n, ch) => n + (/[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(ch) ? 1 : ch === ' ' ? 0.3 : 0.5), 0);
+  const phraseSize = `min(calc(${ko ? 10 : 12}cqw * var(--phrase-scale)), ${(80 / Math.max(units, 1)).toFixed(2)}cqw)`;
   const cover = (cls) => (
     <div className={cls} style={bg(d.cover)}>
-      {phrase && <span className="card-phrase" style={{ color: d.gold }}>{phrase}</span>}
+      {phrase && (
+        <span className={`card-phrase${ko ? ' card-phrase--ko' : ''}`} style={{ color: d.gold, fontSize: phraseSize }}>{phrase}</span>
+      )}
     </div>
   );
 

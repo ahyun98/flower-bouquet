@@ -28,7 +28,7 @@ export const CARD_DESIGNS = [
 export const designById = Object.fromEntries(CARD_DESIGNS.map((d) => [d.id, d]));
 export const designOf = (m) => designById[m?.design] || CARD_DESIGNS[0];
 
-// 단색 표지 문구 (필기체 Great Vibes)
+// 단색 표지 문구 (영문: Dancing Script · 직접 입력한 한글: 오춘기체 --font-title)
 export const PHRASES = [
   { id: 'none', label: '문구 없음', text: '' },
   { id: 'congrats', label: 'Congratulations', text: 'Congratulations' },
@@ -36,10 +36,17 @@ export const PHRASES = [
   { id: 'love', label: 'I Love You', text: 'I Love You' },
   { id: 'thanks', label: 'Thank You', text: 'Thank You' },
   { id: 'fighting', label: 'Fighting', text: 'Fighting' },
+  { id: 'custom', label: '직접 입력', text: '' },   // 내용은 message.phraseText
 ];
+export const PHRASE_MAX = 16;
+export const hasHangul = (s) => /[ㄱ-ㅎㅏ-ㅣ가-힣]/.test(s || '');
 export const phraseById = Object.fromEntries(PHRASES.map((p) => [p.id, p]));
 // 꽃 그림 표지에는 문구 없음
-export const phraseOf = (m) => (designOf(m).kind === 'plain' ? phraseById[m?.phrase]?.text || '' : '');
+export const phraseOf = (m) => {
+  if (designOf(m).kind !== 'plain') return '';
+  if (m?.phrase === 'custom') return (m.phraseText || '').trim();
+  return phraseById[m?.phrase]?.text || '';
+};
 
 // 카드 글씨체 (사용자 지정 목록). scale: 같은 크기로 보이도록 보정
 // TODO(확인 필요): scale 값은 실제 폰트로 비교 전 추정치
@@ -76,7 +83,7 @@ export function ensureCardFonts() {
   fontsLoaded = true;
   for (const href of [
     'https://fonts.googleapis.com/earlyaccess/nanumbrushscript.css',
-    'https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap',   // 표지 문구
+    'https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&display=swap',   // 표지 문구
   ]) {
     const link = document.createElement('link');
     link.rel = 'stylesheet';

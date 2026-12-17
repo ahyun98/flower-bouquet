@@ -1,11 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import StepHeader from '../components/StepHeader';
 import HelpModal from '../components/HelpModal';
 import CardView from '../components/CardView';
 import Chip from '../components/Chip';
-import { solidBg } from '../lib/solidBg';
-import { CARD_DESIGNS, CARD_KINDS, PHRASES, designOf, FONTS, DELIVERY, MESSAGE_MAX, ensureCardFonts, fontOf, isHalfCard, HALF_MAX } from '../data/cards';
+import { CARD_DESIGNS, CARD_KINDS, PHRASES, PHRASE_MAX, hasHangul, designOf, FONTS, DELIVERY, MESSAGE_MAX, ensureCardFonts, fontOf, isHalfCard, HALF_MAX } from '../data/cards';
 import { useBouquet, flowerTotal } from '../store/BouquetContext';
 import './MessageCard.css';
 
@@ -21,6 +20,15 @@ export default function MessageCard() {
   const set = (updates) => dispatch({ type: 'setMessage', updates });
 
   useEffect(() => { ensureCardFonts(); }, []);
+
+  // 메시지 칸: 내용만큼 높이가 늘어나 글자 수 표시에 가려지지 않게
+  const taRef = useRef(null);
+  useLayoutEffect(() => {
+    const ta = taRef.current;
+    if (!ta) return;
+    ta.style.height = 'auto';
+    ta.style.height = `${ta.scrollHeight}px`;
+  }, [m.text, m.font]);
 
   if (flowerTotal(state) === 0) return <Navigate to="/build" replace />;
 
@@ -56,26 +64,15 @@ export default function MessageCard() {
               }}>{k.label}</Chip>
             ))}
           </div>
-          {kind === 'flower' ? (
-            <div className="msg__options">
-              {CARD_DESIGNS.filter((d) => d.kind === 'flower').map((d) => (
-                <button key={d.id} type="button" className={`msg__opt${m.design === d.id ? ' is-on' : ''}`}
-                  aria-pressed={m.design === d.id} onClick={() => { set({ design: d.id }); setSide('cover'); }}>
-                  <CardView message={{ design: d.id }} size="mini" className="msg__optcard" />
-                  <span>{d.label}</span>
-                </button>
-              ))}
-            </div>
-          ) : (
-            // 단색: 컬러칩만
-            <div className="msg__swatches">
-              {CARD_DESIGNS.filter((d) => d.kind === 'plain').map((d) => (
-                <button key={d.id} type="button" className={`msg__swatch${m.design === d.id ? ' is-on' : ''}`}
-                  style={{ background: solidBg(d.bg) }} aria-label={d.label} aria-pressed={m.design === d.id}
-                  onClick={() => { set({ design: d.id }); setSide('cover'); }} />
-              ))}
-            </div>
-          )}
+          <div className="msg__options">
+            {CARD_DESIGNS.filter((d) => d.kind === kind).map((d) => (
+              <button key={d.id} type="button" className={`msg__opt${m.design === d.id ? ' is-on' : ''}`}
+                aria-pressed={m.design === d.id} onClick={() => { set({ design: d.id }); setSide('cover'); }}>
+                <CardView message={{ ...m, design: d.id }} size="mini" className="msg__optcard" />
+                <span>{d.label}</span>
+              </button>
+            ))}
+          </div>
           {kind === 'plain' && (
             <>
               <h3 className="msg__subh">문구</h3>
@@ -85,6 +82,14 @@ export default function MessageCard() {
                     onClick={() => { set({ phrase: p.id }); setSide('cover'); }}>{p.label}</Chip>
                 ))}
               </div>
+              {m.phrase === 'custom' && (
+                <label className="msg__field msg__phrasein">
+                  <input value={m.phraseText} maxLength={PHRASE_MAX} placeholder="표지에 넣을 문구" aria-label="표지 문구"
+                    className={hasHangul(m.phraseText) ? 'is-ko' : ''} onFocus={() => setSide('cover')}
+                    onChange={(e) => set({ phraseText: e.target.value })} />
+                  <em>{m.phraseText.length} / {PHRASE_MAX}</em>
+                </label>
+              )}
             </>
           )}
         </Section>
@@ -108,7 +113,7 @@ export default function MessageCard() {
               onChange={(e) => set({ to: e.target.value })} />
           </label>
           <div className="msg__textwrap">
-            <textarea value={m.text} maxLength={MESSAGE_MAX} rows={5} style={inputFont(15)} onFocus={() => setSide('inside')}
+            <textarea ref={taRef} value={m.text} maxLength={MESSAGE_MAX} rows={5} style={inputFont(15)} onFocus={() => setSide('inside')}
               placeholder="전하고 싶은 마음을 적어 주세요" aria-label="메시지"
               onChange={(e) => set({ text: e.target.value })} />
             <span className="msg__count">

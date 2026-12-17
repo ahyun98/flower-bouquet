@@ -78,6 +78,7 @@
   font-family: var(--phrase-font);
   font-size: calc(12cqw * var(--phrase-scale)); line-height: 1; white-space: nowrap;
 }
+.card-phrase--ko { font-family: var(--font-title); }
 
 @media (prefers-reduced-motion: reduce) {
   .fold__body, .fold__flap, .flip__body { transition: none; }

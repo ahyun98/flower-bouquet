@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from 'react';
 import { designOf, fontOf, isHalfCard } from '../data/cards';
 import { imgUrl } from '../lib/catalog';
 import '../styles/card-fonts.css';
@@ -14,6 +15,8 @@ import './CardView.css';
 export default function CardView({ message, side = 'inside', size = 'full', className = '' }) {
   const d = designOf(message);
   const bg = (src) => ({ backgroundImage: `url(${imgUrl(src)})` });
+  const rootRef = useRef(null);
+  useFitText(rootRef, [message.text, message.font, message.to, message.from, size]);
 
   if (size === 'mini') {
     return <div className={`fold fold--mini ${className}`} style={bg(d.cover)} role="img" aria-label="메시지 카드" />;
@@ -30,7 +33,7 @@ export default function CardView({ message, side = 'inside', size = 'full', clas
 
   if (isHalfCard(message)) {
     return (
-      <div className={`flip${side === 'inside' ? ' is-open' : ''} ${className}`}
+      <div ref={rootRef} className={`flip${side === 'inside' ? ' is-open' : ''} ${className}`}
         role="img" aria-label={side === 'inside' ? `메시지 카드: ${message.text || ''}` : '메시지 카드 표지'}>
         <div className="flip__body">
           <div className="flip__face flip__front" style={bg(d.cover)} />
@@ -41,7 +44,7 @@ export default function CardView({ message, side = 'inside', size = 'full', clas
   }
 
   return (
-    <div className={`fold${side === 'inside' ? ' is-open' : ''} ${className}`}
+    <div ref={rootRef} className={`fold${side === 'inside' ? ' is-open' : ''} ${className}`}
       role="img" aria-label={side === 'inside' ? `메시지 카드: ${message.text || ''}` : '메시지 카드 표지'}>
       <div className="fold__body">
         {/* 아랫장 안쪽: 글의 아래 절반 */}
@@ -54,4 +57,32 @@ export default function CardView({ message, side = 'inside', size = 'full', clas
       </div>
     </div>
   );
+}
+
+/*
+  글이 카드에 다 안 들어가면 글자 크기를 줄여 맞춤 (--fit: 1 → 최소 0.5)
+  글씨체 파일이 늦게 오거나 카드 크기가 바뀌면 다시 맞춤
+*/
+function useFitText(ref, deps) {
+  useLayoutEffect(() => {
+    const root = ref.current;
+    if (!root) return undefined;
+    const fit = () => {
+      const msg = root.querySelector('.fold__msg');
+      if (!msg) return;
+      let f = 1;
+      root.style.setProperty('--fit', f);
+      while (msg.scrollHeight > msg.clientHeight + 1 && f > 0.5) {
+        f = Math.round((f - 0.04) * 100) / 100;
+        root.style.setProperty('--fit', f);
+      }
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(root);
+    document.fonts?.addEventListener?.('loadingdone', fit);
+    document.fonts?.ready.then(fit);
+    return () => { ro.disconnect(); document.fonts?.removeEventListener?.('loadingdone', fit); };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, deps);
 }

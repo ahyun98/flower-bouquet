@@ -38,7 +38,7 @@
   position: absolute; left: 0; right: 0; height: 200%;
   display: flex; flex-direction: column;
   padding: 10cqw 10cqw 9cqw;
-  font-size: calc(5cqw * var(--card-font-scale));
+  font-size: calc(5cqw * var(--card-font-scale) * var(--fit, 1));
   line-height: 1.75;
 }
 .fold__back .fold__text { top: 0; }

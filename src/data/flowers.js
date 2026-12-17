@@ -3218,7 +3218,7 @@ export const WRAPPINGS = [
 export const LINERS = [
   {
     "id": "full1",
-    "name": "속지 4",
+    "name": "속지 L",
     "colors": [
       {
         "id": "beige",
@@ -3313,200 +3313,8 @@ export const LINERS = [
     ]
   },
   {
-    "id": "full2",
-    "name": "속지 5",
-    "colors": [
-      {
-        "id": "beige",
-        "label": "베이지",
-        "src": "liner/liner_full2_beige.webp",
-        "w": 401,
-        "h": 369,
-        "nx": 198,
-        "ny": 356,
-        "box": [
-          10,
-          10,
-          389,
-          358
-        ]
-      },
-      {
-        "id": "blue",
-        "label": "파랑",
-        "src": "liner/liner_full2_blue.webp",
-        "w": 399,
-        "h": 369,
-        "nx": 198,
-        "ny": 356,
-        "box": [
-          10,
-          10,
-          388,
-          358
-        ]
-      },
-      {
-        "id": "green",
-        "label": "초록",
-        "src": "liner/liner_full2_green.webp",
-        "w": 400,
-        "h": 369,
-        "nx": 198,
-        "ny": 356,
-        "box": [
-          10,
-          10,
-          388,
-          358
-        ]
-      },
-      {
-        "id": "purple",
-        "label": "보라",
-        "src": "liner/liner_full2_purple.webp",
-        "w": 399,
-        "h": 369,
-        "nx": 198,
-        "ny": 356,
-        "box": [
-          10,
-          10,
-          388,
-          358
-        ]
-      },
-      {
-        "id": "white",
-        "label": "흰색",
-        "src": "liner/liner_full2_white.webp",
-        "w": 399,
-        "h": 369,
-        "nx": 198,
-        "ny": 356,
-        "box": [
-          10,
-          10,
-          388,
-          358
-        ]
-      },
-      {
-        "id": "yellow",
-        "label": "노랑",
-        "src": "liner/liner_full2_yellow.webp",
-        "w": 401,
-        "h": 371,
-        "nx": 199,
-        "ny": 358,
-        "box": [
-          11,
-          11,
-          390,
-          359
-        ]
-      }
-    ]
-  },
-  {
-    "id": "medium1",
-    "name": "속지 2",
-    "colors": [
-      {
-        "id": "beige",
-        "label": "베이지",
-        "src": "liner/liner_medium1_beige.webp",
-        "w": 414,
-        "h": 571,
-        "nx": 208,
-        "ny": 395,
-        "box": [
-          10,
-          10,
-          403,
-          560
-        ]
-      },
-      {
-        "id": "blue",
-        "label": "파랑",
-        "src": "liner/liner_medium1_blue.webp",
-        "w": 415,
-        "h": 571,
-        "nx": 207,
-        "ny": 395,
-        "box": [
-          10,
-          10,
-          403,
-          560
-        ]
-      },
-      {
-        "id": "green",
-        "label": "초록",
-        "src": "liner/liner_medium1_green.webp",
-        "w": 416,
-        "h": 571,
-        "nx": 208,
-        "ny": 395,
-        "box": [
-          11,
-          10,
-          404,
-          560
-        ]
-      },
-      {
-        "id": "purple",
-        "label": "보라",
-        "src": "liner/liner_medium1_purple.webp",
-        "w": 414,
-        "h": 571,
-        "nx": 208,
-        "ny": 395,
-        "box": [
-          10,
-          10,
-          403,
-          560
-        ]
-      },
-      {
-        "id": "white",
-        "label": "흰색",
-        "src": "liner/liner_medium1_white.webp",
-        "w": 414,
-        "h": 571,
-        "nx": 208,
-        "ny": 395,
-        "box": [
-          10,
-          10,
-          403,
-          560
-        ]
-      },
-      {
-        "id": "yellow",
-        "label": "노랑",
-        "src": "liner/liner_medium1_yellow.webp",
-        "w": 416,
-        "h": 572,
-        "nx": 209,
-        "ny": 395,
-        "box": [
-          11,
-          10,
-          404,
-          560
-        ]
-      }
-    ]
-  },
-  {
     "id": "medium2",
-    "name": "속지 3",
+    "name": "속지 M",
     "colors": [
       {
         "id": "beige",
@@ -3602,7 +3410,7 @@ export const LINERS = [
   },
   {
     "id": "single",
-    "name": "속지 1",
+    "name": "속지 S",
     "colors": [
       {
         "id": "beige",

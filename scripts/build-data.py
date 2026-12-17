@@ -160,7 +160,7 @@ MAT_COLORS = {
 }
 WRAP_NAMES = {'wrapping1': '기본', 'wrapping2': '포장지 2'}     # 포장지 2 이름 확인 필요
 RIBBON_NAMES = {'ribbon1': '얇은 리본', 'ribbon2': '새틴 리본'}
-LINER_NAMES = {'single': '속지 1', 'medium1': '속지 2', 'medium2': '속지 3', 'full1': '속지 4', 'full2': '속지 5'}  # 이름 확인 필요
+LINER_NAMES = {'single': '속지 S', 'medium2': '속지 M', 'full1': '속지 L'}  # 모양은 크기별 자동 (S·M·L)
 
 wrappings = {}
 for f in sorted(os.listdir(os.path.join(IMG, 'wrapping'))):

@@ -33,7 +33,7 @@ const SIZES = [
   { max: Infinity, size: 'l', width: 800, liner: 'full1', rx: 225 },
 ];
 
-// 포장지 크기별 속지 모양: S=single, M=medium2, L=full1 (medium1·full2는 사용 안 함)
+// 포장지 크기별 속지 모양: S=single, M=medium2, L=full1
 export const linerKindFor = (total) => pickSize(total).liner;
 
 function pickSize(total) {

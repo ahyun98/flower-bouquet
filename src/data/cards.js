@@ -26,6 +26,13 @@ export const DELIVERY = [
 ];
 
 export const MESSAGE_MAX = 200;
+// 글이 짧으면 반장 카드(앞 표지·뒤 메시지, 뒤집기), 길면 접는 카드(아래→위 펼침)
+export const HALF_MAX = 60;          // 글자 수
+const HALF_MAX_LINES = 4;            // 줄바꿈이 많으면 짧아도 접는 카드
+export const isHalfCard = (m) => {
+  const t = (m?.text || '').trim();
+  return t.length <= HALF_MAX && t.split('\n').length <= HALF_MAX_LINES;
+};
 
 export const fontById = Object.fromEntries(FONTS.map((f) => [f.id, f]));
 export const fontOf = (m) => fontById[m?.font] || FONTS[0];

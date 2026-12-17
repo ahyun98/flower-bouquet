@@ -3,7 +3,7 @@ import { Navigate, useNavigate } from 'react-router-dom';
 import StepHeader from '../components/StepHeader';
 import HelpModal from '../components/HelpModal';
 import CardView from '../components/CardView';
-import { CARD_DESIGNS, FONTS, DELIVERY, MESSAGE_MAX, ensureCardFonts, fontOf } from '../data/cards';
+import { CARD_DESIGNS, FONTS, DELIVERY, MESSAGE_MAX, ensureCardFonts, fontOf, isHalfCard, HALF_MAX } from '../data/cards';
 import { useBouquet, flowerTotal } from '../store/BouquetContext';
 import './MessageCard.css';
 
@@ -66,7 +66,7 @@ export default function MessageCard() {
           </div>
         </Section>
 
-        <Section title="메시지 (선택)">
+        <Section title="메시지 (선택)" note={`${HALF_MAX}자까지는 반장 카드, 넘으면 접는 카드가 돼요`}>
           <label className="msg__field">
             <span>To.</span>
             <input value={m.to} maxLength={NAME_MAX} placeholder="받는 분" style={inputFont(15)} onFocus={() => setSide('inside')}
@@ -76,7 +76,9 @@ export default function MessageCard() {
             <textarea value={m.text} maxLength={MESSAGE_MAX} rows={5} style={inputFont(15)} onFocus={() => setSide('inside')}
               placeholder="전하고 싶은 마음을 적어 주세요" aria-label="메시지"
               onChange={(e) => set({ text: e.target.value })} />
-            <span className="msg__count">{m.text.length} / {MESSAGE_MAX}</span>
+            <span className="msg__count">
+              {m.text.length} / {MESSAGE_MAX} · {isHalfCard(m) ? '반장 카드' : '접는 카드'}
+            </span>
           </div>
           <label className="msg__field">
             <span>From.</span>
@@ -117,10 +119,11 @@ export default function MessageCard() {
   );
 }
 
-function Section({ title, children }) {
+function Section({ title, note, children }) {
   return (
     <section className="msg__section">
       <h2 className="msg__h">{title}</h2>
+      {note && <p className="msg__note">{note}</p>}
       {children}
     </section>
   );

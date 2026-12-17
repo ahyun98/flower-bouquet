@@ -51,9 +51,25 @@
 .fold__msg.is-empty { opacity: 0.5; }
 .fold__from { text-align: right; font-weight: normal; }
 
+/* 반장 카드: 한 장 앞뒤 (Y축으로 뒤집기) */
+.flip { position: relative; aspect-ratio: 540 / 379; perspective: 1400px; container-type: inline-size; }
+.flip__body {
+  position: absolute; inset: 0; transform-style: preserve-3d;
+  transition: transform 1s cubic-bezier(0.45, 0, 0.2, 1);
+}
+.flip.is-open .flip__body { transform: rotateY(180deg); }
+.flip__face {
+  position: absolute; inset: 0; overflow: hidden;
+  background-size: 100% 100%; background-repeat: no-repeat;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  box-shadow: 0 8px 22px rgba(40, 12, 16, 0.22);
+}
+.flip__back { transform: rotateY(180deg); }
+.flip .fold__text { top: 0; height: 100%; padding: 8cqw 9cqw 7cqw; }
+
 /* 작은 카드: 표지만 */
 .fold--mini { aspect-ratio: 540 / 379; box-shadow: 0 3px 10px rgba(40, 12, 16, 0.25); }
 
 @media (prefers-reduced-motion: reduce) {
-  .fold__body, .fold__flap { transition: none; }
+  .fold__body, .fold__flap, .flip__body { transition: none; }
 }

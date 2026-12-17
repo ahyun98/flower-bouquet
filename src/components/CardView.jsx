@@ -1,10 +1,12 @@
-import { designOf, fontOf } from '../data/cards';
+import { designOf, fontOf, isHalfCard } from '../data/cards';
 import { imgUrl } from '../lib/catalog';
 import '../styles/card-fonts.css';
 import './CardView.css';
 
 /*
-  접는 메시지 카드 (아래에서 위로 펼침)
+  메시지 카드: 글 길이에 따라 자동
+  - 반장 카드 (짧은 글): 앞 표지 → 뒤집으면 뒷면에 메시지
+  - 접는 카드 (긴 글): 아래에서 위로 펼침
   - side: 'cover' 닫힘(표지) / 'inside' 펼침(내용). 바뀌면 윗장이 접힌 선을 축으로 스르르 넘어감
   - size: 'full' | 'mini' (꽃다발에 꽂힌 작은 카드 = 표지만)
   - 그림은 CSS 배경 이미지로 깔아 강제 다크모드에서도 색이 뒤집히지 않게 함
@@ -25,6 +27,18 @@ export default function CardView({ message, side = 'inside', size = 'full', clas
       <p className="fold__from">From. {message.from || '보내는 분'}</p>
     </div>
   );
+
+  if (isHalfCard(message)) {
+    return (
+      <div className={`flip${side === 'inside' ? ' is-open' : ''} ${className}`}
+        role="img" aria-label={side === 'inside' ? `메시지 카드: ${message.text || ''}` : '메시지 카드 표지'}>
+        <div className="flip__body">
+          <div className="flip__face flip__front" style={bg(d.cover)} />
+          <div className="flip__face flip__back" style={bg(d.inside)}>{text}</div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={`fold${side === 'inside' ? ' is-open' : ''} ${className}`}

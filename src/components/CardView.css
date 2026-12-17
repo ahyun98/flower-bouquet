@@ -46,7 +46,7 @@
 .fold__to { font-weight: normal; }   /* 손글씨 폰트는 굵기 1종 → 가짜 굵게 방지 */
 .fold__msg {
   flex: 1; margin-top: 4cqw; overflow: hidden;
-  white-space: pre-wrap; word-break: keep-all; overflow-wrap: anywhere;
+  white-space: pre-wrap; word-break: break-all; overflow-wrap: anywhere;   /* 긴 단어도 글자 단위로 다음 줄로 */
 }
 .fold__msg.is-empty { opacity: 0.5; }
 .fold__from { text-align: right; font-weight: normal; }

@@ -6,7 +6,8 @@ export const wrappingById = Object.fromEntries(WRAPPINGS.map((w) => [w.id, w]));
 export const linerById = Object.fromEntries(LINERS.map((l) => [l.id, l]));
 export const ribbonById = Object.fromEntries(RIBBONS.map((r) => [r.id, r]));
 
-export const imgUrl = (src) => `${import.meta.env.BASE_URL}images/${src}`;
+// ?v=배포 번호: 배포마다 바뀌어 캐시된 예전 이미지를 쓰지 않음
+export const imgUrl = (src) => `${import.meta.env.BASE_URL}images/${src}?v=${__ASSET_V__}`;
 
 // 꽃말 첫 구절 ("기적, 이루어질 수…" → "기적")
 export const shortMeaning = (m) => (m || '').split(/[,.]/)[0].trim();

@@ -11,7 +11,7 @@ const NECK = { x: 500, y: 930 };
 const FLOWER_SCALE = 0.5;
 const SIZE_JITTER = 0.1;
 // 그림 자체가 큰 꽃 보정 (해바라기 원본이 다른 꽃보다 약 1.5배 큼)
-const FLOWER_SIZE = { sunflower: 0.6, tulip: 1.12 };
+const FLOWER_SIZE = { sunflower: 0.6, tulip: 1.12, cotton: 0.7 };
 // 꽃별로 더 깊이 꽂기 (원본 이미지 px). 튤립은 잎 때문에 기준점이 낮아 머리가 위로 솟음
 const FLOWER_SINK = { tulip: 110 };   // 송이마다 ±10% 크기 변화
 const LEAF_SCALE = 0.55;

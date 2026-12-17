@@ -1,4 +1,5 @@
 :root {
+  color-scheme: only light;   /* 강제 다크모드 끄기 */
   /* 배경 */
   --color-bg: #FDFCF8;
   --color-bg-sub: #F3F0E9;

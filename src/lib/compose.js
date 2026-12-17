@@ -14,11 +14,11 @@ const LEAF_SCALE = 0.55;
 const RIBBON_WIDTH = { ribbon1: 0.42, ribbon2: 0.3 };
 
 // 포장지·리본을 고르지 않았을 때 줄기를 묶는 끈 (scripts/make-twine.py 로 생성)
-// w·h: 이미지 크기, kx·ky: 매듭 위치, width: 줄기 묶음 굵기에 맞춘 표시 너비
+// w·h: 이미지 크기, kx·ky: 매듭 위치 (표시 너비는 줄기 묶음 굵기에 맞춤)
 const TWINE = {
-  s: { src: 'twine/twine_s.webp', w: 480, h: 260, kx: 240, ky: 75, width: 80 },
-  m: { src: 'twine/twine_m.webp', w: 492, h: 365, kx: 248, ky: 112, width: 120 },
-  l: { src: 'twine/twine_l.webp', w: 506, h: 479, kx: 254, ky: 150, width: 160 },
+  s: { src: 'twine/twine_s.webp', w: 480, h: 260, kx: 240, ky: 75 },
+  m: { src: 'twine/twine_m.webp', w: 492, h: 365, kx: 248, ky: 112 },
+  l: { src: 'twine/twine_l.webp', w: 506, h: 479, kx: 254, ky: 150 },
 };
 // 송이 수 → 끈 크기 (S 1송이용 / M 3~6송이용 / L 10송이 이상)
 const twineSize = (n) => (n <= 2 ? 's' : n <= 9 ? 'm' : 'l');
@@ -66,8 +66,8 @@ function layerBounds(layers) {
     for (let [x, y] of pts) {
       if (l.rot) {
         y += l.ty;
-        const r = (l.rot * Math.PI) / 180, dx = x - NECK.x, dy = y - NECK.y;
-        x = NECK.x + dx * Math.cos(r) - dy * Math.sin(r);
+        const r = (l.rot * Math.PI) / 180, dx = x - l.px, dy = y - NECK.y;
+        x = l.px + dx * Math.cos(r) - dy * Math.sin(r);
         y = NECK.y + dx * Math.sin(r) + dy * Math.cos(r);
       }
       x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y);
@@ -76,22 +76,24 @@ function layerBounds(layers) {
   return { x0, y0, x1, y1 };
 }
 
-function placeStem(img, scale, target, sinkJitter = 0, maxShift = Infinity) {
+// px: 줄기가 묶는 높이(NECK.y)를 지나는 가로 위치 (묶음 굵기만큼 흩어짐)
+function placeStem(img, scale, target, sinkJitter = 0, maxShift = Infinity, px = NECK.x) {
   const len = (img.by - img.hy) * scale;               // 줄기 끝 ~ 꽃머리 길이
-  const dx = target.x - NECK.x;
+  const dx = target.x - px;
   const dy = NECK.y - target.y;
   const dist = Math.hypot(dx, dy);
   const angle = (Math.atan2(dx, dy) * 180) / Math.PI;
   const shift = Math.min(dist - len + sinkJitter, maxShift);   // +면 위로 올림
   return {
     src: img.src,
-    x: NECK.x - img.bx * scale,
+    x: px - img.bx * scale,
     y: NECK.y - img.by * scale,
     w: img.w * scale,
     h: img.h * scale,
     rot: angle,
     ty: -shift,
-    transform: `rotate(${angle.toFixed(2)} ${NECK.x} ${NECK.y}) translate(0 ${(-shift).toFixed(1)})`,
+    px,
+    transform: `rotate(${angle.toFixed(2)} ${px.toFixed(1)} ${NECK.y}) translate(0 ${(-shift).toFixed(1)})`,
   };
 }
 
@@ -144,16 +146,24 @@ export function composeBouquet(state) {
 
   const fScale = sz.flowerScale || FLOWER_SCALE;
   let headCy;
+  // 포장지 없을 때: 줄기를 실제 묶음처럼 모으고(굵기 bw) 묶는 지점 아래로 줄기가 이어지게
+  const bundle = Math.min(14 + 5 * total, 90);
+  const BELOW = 95;                           // 묶는 지점 아래로 내려오는 줄기 길이(평균)
+  const rx = hasWrap ? sz.rx : sz.rx * 0.8;   // 포장지 없으면 덜 펼침
   if (hasWrap) {
     // 꽃머리 높이: 포장지 앞면 위쪽 가장자리 근처
     headCy = NECK.y - (NECK.y - wY) * 0.58;
   } else {
-    // 평균 줄기 길이의 75% 지점 → 줄기 끝이 묶는 지점 아래로 내려옴
     const lens = flowers.map((c) => (c.images[0].by - c.images[0].hy) * fScale);
     const avg = lens.length ? lens.reduce((a, b) => a + b, 0) / lens.length : 280;
-    headCy = NECK.y - avg * 0.75;
+    headCy = NECK.y - (avg - BELOW) * 0.95;
   }
-  const maxShift = hasWrap ? Infinity : -20;   // 포장지 없으면 줄기가 리본 위로 끊겨 보이지 않게
+  const stemOpts = (target) => {
+    if (hasWrap) return [Infinity, NECK.x];
+    const side = Math.max(-1, Math.min(1, (target.x - NECK.x) / rx));
+    const px = NECK.x + side * bundle * 0.42 + (rand() - 0.5) * bundle * 0.2;
+    return [-(BELOW - 25 + rand() * 50), px];
+  };
 
   // 잎: 바깥쪽, 꽃 뒤
   leaves.forEach((leaf, i) => {
@@ -162,17 +172,17 @@ export function composeBouquet(state) {
     const side = i % 2 ? 1 : -1;
     const spread = 0.55 + t * 0.45;
     const target = {
-      x: NECK.x + side * sz.rx * spread * 1.05,
+      x: NECK.x + side * rx * spread * 1.05,
       y: headCy - 40 - rand() * 40 + spread * 30,
     };
-    layers.push({ key: `leaf-${i}`, ...placeStem(img, LEAF_SCALE, target, 30 + rand() * 30, maxShift) });
+    layers.push({ key: `leaf-${i}`, ...placeStem(img, LEAF_SCALE, target, 30 + rand() * 30, ...stemOpts(target)) });
   });
 
   // 꽃: 뒤쪽(위)부터 앞쪽(아래) 순서로
-  const targets = headTargets(flowers.length, sz.rx, headCy, rand).sort((a, b) => a.y - b.y);
+  const targets = headTargets(flowers.length, rx, headCy, rand).sort((a, b) => a.y - b.y);
   flowers.forEach((color, i) => {
     const img = color.images[Math.floor(rand() * color.images.length)];
-    layers.push({ key: `flower-${i}`, ...placeStem(img, fScale, targets[i], rand() * 10, maxShift) });
+    layers.push({ key: `flower-${i}`, ...placeStem(img, fScale, targets[i], rand() * 10, ...stemOpts(targets[i])) });
   });
 
   if (hasWrap) layers.push({ key: 'wrap-front', src: wImg.front, ...wRect });
@@ -189,8 +199,8 @@ export function composeBouquet(state) {
     });
   } else if (!hasWrap && total > 0) {
     // 포장지·리본 모두 없음 → 끈으로 묶기 (빈 꽃다발엔 표시 안 함)
-    const t = TWINE[twineSize(flowers.length + leaves.length)];
-    const k = t.width / t.w;
+    const t = TWINE[twineSize(total)];
+    const k = Math.max(bundle * 1.5, 52) / t.w;   // 줄기 묶음 굵기에 맞춤 (매듭이 보이게 최소 52)
     layers.push({
       key: 'twine', src: t.src,
       x: NECK.x - t.kx * k, y: NECK.y - t.ky * k,

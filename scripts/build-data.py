@@ -2,6 +2,8 @@
 실행: python3 scripts/build-data.py
 """
 import os, re, json
+import numpy as np
+from PIL import Image
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMG = os.path.join(ROOT, 'public', 'images')
 
@@ -85,6 +87,34 @@ LEAVES = [  # id, 이름, 파일 접두어
  ('leaf1', '잎 1', 'leaf1'), ('leaf2', '잎 2', 'leaf2'), ('leaf3', '잎 3', 'leaf3'), ('leaf4', '잎 4', 'leaf4'),
 ]
 
+def alpha(rel):
+    return np.array(Image.open(os.path.join(IMG, rel)).convert('RGBA'))[..., 3] > 40
+
+def stem(rel):
+    """꽃·잎 이미지: 크기, 줄기 끝 x(bx), 줄기 끝 y(by), 꽃머리 중심 y(hy)"""
+    m = alpha(rel); H, W = m.shape
+    ys = np.where(m.any(1))[0]; by = int(ys[-1])
+    xs = np.where(m[max(by - 6, 0):by + 1].any(0))[0]
+    bx = int((xs[0] + xs[-1]) / 2)
+    top = int(ys[0]); lim = top + int((by - top) * 0.45)
+    widths = [(np.where(m[y])[0][-1] - np.where(m[y])[0][0]) if m[y].any() else 0 for y in range(top, lim)]
+    hy = top + int(np.argmax(widths))
+    return {'src': rel, 'w': W, 'h': H, 'bx': bx, 'by': by, 'hy': hy}
+
+def neck(rel, lo, hi):
+    """가장 좁은 가로줄 = 묶는 지점 (x, y)"""
+    m = alpha(rel); H, W = m.shape; best = None
+    for y in range(int(H * lo), int(H * hi)):
+        xs = np.where(m[y])[0]
+        if len(xs) < 5: continue
+        w = xs[-1] - xs[0]
+        if best is None or w < best[0]: best = (w, y, (xs[0] + xs[-1]) / 2)
+    return round(best[2]), best[1]
+
+def bbox(rel):
+    m = alpha(rel); ys = np.where(m.any(1))[0]; xs = np.where(m.any(0))[0]
+    return [int(xs[0]), int(ys[0]), int(xs[-1]), int(ys[-1])]
+
 def themes(s):
     out = s.split() if s else []
     assert all(t in THEMES for t in out), s
@@ -107,7 +137,7 @@ for fid, name, meaning, th, note, over in F:
         ct = themes(o[1]) if o[1] else themes(th)
         assert cm is not None and cm != None, (fid, cid)
         colors.append({'id': cid, 'label': o[2] or COLORS[cid][0], 'group': COLORS[cid][1],
-                       'meaning': cm, 'themes': ct, 'images': imgs})
+                       'meaning': cm, 'themes': ct, 'images': [stem(i) for i in imgs]})
     assert colors, fid
     flowers.append({'id': fid, 'name': name, 'note': note, 'colors': colors})
 
@@ -120,14 +150,68 @@ for lid, name, prefix in LEAVES:
     imgs = ['leaf/' + f for f in lfiles if re.match(rf'^{prefix}_(front|side)(?:_\d)?\.webp$', f)]
     assert imgs, lid
     lused.update(i[5:] for i in imgs)
-    leaves.append({'id': lid, 'name': name, 'images': imgs})
+    leaves.append({'id': lid, 'name': name, 'images': [stem(i) for i in imgs]})
 assert set(lfiles) == lused, set(lfiles) - lused
+
+MAT_COLORS = {
+    'black': '검정', 'blue': '파랑', 'pink': '분홍', 'white': '흰색', 'yellow': '노랑',
+    'burgundy': '버건디', 'green': '초록', 'lightgreen': '연두', 'lilac': '라일락',
+    'purple': '보라', 'red': '빨강', 'skyblue': '하늘색', 'navy': '남색', 'beige': '베이지',
+}
+WRAP_NAMES = {'wrapping1': '기본', 'wrapping2': '포장지 2'}     # 포장지 2 이름 확인 필요
+RIBBON_NAMES = {'ribbon1': '얇은 리본', 'ribbon2': '새틴 리본'}
+LINER_NAMES = {'single': '속지 1', 'medium1': '속지 2', 'medium2': '속지 3', 'full1': '속지 4', 'full2': '속지 5'}  # 이름 확인 필요
+
+wrappings = {}
+for f in sorted(os.listdir(os.path.join(IMG, 'wrapping'))):
+    m = re.match(r'^(wrapping\d)_([sml])_([a-z]+)_front\.webp$', f)
+    if not m: continue
+    t, size, color = m.groups()
+    front = 'wrapping/' + f; back = front.replace('_front', '_back')
+    w, h = Image.open(os.path.join(IMG, front)).size
+    nx, ny = neck(front, 0.5, 0.92)
+    wrappings.setdefault(t, {'id': t, 'name': WRAP_NAMES[t], 'colors': {}})
+    wrappings[t]['colors'].setdefault(color, {'id': color, 'label': MAT_COLORS[color], 'sizes': {}})
+    wrappings[t]['colors'][color]['sizes'][size] = {
+        'front': front, 'back': back, 'w': w, 'h': h, 'nx': nx, 'ny': ny, 'box': bbox(back)}
+wrappings = [dict(v, colors=list(v['colors'].values())) for v in wrappings.values()]
+
+liners = {}
+for f in sorted(os.listdir(os.path.join(IMG, 'liner'))):
+    m = re.match(r'^liner_([a-z]+\d?)_([a-z]+)\.webp$', f)
+    kind, color = m.groups(); rel = 'liner/' + f
+    w, h = Image.open(os.path.join(IMG, rel)).size
+    if kind == 'single':
+        b = bbox(rel); nx, ny = round((b[0] + b[2]) / 2), b[3]
+    else:
+        nx, ny = neck(rel, 0.55, 0.97)
+    liners.setdefault(kind, {'id': kind, 'name': LINER_NAMES[kind], 'colors': []})
+    liners[kind]['colors'].append({'id': color, 'label': MAT_COLORS[color], 'src': rel,
+                                   'w': w, 'h': h, 'nx': nx, 'ny': ny, 'box': bbox(rel)})
+liners = list(liners.values())
+
+ribbons = {}
+for f in sorted(os.listdir(os.path.join(IMG, 'ribbon'))):
+    m = re.match(r'^(ribbon\d)_([a-z]+)\.webp$', f)
+    t, color = m.groups(); rel = 'ribbon/' + f
+    a_ = alpha(rel); H, W = a_.shape
+    # 매듭: 가로로 가장 넓은 줄(나비 날개) 부근의 가운데
+    widths = [(np.where(a_[y])[0][-1] - np.where(a_[y])[0][0]) if a_[y].any() else 0 for y in range(H // 2)]
+    ky = int(np.argmax(widths))
+    ribbons.setdefault(t, {'id': t, 'name': RIBBON_NAMES[t], 'colors': []})
+    ribbons[t]['colors'].append({'id': color, 'label': MAT_COLORS[color], 'src': rel,
+                                 'w': W, 'h': H, 'kx': W // 2, 'ky': ky})
+ribbons = list(ribbons.values())
 
 js = ('// 자동 생성 파일: scripts/build-data.py 를 수정한 뒤 다시 실행하세요.\n'
       f'export const THEMES = {json.dumps(THEMES, ensure_ascii=False)};\n\n'
       f'export const FLOWERS = {json.dumps(flowers, ensure_ascii=False, indent=2)};\n\n'
-      f'export const LEAVES = {json.dumps(leaves, ensure_ascii=False, indent=2)};\n')
+      f'export const LEAVES = {json.dumps(leaves, ensure_ascii=False, indent=2)};\n\n'
+      f'export const WRAPPINGS = {json.dumps(wrappings, ensure_ascii=False, indent=2)};\n\n'
+      f'export const LINERS = {json.dumps(liners, ensure_ascii=False, indent=2)};\n\n'
+      f'export const RIBBONS = {json.dumps(ribbons, ensure_ascii=False, indent=2)};\n')
 open(os.path.join(ROOT, 'src', 'data', 'flowers.js'), 'w').write(js)
+print(len(wrappings), 'wrappings,', len(liners), 'liners,', len(ribbons), 'ribbons')
 print(len(flowers), 'flowers,', sum(len(f['colors']) for f in flowers), 'colors,', len(leaves), 'leaves')
 for f in flowers:
     print(f"{f['name']}: " + ', '.join(f"{c['label']}({c['meaning'] or '확인 필요'}|{'/'.join(c['themes']) or '-'})" for c in f['colors']))

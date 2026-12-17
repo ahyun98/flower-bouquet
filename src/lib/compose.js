@@ -1,0 +1,147 @@
+import { rng, shuffle } from './random';
+import { flowerById, leafById, wrappingById, linerById, ribbonById, findColor } from './catalog';
+
+/*
+  꽃다발 레이어 계산 (SVG 좌표계 1000 × 1200)
+  순서: 포장지 뒤 → 속지 → 잎 → 꽃 → 포장지 앞 → 리본
+  모든 꽃·잎은 줄기 끝을 묶는 지점(NECK)에 모으고, 꽃머리 목표 위치를 향해 회전
+*/
+export const VIEW = { w: 1000, h: 1200 };
+const NECK = { x: 500, y: 930 };
+const FLOWER_SCALE = 0.5;
+const LEAF_SCALE = 0.55;
+
+// 송이 수 → 포장지 크기, 너비
+const SIZES = [
+  { max: 3, size: 's', width: 460, liner: 'single', rx: 95 },
+  { max: 9, size: 'm', width: 680, liner: 'medium1', rx: 175 },
+  { max: Infinity, size: 'l', width: 800, liner: 'full1', rx: 225 },
+];
+
+function pickSize(total) {
+  return SIZES.find((s) => total <= s.max);
+}
+
+// 해당 크기가 없으면 가까운 크기로 (예: 포장지2 버건디는 s 없음)
+function wrapImage(colorObj, size) {
+  const order = { s: ['s', 'm', 'l'], m: ['m', 'l', 's'], l: ['l', 'm', 's'] }[size];
+  for (const k of order) if (colorObj.sizes[k]) return colorObj.sizes[k];
+  return null;
+}
+
+// 꽃머리 목표 위치: 해바라기씨 배열로 반타원 안에 고르게
+function headTargets(n, rx, cy, rand) {
+  const out = [];
+  const ry = rx * 0.62;
+  for (let i = 0; i < n; i++) {
+    const r = n === 1 ? 0 : Math.sqrt((i + 0.5) / n);   // 1송이는 가운데
+    const a = i * 2.39996 + rand() * 0.25;
+    out.push({
+      x: NECK.x + Math.cos(a) * r * rx,
+      y: cy + Math.sin(a) * r * ry - (1 - r) * 25,   // 가운데를 살짝 높게(돔 모양)
+    });
+  }
+  return out;
+}
+
+// 이미지 한 장을 "줄기 끝 → 목표 지점" 으로 배치
+function placeStem(img, scale, target, sinkJitter = 0) {
+  const len = (img.by - img.hy) * scale;               // 줄기 끝 ~ 꽃머리 길이
+  const dx = target.x - NECK.x;
+  const dy = NECK.y - target.y;
+  const dist = Math.hypot(dx, dy);
+  const angle = (Math.atan2(dx, dy) * 180) / Math.PI;
+  const shift = dist - len + sinkJitter;               // +면 위로 올림
+  return {
+    src: img.src,
+    x: NECK.x - img.bx * scale,
+    y: NECK.y - img.by * scale,
+    w: img.w * scale,
+    h: img.h * scale,
+    transform: `rotate(${angle.toFixed(2)} ${NECK.x} ${NECK.y}) translate(0 ${(-shift).toFixed(1)})`,
+  };
+}
+
+export function composeBouquet(state) {
+  const rand = rng(state.seed);
+
+  // 꽃 인스턴스 펼치기 (rose:blue ×2 → 2개)
+  let flowers = [];
+  for (const [key, count] of Object.entries(state.flowers)) {
+    const [fid, cid] = key.split(':');
+    const color = findColor(flowerById[fid]?.colors || [], cid);
+    if (!color) continue;
+    for (let i = 0; i < count; i++) flowers.push(color);
+  }
+  let leaves = [];
+  for (const [lid, count] of Object.entries(state.leaves)) {
+    const leaf = leafById[lid];
+    if (!leaf) continue;
+    for (let i = 0; i < count; i++) leaves.push(leaf);
+  }
+  flowers = shuffle(flowers, rand);
+  leaves = shuffle(leaves, rand);
+
+  const total = flowers.length + leaves.length;
+  const sz = pickSize(Math.max(flowers.length, 1));
+  const layers = [];
+
+  // 포장지
+  const wType = wrappingById[state.wrapping.type];
+  const wColor = findColor(wType.colors, state.wrapping.color) || wType.colors[0];
+  const wImg = wrapImage(wColor, sz.size);
+  const wScale = sz.width / (wImg.box[2] - wImg.box[0]);
+  const wX = NECK.x - wImg.nx * wScale;
+  const wY = NECK.y - wImg.ny * wScale;
+  const wRect = { x: wX, y: wY, w: wImg.w * wScale, h: wImg.h * wScale };
+  layers.push({ key: 'wrap-back', src: wImg.back, ...wRect });
+
+  // 속지
+  const lType = linerById[state.liner.type === 'auto' ? sz.liner : state.liner.type];
+  if (lType) {
+    const lc = findColor(lType.colors, state.liner.color) || lType.colors[0];
+    const lScale = (sz.width * 0.86) / (lc.box[2] - lc.box[0]);
+    layers.push({
+      key: 'liner', src: lc.src,
+      x: NECK.x - lc.nx * lScale, y: NECK.y - lc.ny * lScale + 10,
+      w: lc.w * lScale, h: lc.h * lScale,
+    });
+  }
+
+  // 꽃머리 높이: 포장지 앞면 위쪽 가장자리 근처
+  const headCy = NECK.y - (NECK.y - wY) * 0.58;
+
+  // 잎: 바깥쪽, 꽃 뒤
+  leaves.forEach((leaf, i) => {
+    const img = leaf.images[Math.floor(rand() * leaf.images.length)];
+    const t = leaves.length === 1 ? 0.5 : i / (leaves.length - 1);
+    const side = i % 2 ? 1 : -1;
+    const spread = 0.55 + t * 0.45;
+    const target = {
+      x: NECK.x + side * sz.rx * spread * 1.05,
+      y: headCy - 40 - rand() * 40 + spread * 30,
+    };
+    layers.push({ key: `leaf-${i}`, ...placeStem(img, LEAF_SCALE, target, 30 + rand() * 30) });
+  });
+
+  // 꽃: 뒤쪽(위)부터 앞쪽(아래) 순서로
+  const targets = headTargets(flowers.length, sz.rx, headCy, rand).sort((a, b) => a.y - b.y);
+  flowers.forEach((color, i) => {
+    const img = color.images[Math.floor(rand() * color.images.length)];
+    layers.push({ key: `flower-${i}`, ...placeStem(img, FLOWER_SCALE, targets[i], rand() * 10) });
+  });
+
+  layers.push({ key: 'wrap-front', src: wImg.front, ...wRect });
+
+  // 리본: 매듭을 묶는 지점에
+  const rType = ribbonById[state.ribbon.type];
+  const rc = findColor(rType.colors, state.ribbon.color) || rType.colors[0];
+  const rScale = (sz.width * 0.42) / rc.w;
+  layers.push({
+    key: 'ribbon', src: rc.src,
+    x: NECK.x - rc.kx * rScale, y: NECK.y - rc.ky * rScale,
+    w: rc.w * rScale, h: rc.h * rScale,
+  });
+
+  return { layers, total };
+}

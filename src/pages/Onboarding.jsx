@@ -33,7 +33,7 @@ export default function Onboarding() {
   // 페이드아웃 후 이동
   useEffect(() => {
     if (!leaving) return;
-    const t = setTimeout(() => navigate('/theme'), T.fade);
+    const t = setTimeout(() => navigate('/build'), T.fade);
     return () => clearTimeout(t);
   }, [leaving, navigate]);
 

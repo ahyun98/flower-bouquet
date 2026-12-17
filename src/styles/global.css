@@ -39,3 +39,17 @@ a { color: inherit; text-decoration: none; }
     box-shadow: 0 0 40px rgba(32, 51, 29, 0.08);
   }
 }
+
+/* ── 공통 버튼 ── */
+.btn-primary {
+  width: 100%;
+  height: 50px;
+  flex: none;
+  border-radius: 14px;
+  background: var(--color-brown);
+  color: var(--color-bg);
+  font-size: 17px;
+  font-weight: 700;
+}
+.btn-primary:disabled { opacity: 0.4; cursor: default; }
+.btn-primary:focus-visible { outline: 2px solid var(--color-brown); outline-offset: 3px; }

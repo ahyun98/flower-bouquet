@@ -1,0 +1,69 @@
+import { createContext, useContext, useEffect, useReducer } from 'react';
+
+/*
+  꽃다발 상태
+  flowers: { "rose:blue": 2, ... }   꽃id:색id → 송이 수
+  leaves:  { "ruscus": 1, ... }
+  wrapping / liner / ribbon: { type, color }
+  seed: 배치 시드 (섞기 버튼)
+*/
+export const MAX_FLOWERS = 20;   // TODO(확인 필요): 최대 송이 수
+export const MAX_LEAVES = 10;    // TODO(확인 필요): 최대 잎 수
+
+const initial = {
+  flowers: {},
+  leaves: {},
+  wrapping: { type: 'wrapping1', color: 'white' },
+  liner: { type: 'auto', color: 'white' },   // auto = 송이 수에 맞춰 자동
+  ribbon: { type: 'ribbon1', color: 'pink' },
+  seed: 1,
+};
+
+const sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
+export const flowerTotal = (s) => sum(s.flowers);
+export const leafTotal = (s) => sum(s.leaves);
+
+function setCounts(map, updates, max) {
+  const next = { ...map };
+  for (const [k, v] of Object.entries(updates)) {
+    if (v > 0) next[k] = v; else delete next[k];
+  }
+  return sum(next) <= max ? next : map;
+}
+
+function reducer(state, action) {
+  switch (action.type) {
+    case 'setFlowers':   // updates: { "rose:blue": 2, "rose:red": 0 }
+      return { ...state, flowers: setCounts(state.flowers, action.updates, MAX_FLOWERS) };
+    case 'setLeaves':
+      return { ...state, leaves: setCounts(state.leaves, action.updates, MAX_LEAVES) };
+    case 'shuffle':
+      return { ...state, seed: Math.floor(Math.random() * 1e9) };
+    case 'reset':
+      return initial;
+    default:
+      return state;
+  }
+}
+
+const KEY = 'bouquet-draft';
+const Ctx = createContext(null);
+
+export function BouquetProvider({ children }) {
+  const [state, dispatch] = useReducer(reducer, initial, (init) => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(KEY));
+      return saved ? { ...init, ...saved } : init;
+    } catch {
+      return init;
+    }
+  });
+
+  useEffect(() => {
+    try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch { /* 무시 */ }
+  }, [state]);
+
+  return <Ctx.Provider value={{ state, dispatch }}>{children}</Ctx.Provider>;
+}
+
+export const useBouquet = () => useContext(Ctx);

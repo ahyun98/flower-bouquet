@@ -1,0 +1,10 @@
+.stepper { display: flex; align-items: center; gap: 4px; flex: none; }
+.stepper__btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--color-chip); color: var(--color-brown);
+}
+.stepper__btn--strong { background: var(--color-brown); color: var(--color-bg); }
+.stepper__btn:disabled { opacity: 0.4; cursor: default; }
+.stepper__btn:focus-visible { outline: 2px solid var(--color-brown); outline-offset: 2px; }
+.stepper__value { min-width: 28px; text-align: center; font-size: 16px; color: var(--color-brown); }

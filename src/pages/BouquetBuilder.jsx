@@ -61,6 +61,7 @@ export default function BouquetBuilder() {
   const matShown = matItems.filter((i) => matFilter.colors.length === 0 || matFilter.colors.includes(i.color));
   const current = matTab === 'wrapping' ? state.wrapping : state.ribbon;
   const currentLabel = (() => {
+    if (!current) return '포장지 없음';
     const t = (matTab === 'wrapping' ? wrappingById : ribbonById)[current.type];
     return `${t.name} ${findColor(t.colors, current.color)?.label ?? ''}`;
   })();
@@ -234,14 +235,19 @@ export default function BouquetBuilder() {
                 <IconFilter /> 색 필터{matFilter.colors.length > 0 && <b>{matFilter.colors.length}</b>}
               </button>
             </div>
-            <p className="builder__count">{matShown.length}개 · {currentLabel} 선택</p>
+            <p className="builder__count">{matShown.length}개 · {current ? `${currentLabel} 선택` : currentLabel}</p>
             <ul className="cards">
               {matShown.map((i) => {
-                const picked = current.type === i.type && current.color === i.color;
+                const picked = !!current && current.type === i.type && current.color === i.color;
                 return (
                   <li key={i.key}>
                     <button type="button" className={`card card--mat ${picked ? 'is-picked' : ''}`} aria-pressed={picked}
-                      onClick={() => dispatch({ type: matTab === 'wrapping' ? 'setWrapping' : 'setRibbon', value: { type: i.type, color: i.color } })}>
+                      onClick={() => {
+                        const value = { type: i.type, color: i.color };
+                        // 포장지는 선택된 카드를 다시 누르면 해제 (포장지 없음)
+                        if (matTab === 'wrapping') dispatch({ type: 'setWrapping', value: picked ? null : value });
+                        else dispatch({ type: 'setRibbon', value });
+                      }}>
                       <span className="card__thumb">
                         {i.imgs.map((src) => <img key={src} src={imgUrl(src)} alt="" loading="lazy" />)}
                       </span>

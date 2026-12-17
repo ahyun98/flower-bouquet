@@ -48,13 +48,13 @@ function headTargets(n, rx, cy, rand) {
 }
 
 // 이미지 한 장을 "줄기 끝 → 목표 지점" 으로 배치
-function placeStem(img, scale, target, sinkJitter = 0) {
+function placeStem(img, scale, target, sinkJitter = 0, maxShift = Infinity) {
   const len = (img.by - img.hy) * scale;               // 줄기 끝 ~ 꽃머리 길이
   const dx = target.x - NECK.x;
   const dy = NECK.y - target.y;
   const dist = Math.hypot(dx, dy);
   const angle = (Math.atan2(dx, dy) * 180) / Math.PI;
-  const shift = dist - len + sinkJitter;               // +면 위로 올림
+  const shift = Math.min(dist - len + sinkJitter, maxShift);   // +면 위로 올림
   return {
     src: img.src,
     x: NECK.x - img.bx * scale,
@@ -89,18 +89,19 @@ export function composeBouquet(state) {
   const sz = pickSize(Math.max(flowers.length, 1));
   const layers = [];
 
-  // 포장지
-  const wType = wrappingById[state.wrapping.type];
-  const wColor = findColor(wType.colors, state.wrapping.color) || wType.colors[0];
+  // 포장지 (없으면 꽃과 리본만: 줄기가 묶는 지점 아래로 내려오게)
+  const hasWrap = !!state.wrapping;
+  const wType = wrappingById[hasWrap ? state.wrapping.type : 'wrapping1'];
+  const wColor = (hasWrap && findColor(wType.colors, state.wrapping.color)) || wType.colors[0];
   const wImg = wrapImage(wColor, sz.size);
   const wScale = sz.width / (wImg.box[2] - wImg.box[0]);
   const wX = NECK.x - wImg.nx * wScale;
   const wY = NECK.y - wImg.ny * wScale;
   const wRect = { x: wX, y: wY, w: wImg.w * wScale, h: wImg.h * wScale };
-  layers.push({ key: 'wrap-back', src: wImg.back, ...wRect });
+  if (hasWrap) layers.push({ key: 'wrap-back', src: wImg.back, ...wRect });
 
-  // 속지
-  const lType = linerById[state.liner.type === 'auto' ? sz.liner : state.liner.type];
+  // 속지 (포장지가 있을 때만)
+  const lType = hasWrap && linerById[state.liner.type === 'auto' ? sz.liner : state.liner.type];
   if (lType) {
     const lc = findColor(lType.colors, state.liner.color) || lType.colors[0];
     const lScale = (sz.width * 0.86) / (lc.box[2] - lc.box[0]);
@@ -111,8 +112,18 @@ export function composeBouquet(state) {
     });
   }
 
-  // 꽃머리 높이: 포장지 앞면 위쪽 가장자리 근처
-  const headCy = NECK.y - (NECK.y - wY) * 0.58;
+  const fScale = sz.flowerScale || FLOWER_SCALE;
+  let headCy;
+  if (hasWrap) {
+    // 꽃머리 높이: 포장지 앞면 위쪽 가장자리 근처
+    headCy = NECK.y - (NECK.y - wY) * 0.58;
+  } else {
+    // 평균 줄기 길이의 75% 지점 → 줄기 끝이 묶는 지점 아래로 내려옴
+    const lens = flowers.map((c) => (c.images[0].by - c.images[0].hy) * fScale);
+    const avg = lens.length ? lens.reduce((a, b) => a + b, 0) / lens.length : 280;
+    headCy = NECK.y - avg * 0.75;
+  }
+  const maxShift = hasWrap ? Infinity : -20;   // 포장지 없으면 줄기가 리본 위로 끊겨 보이지 않게
 
   // 잎: 바깥쪽, 꽃 뒤
   leaves.forEach((leaf, i) => {
@@ -124,17 +135,17 @@ export function composeBouquet(state) {
       x: NECK.x + side * sz.rx * spread * 1.05,
       y: headCy - 40 - rand() * 40 + spread * 30,
     };
-    layers.push({ key: `leaf-${i}`, ...placeStem(img, LEAF_SCALE, target, 30 + rand() * 30) });
+    layers.push({ key: `leaf-${i}`, ...placeStem(img, LEAF_SCALE, target, 30 + rand() * 30, maxShift) });
   });
 
   // 꽃: 뒤쪽(위)부터 앞쪽(아래) 순서로
   const targets = headTargets(flowers.length, sz.rx, headCy, rand).sort((a, b) => a.y - b.y);
   flowers.forEach((color, i) => {
     const img = color.images[Math.floor(rand() * color.images.length)];
-    layers.push({ key: `flower-${i}`, ...placeStem(img, sz.flowerScale || FLOWER_SCALE, targets[i], rand() * 10) });
+    layers.push({ key: `flower-${i}`, ...placeStem(img, fScale, targets[i], rand() * 10, maxShift) });
   });
 
-  layers.push({ key: 'wrap-front', src: wImg.front, ...wRect });
+  if (hasWrap) layers.push({ key: 'wrap-front', src: wImg.front, ...wRect });
 
   // 리본: 매듭을 묶는 지점에
   const rType = ribbonById[state.ribbon.type];

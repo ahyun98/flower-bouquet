@@ -20,7 +20,7 @@ export const repColor = (f) => f.colors.find((c) => c.id === REP_COLOR[f.id]) ||
 
 // 카드용 대표 꽃말 (꽃말이 많은 꽃만 직접 지정)
 const CARD_MEANING = {
-  rose: '사랑, 기적, 새로운 시작, 영원한 성취',
+  rose: '사랑, 기적, 새로운 시작, 완벽한 성취',
   tulip: '새로운 시작, 사랑의 고백, 수줍음',
   ranunculus: '매력, 밝은 에너지',
 };

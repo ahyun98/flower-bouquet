@@ -10,10 +10,13 @@ export const VIEW = { w: 1000, h: 1200 };
 const NECK = { x: 500, y: 930 };
 const FLOWER_SCALE = 0.5;
 const LEAF_SCALE = 0.55;
+// 포장지 너비 대비 리본 너비 (새틴 리본은 나비가 커서 작게)
+const RIBBON_WIDTH = { ribbon1: 0.42, ribbon2: 0.3 };
 
-// 송이 수 → 포장지 크기, 너비
+// 송이 수 → 포장지 크기, 너비, 꽃 크기
 const SIZES = [
-  { max: 3, size: 's', width: 460, liner: 'single', rx: 95 },
+  { max: 3, size: 's', width: 470, liner: 'single', rx: 90, flowerScale: 0.62 },   // 1~3송이: 꽃을 크게
+  { max: 6, size: 's', width: 500, liner: 'single', rx: 120 },
   { max: 9, size: 'm', width: 680, liner: 'medium1', rx: 175 },
   { max: Infinity, size: 'l', width: 800, liner: 'full1', rx: 225 },
 ];
@@ -128,7 +131,7 @@ export function composeBouquet(state) {
   const targets = headTargets(flowers.length, sz.rx, headCy, rand).sort((a, b) => a.y - b.y);
   flowers.forEach((color, i) => {
     const img = color.images[Math.floor(rand() * color.images.length)];
-    layers.push({ key: `flower-${i}`, ...placeStem(img, FLOWER_SCALE, targets[i], rand() * 10) });
+    layers.push({ key: `flower-${i}`, ...placeStem(img, sz.flowerScale || FLOWER_SCALE, targets[i], rand() * 10) });
   });
 
   layers.push({ key: 'wrap-front', src: wImg.front, ...wRect });
@@ -136,7 +139,7 @@ export function composeBouquet(state) {
   // 리본: 매듭을 묶는 지점에
   const rType = ribbonById[state.ribbon.type];
   const rc = findColor(rType.colors, state.ribbon.color) || rType.colors[0];
-  const rScale = (sz.width * 0.42) / rc.w;
+  const rScale = (sz.width * (RIBBON_WIDTH[state.ribbon.type] || 0.4)) / rc.w;
   layers.push({
     key: 'ribbon', src: rc.src,
     x: NECK.x - rc.kx * rScale, y: NECK.y - rc.ky * rScale,

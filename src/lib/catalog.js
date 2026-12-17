@@ -11,6 +11,25 @@ export const imgUrl = (src) => `${import.meta.env.BASE_URL}images/${src}`;
 // 꽃말 첫 구절 ("기적, 이루어질 수…" → "기적")
 export const shortMeaning = (m) => (m || '').split(/[,.]/)[0].trim();
 
+// 필터 색 그룹 (디자인 순서)
+export const COLOR_GROUPS = [
+  { id: 'red', label: '빨강', swatch: '#D23B35' },
+  { id: 'pink', label: '분홍', swatch: '#F2A3B5' },
+  { id: 'orange', label: '주황', swatch: '#EE9545' },
+  { id: 'yellow', label: '노랑', swatch: '#F2CF55' },
+  { id: 'white', label: '흰색', swatch: '#FFFFFF' },
+  { id: 'purple', label: '보라', swatch: '#9B7FCB' },
+  { id: 'blue', label: '파랑', swatch: '#6C9BD8' },
+  { id: 'green', label: '초록', swatch: '#7FA56B' },
+];
+
+// 포장지·리본 색 (카드·필터 표시용)
+export const MAT_SWATCH = {
+  black: '#3A3A3A', blue: '#8FB3DE', pink: '#F2B8C6', white: '#FFFFFF', yellow: '#F5DC7A',
+  burgundy: '#7D2335', green: '#6E9A5E', lightgreen: '#B9D89A', lilac: '#C9B6E4', purple: '#9B7FCB',
+  red: '#D23B35', skyblue: '#A9D2EF', navy: '#2D3E66', beige: '#E8D9BC',
+};
+
 export const findColor = (list, id) => list.find((c) => c.id === id);
 
 // 색 점 표시용

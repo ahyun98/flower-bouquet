@@ -7,8 +7,8 @@ import { createContext, useContext, useEffect, useReducer } from 'react';
   wrapping / liner / ribbon: { type, color }
   seed: 배치 시드 (섞기 버튼)
 */
-export const MAX_FLOWERS = 20;   // TODO(확인 필요): 최대 송이 수
-export const MAX_LEAVES = 10;    // TODO(확인 필요): 최대 잎 수
+export const MAX_FLOWERS = 20;
+export const MAX_LEAVES = 10;
 
 const initial = {
   flowers: {},
@@ -37,6 +37,24 @@ function reducer(state, action) {
       return { ...state, flowers: setCounts(state.flowers, action.updates, MAX_FLOWERS) };
     case 'setLeaves':
       return { ...state, leaves: setCounts(state.leaves, action.updates, MAX_LEAVES) };
+    case 'removeFlower': {
+      const next = { ...state.flowers }; delete next[action.key];
+      return { ...state, flowers: next };
+    }
+    case 'removeLeaf': {
+      const next = { ...state.leaves }; delete next[action.id];
+      return { ...state, leaves: next };
+    }
+    case 'clearItems':
+      return { ...state, flowers: {}, leaves: {} };
+    case 'setWrapping':
+      return { ...state, wrapping: action.value };
+    case 'setRibbon':
+      return { ...state, ribbon: action.value };
+    case 'applyRecipe': {
+      const r = action.recipe;
+      return { ...state, flowers: { ...r.flowers }, leaves: { ...r.leaves }, wrapping: r.wrapping, ribbon: r.ribbon };
+    }
     case 'shuffle':
       return { ...state, seed: Math.floor(Math.random() * 1e9) };
     case 'reset':

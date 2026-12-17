@@ -2,9 +2,12 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import BouquetPreview from '../components/BouquetPreview';
 import PickSheet from '../components/PickSheet';
+import FilterSheet from '../components/FilterSheet';
+import CartSheet from '../components/CartSheet';
+import RecommendSheet from '../components/RecommendSheet';
 import { IconBack, IconSearch, IconFilter, IconShuffle, IconSparkle, IconChevronUp } from '../components/Icons';
-import { FLOWERS, LEAVES } from '../data/flowers';
-import { imgUrl, shortMeaning, SWATCH, materialSummary } from '../lib/catalog';
+import { FLOWERS, LEAVES, THEMES, WRAPPINGS, RIBBONS } from '../data/flowers';
+import { imgUrl, shortMeaning, SWATCH, MAT_SWATCH, COLOR_GROUPS, materialSummary, wrappingById, ribbonById, findColor } from '../lib/catalog';
 import { useBouquet, flowerTotal, leafTotal, MAX_FLOWERS, MAX_LEAVES } from '../store/BouquetContext';
 import './BouquetBuilder.css';
 
@@ -17,21 +20,50 @@ const TABS = [
 // 검색: 이름 또는 꽃말
 const matches = (q, ...texts) => !q || texts.some((t) => t && t.includes(q));
 
+// 필터: 한 색이라도 (선택 테마 중 하나) && (선택 색 중 하나) 를 만족하면 표시
+const passFilter = (f, { themes, colors }) =>
+  f.colors.some((c) =>
+    (themes.length === 0 || c.themes.some((t) => themes.includes(t))) &&
+    (colors.length === 0 || colors.includes(c.group)));
+
+// 포장지·리본 카드 목록
+const WRAP_ITEMS = WRAPPINGS.flatMap((w) => w.colors.map((c) => {
+  const img = c.sizes.m || c.sizes.l;
+  return { key: `${w.id}:${c.id}`, type: w.id, color: c.id, label: c.label, sub: w.name, imgs: [img.back, img.front] };
+}));
+const RIBBON_ITEMS = RIBBONS.flatMap((r) => r.colors.map((c) => ({
+  key: `${r.id}:${c.id}`, type: r.id, color: c.id, label: c.label, sub: r.name, imgs: [c.src],
+})));
+const colorOptions = (items) => [...new Map(items.map((i) => [i.color, { id: i.color, label: i.label, swatch: MAT_SWATCH[i.color] }])).values()];
+
 export default function BouquetBuilder() {
   const navigate = useNavigate();
   const { state, dispatch } = useBouquet();
   const [tab, setTab] = useState('flower');
   const [query, setQuery] = useState('');
   const [picking, setPicking] = useState(null);   // { kind: 'flower'|'leaf', id }
+  const [open, setOpen] = useState(null);         // 'filter' | 'cart' | 'recommend' | 'matFilter'
+  const [filter, setFilter] = useState({ themes: [], colors: [] });
+  const [matTab, setMatTab] = useState('wrapping');
+  const [matFilter, setMatFilter] = useState({ themes: [], colors: [] });
 
   const fTotal = flowerTotal(state);
   const lTotal = leafTotal(state);
   const q = query.trim();
 
   const flowerCards = useMemo(
-    () => FLOWERS.filter((f) => matches(q, f.name, ...f.colors.map((c) => c.meaning))),
-    [q],
+    () => FLOWERS.filter((f) => passFilter(f, filter) && matches(q, f.name, ...f.colors.map((c) => c.meaning))),
+    [q, filter],
   );
+  const filterCount = filter.themes.length + filter.colors.length;
+
+  const matItems = matTab === 'wrapping' ? WRAP_ITEMS : RIBBON_ITEMS;
+  const matShown = matItems.filter((i) => matFilter.colors.length === 0 || matFilter.colors.includes(i.color));
+  const current = matTab === 'wrapping' ? state.wrapping : state.ribbon;
+  const currentLabel = (() => {
+    const t = (matTab === 'wrapping' ? wrappingById : ribbonById)[current.type];
+    return `${t.name} ${findColor(t.colors, current.color)?.label ?? ''}`;
+  })();
   const leafCards = useMemo(() => LEAVES.filter((l) => matches(q, l.name)), [q]);
 
   const countOfFlower = (fid) =>
@@ -80,8 +112,7 @@ export default function BouquetBuilder() {
       <section className="builder__preview">
         <BouquetPreview state={state} className="builder__svg" />
         {fTotal === 0 && <p className="builder__empty">아래에서 꽃을 골라 담아 보세요</p>}
-        {/* TODO: 추천 꽃다발 시트 (다음 단계) */}
-        <button type="button" className="builder__recommend">
+        <button type="button" className="builder__recommend" onClick={() => setOpen('recommend')}>
           <IconSparkle /> 추천 받기
         </button>
         <button
@@ -124,9 +155,8 @@ export default function BouquetBuilder() {
               />
             </label>
             {tab === 'flower' && (
-              /* TODO: 필터 시트 (다음 단계) */
-              <button type="button" className="filter-btn">
-                <IconFilter /> 테마·색 필터
+              <button type="button" className={`filter-btn ${filterCount ? 'is-on' : ''}`} onClick={() => setOpen('filter')}>
+                <IconFilter /> 테마·색 필터{filterCount > 0 && <b>{filterCount}</b>}
               </button>
             )}
           </div>
@@ -188,12 +218,46 @@ export default function BouquetBuilder() {
           </>
         )}
 
-        {tab === 'wrap' && <p className="builder__todo">포장지·리본 고르기는 디자인을 받은 뒤 만들 예정이에요.</p>}
+        {tab === 'wrap' && (
+          <>
+            <div className="builder__tools">
+              <div className="segment" role="tablist">
+                {[['wrapping', '포장지'], ['ribbon', '리본']].map(([id, label]) => (
+                  <button key={id} type="button" role="tab" aria-selected={matTab === id}
+                    className={matTab === id ? 'is-active' : ''}
+                    onClick={() => { setMatTab(id); setMatFilter({ themes: [], colors: [] }); }}>
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <button type="button" className={`filter-btn ${matFilter.colors.length ? 'is-on' : ''}`} onClick={() => setOpen('matFilter')}>
+                <IconFilter /> 색 필터{matFilter.colors.length > 0 && <b>{matFilter.colors.length}</b>}
+              </button>
+            </div>
+            <p className="builder__count">{matShown.length}개 · {currentLabel} 선택</p>
+            <ul className="cards">
+              {matShown.map((i) => {
+                const picked = current.type === i.type && current.color === i.color;
+                return (
+                  <li key={i.key}>
+                    <button type="button" className={`card card--mat ${picked ? 'is-picked' : ''}`} aria-pressed={picked}
+                      onClick={() => dispatch({ type: matTab === 'wrapping' ? 'setWrapping' : 'setRibbon', value: { type: i.type, color: i.color } })}>
+                      <span className="card__thumb">
+                        {i.imgs.map((src) => <img key={src} src={imgUrl(src)} alt="" loading="lazy" />)}
+                      </span>
+                      <strong className="card__name">{i.label}</strong>
+                      <span className="card__sub">{i.sub}</span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </>
+        )}
       </div>
 
       <footer className="builder__bar">
-        {/* TODO: 담은 꽃 시트 (다음 단계) */}
-        <button type="button" className="builder__summary">
+        <button type="button" className="builder__summary" onClick={() => setOpen('cart')}>
           <strong>꽃 {fTotal}송이 · 잎 {lTotal} <IconChevronUp /></strong>
           <span>{materialSummary(state)}</span>
         </button>
@@ -206,6 +270,30 @@ export default function BouquetBuilder() {
           다음
         </button>
       </footer>
+
+      <FilterSheet
+        open={open === 'filter'}
+        onClose={() => setOpen(null)}
+        themes={THEMES}
+        colors={COLOR_GROUPS}
+        value={filter}
+        countFor={(d) => FLOWERS.filter((f) => passFilter(f, d)).length}
+        onApply={(d) => { setFilter(d); setOpen(null); }}
+      />
+      <FilterSheet
+        open={open === 'matFilter'}
+        onClose={() => setOpen(null)}
+        colors={colorOptions(matItems)}
+        value={matFilter}
+        countFor={(d) => matItems.filter((i) => d.colors.length === 0 || d.colors.includes(i.color)).length}
+        onApply={(d) => { setMatFilter(d); setOpen(null); }}
+      />
+      <CartSheet
+        open={open === 'cart'}
+        onClose={() => setOpen(null)}
+        onChangeMaterial={() => { setOpen(null); setTab('wrap'); }}
+      />
+      <RecommendSheet open={open === 'recommend'} onClose={() => setOpen(null)} />
 
       <PickSheet open={!!sheet} onClose={() => setPicking(null)} {...(sheet || {})}
         onSubmit={(d) => { sheet.onSubmit(d); setPicking(null); }} />

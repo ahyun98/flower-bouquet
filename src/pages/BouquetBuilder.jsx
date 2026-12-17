@@ -8,7 +8,7 @@ import CartSheet from '../components/CartSheet';
 import RecommendSheet from '../components/RecommendSheet';
 import { IconBack, IconSearch, IconFilter, IconShuffle, IconSparkle, IconChevronUp } from '../components/Icons';
 import { FLOWERS, LEAVES, THEMES, WRAPPINGS, RIBBONS } from '../data/flowers';
-import { imgUrl, shortMeaning, SWATCH, MAT_SWATCH, COLOR_GROUPS, materialSummary, wrappingById, linerById, ribbonById, findColor } from '../lib/catalog';
+import { imgUrl, repColor, allMeanings, SWATCH, MAT_SWATCH, COLOR_GROUPS, materialSummary, wrappingById, linerById, ribbonById, findColor } from '../lib/catalog';
 import { linerKindFor, sizeFor } from '../lib/compose';
 import { useBouquet, flowerTotal, leafTotal, MAX_FLOWERS, MAX_LEAVES } from '../store/BouquetContext';
 import './BouquetBuilder.css';
@@ -189,18 +189,18 @@ export default function BouquetBuilder() {
                   <li key={f.id}>
                     <button
                       type="button"
-                      className={`card ${n ? 'is-picked' : ''}`}
+                      className={`card card--flower ${n ? 'is-picked' : ''}`}
                       onClick={() => setPicking({ kind: 'flower', id: f.id })}
                     >
                       {n > 0 && <span className="card__badge">{n}</span>}
-                      <img className="card__img" src={imgUrl(f.colors[0].images[0].src)} alt="" loading="lazy" />
+                      <img className="card__img" src={imgUrl(repColor(f).images[0].src)} alt="" loading="lazy" />
                       <span className="card__dots" aria-hidden="true">
                         {f.colors.map((c) => (
                           <i key={c.id} style={{ background: SWATCH[c.id] }} />
                         ))}
                       </span>
                       <strong className="card__name">{f.name}</strong>
-                      <span className="card__sub">{shortMeaning(f.colors[0].meaning) || ' '}</span>
+                      <span className="card__meanings">{allMeanings(f) || ' '}</span>
                     </button>
                   </li>
                 );

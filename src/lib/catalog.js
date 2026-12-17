@@ -11,6 +11,20 @@ export const imgUrl = (src) => `${import.meta.env.BASE_URL}images/${src}`;
 // 꽃말 첫 구절 ("기적, 이루어질 수…" → "기적")
 export const shortMeaning = (m) => (m || '').split(/[,.]/)[0].trim();
 
+// 꽃별 대표 색 (카드 그림·꽃말 순서). 없으면 첫 번째 색
+const REP_COLOR = {
+  rose: 'red', lisianthus: 'pink', tulip: 'pink', ranunculus: 'white',
+  carnation: 'red', babysbreath: 'white', gerbera: 'white', sweetpea: 'purple',
+};
+export const repColor = (f) => f.colors.find((c) => c.id === REP_COLOR[f.id]) || f.colors[0];
+
+// 카드용: 모든 색의 꽃말(첫 구절)을 대표 색부터, 중복 없이
+export const allMeanings = (f) => {
+  const rep = repColor(f);
+  const list = [rep, ...f.colors.filter((c) => c !== rep)].map((c) => shortMeaning(c.meaning)).filter(Boolean);
+  return [...new Set(list)].join(', ');
+};
+
 // 필터 색 그룹 (디자인 순서)
 export const COLOR_GROUPS = [
   { id: 'red', label: '빨강', swatch: '#D23B35' },

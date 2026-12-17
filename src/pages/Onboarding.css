@@ -26,10 +26,9 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(to bottom,
-    rgba(243, 240, 233, 0.35) 0%,
-    rgba(243, 240, 233, 0.45) 22%,
-    rgba(243, 240, 233, 0.9) 40%,     /* 짙어지는 구간을 타이틀(top 42%) 위로 */
-    rgb(243, 240, 233) 70%);
+    rgba(243, 240, 233, 0) 0%,        /* 시안 기준 F3F0E9: 0% → 56% → 100% */
+    rgba(243, 240, 233, 0.56) 34%,
+    rgb(243, 240, 233) 100%);
   opacity: 0;
   transition: opacity var(--fade) ease;
   pointer-events: none;

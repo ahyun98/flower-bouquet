@@ -1,0 +1,49 @@
+/* 단계 페이지 공통 헤더 (꽃다발 만들기·카드 쓰기·완성) */
+.builder__header {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: env(safe-area-inset-top);
+  padding: 4px 8px 0;
+}
+.builder__help { color: var(--color-meaning); }
+.builder__progress {
+  list-style: none;
+  flex: 0 0 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  padding: 6px 56px 8px;   /* 제목 폭에 가깝게 좌우를 더 비움 */
+}
+.builder__progress li { height: 4px; border-radius: 2px; background: var(--color-progress-off); }
+.builder__progress li.is-on { background: var(--color-progress); }
+.builder__title {
+  font-family: var(--font-body);
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-title);
+}
+.icon-btn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.icon-btn:focus-visible { outline: 2px solid var(--color-brown); }
+
+
+/* 단계 페이지 공통 다음 버튼 */
+.builder__next {
+  flex: none;
+  width: 120px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--color-progress);
+  color: #FDFCF8;
+  font-size: 17px;
+  font-weight: 700;
+}
+.builder__next:disabled { opacity: 0.4; cursor: default; }

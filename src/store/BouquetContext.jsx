@@ -7,6 +7,7 @@ import { createContext, useContext, useEffect, useReducer } from 'react';
   wrapping / ribbon: { type, color } | null (없음)
   liner: { color } | null (없음) — 모양은 포장지 크기로 자동, 포장지가 있을 때만 보임
   seed: 배치 시드 (섞기 버튼)
+  message: 메시지 카드 { color, cover, font, delivery, to, text, from }
 */
 export const MAX_FLOWERS = 20;
 export const MAX_LEAVES = 10;
@@ -18,6 +19,10 @@ const initial = {
   liner: null,                                 // 처음엔 속지 없음
   ribbon: null,                                // 처음엔 리본 없음 (끈으로 묶임)
   seed: 1,
+  message: {
+    color: 'ivory', cover: 'sprig', font: 'body', delivery: 'attach',
+    to: '', text: '', from: '',
+  },
 };
 
 const sum = (o) => Object.values(o).reduce((a, b) => a + b, 0);
@@ -61,6 +66,8 @@ function reducer(state, action) {
         wrapping: r.wrapping, liner: r.liner ?? null, ribbon: r.ribbon, seed: r.seed ?? state.seed,
       };
     }
+    case 'setMessage':   // updates: { text: '...' } 등 일부만
+      return { ...state, message: { ...state.message, ...action.updates } };
     case 'shuffle':
       return { ...state, seed: Math.floor(Math.random() * 1e9) };
     case 'reset':
@@ -78,6 +85,7 @@ function withHistory({ cur, past }, action) {
   }
   const next = reducer(cur, action);
   if (next === cur) return { cur, past };                 // 바뀐 게 없으면 기록 안 함
+  if (action.type === 'setMessage') return { cur: next, past };   // 카드 입력은 꽃다발 실행취소 대상 아님
   if (action.type === 'reset') return { cur: next, past: [] };
   return { cur: next, past: [...past, cur].slice(-UNDO_LIMIT) };
 }
@@ -90,7 +98,7 @@ export function BouquetProvider({ children }) {
     let cur = init;
     try {
       const saved = JSON.parse(sessionStorage.getItem(KEY));
-      if (saved) cur = { ...init, ...saved };
+      if (saved) cur = { ...init, ...saved, message: { ...init.message, ...saved.message } };
     } catch { /* 무시 */ }
     return { cur, past: [] };
   });

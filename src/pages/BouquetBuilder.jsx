@@ -3,11 +3,12 @@ import { useNavigate } from 'react-router-dom';
 import BouquetPreview from '../components/BouquetPreview';
 import CanvasImg from '../components/CanvasImg';
 import HelpModal from '../components/HelpModal';
+import StepHeader from '../components/StepHeader';
 import PickSheet from '../components/PickSheet';
 import FilterSheet from '../components/FilterSheet';
 import CartSheet from '../components/CartSheet';
 import RecommendSheet from '../components/RecommendSheet';
-import { IconHelp, IconBack, IconSearch, IconFilter, IconShuffle, IconUndo, IconSparkle, IconChevronUp } from '../components/Icons';
+import { IconSearch, IconFilter, IconShuffle, IconUndo, IconSparkle, IconChevronUp } from '../components/Icons';
 import { FLOWERS, LEAVES, THEMES, WRAPPINGS, RIBBONS } from '../data/flowers';
 import { imgUrl, repColor, allMeanings, SWATCH, MAT_SWATCH, COLOR_GROUPS, materialSummary, wrappingById, linerById, ribbonById, findColor } from '../lib/catalog';
 import { linerKindFor, sizeFor } from '../lib/compose';
@@ -126,19 +127,7 @@ export default function BouquetBuilder() {
 
   return (
     <div className="builder">
-      <header className="builder__header">
-        <button type="button" className="icon-btn" onClick={() => navigate('/')} aria-label="뒤로">
-          <IconBack />
-        </button>
-        <h1 className="builder__title">꽃다발 만들기</h1>
-        <button type="button" className="icon-btn builder__help" onClick={() => setOpen('help')} aria-label="도움말">
-          <IconHelp />
-        </button>
-        {/* 진행 단계: 1 꽃과 포장지 고르기 / 2 카드 쓰기 / 3 링크로 건네기 */}
-        <ol className="builder__progress" aria-label="1 / 3 단계">
-          {[0, 1, 2].map((i) => <li key={i} className={i === 0 ? 'is-on' : ''} />)}
-        </ol>
-      </header>
+      <StepHeader step={0} title="꽃다발 만들기" onBack={() => navigate('/')} onHelp={() => setOpen('help')} />
 
       <section className="builder__preview" style={PREVIEW_BG}>
         <BouquetPreview state={state} className="builder__svg" />

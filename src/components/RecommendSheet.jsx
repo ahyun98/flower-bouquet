@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import BottomSheet from './BottomSheet';
 import Chip from './Chip';
 import BouquetPreview from './BouquetPreview';
@@ -25,7 +25,6 @@ function Body({ onClose }) {
   const list = RECIPES[theme] || [];
   const recipe = list[Math.min(idx, list.length - 1)];
   const hasItems = flowerTotal(state) + leafTotal(state) > 0;
-  const previewState = useMemo(() => ({ ...recipe, liner: recipe.liner ?? null }), [recipe]);
 
   return (
     <div className="rec">
@@ -38,21 +37,19 @@ function Body({ onClose }) {
         ))}
       </div>
 
-      {list.length > 1 && (
-        <div className="rec__tabs" role="tablist">
-          {list.map((r, i) => (
-            <button key={r.title} type="button" role="tab" aria-selected={i === idx}
-              className={`rec__tab${i === idx ? ' is-on' : ''}`} onClick={() => setIdx(i)}>
-              {r.title}
+      <ul className="rec__list">
+        {list.map((r, i) => (
+          <li key={r.title}>
+            <button type="button" className={`rec__row${i === idx ? ' is-on' : ''}`}
+              aria-pressed={i === idx} onClick={() => setIdx(i)}>
+              <span className="rec__thumb" style={PREVIEW_BG}>
+                <BouquetPreview state={r} className="rec__canvas" />
+              </span>
+              <span className="rec__name">{r.title}</span>
             </button>
-          ))}
-        </div>
-      )}
-
-      <div className="rec__preview" style={PREVIEW_BG}>
-        <BouquetPreview state={previewState} className="rec__canvas" />
-      </div>
-      <p className="rec__title">{recipe.title}</p>
+          </li>
+        ))}
+      </ul>
 
       {hasItems && <p className="rec__warn">지금 담은 꽃은 추천 꽃다발로 바뀌어요</p>}
       <button type="button" className="btn-primary" onClick={() => { dispatch({ type: 'applyRecipe', recipe }); onClose(); }}>

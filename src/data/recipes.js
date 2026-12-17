@@ -1,5 +1,5 @@
 // 추천 꽃다발 (테마별 1개 이상)
-// seed: 배치 고정값. ?dev 로 열면 미리보기 아래에 현재 배치 번호가 보임 → 예쁜 번호를 여기에 넣기
+// seed: 배치 고정값. ?dev 로 열면 미리보기 왼쪽 위에 현재 배치 번호가 보임 → 예쁜 번호를 여기에 넣기
 // TODO(확인 필요): 아래 주석에 표시한 항목은 시안에 없어서 임시로 정한 값
 export const RECIPES = {
   사랑: [
@@ -10,7 +10,7 @@ export const RECIPES = {
       wrapping: { type: 'wrapping1', color: 'white' },
       liner: { color: 'white' },
       ribbon: { type: 'ribbon2', color: 'red' },     // 확인 필요: 리본 종류(새틴 가정)
-      seed: 1,
+      seed: 798147154,
     },
   ],
   감사: [
@@ -21,7 +21,7 @@ export const RECIPES = {
       wrapping: { type: 'wrapping1', color: 'white' },
       liner: null,
       ribbon: { type: 'ribbon2', color: 'red' },
-      seed: 1,
+      seed: 774409925,
     },
     {
       title: '부모님께 감사 2',
@@ -33,7 +33,7 @@ export const RECIPES = {
       wrapping: { type: 'wrapping1', color: 'white' },
       liner: { color: 'purple' },
       ribbon: { type: 'ribbon1', color: 'purple' },
-      seed: 1,
+      seed: 38665018,
     },
   ],
   축하: [
@@ -48,7 +48,7 @@ export const RECIPES = {
       wrapping: { type: 'wrapping1', color: 'white' },
       liner: { color: 'white' },
       ribbon: { type: 'ribbon1', color: 'white' },   // 확인 필요: 리본 종류(얇은 리본 가정)
-      seed: 1,
+      seed: 450628038,
     },
   ],
   응원: [
@@ -59,7 +59,7 @@ export const RECIPES = {
       wrapping: { type: 'wrapping1', color: 'white' },
       liner: null,
       ribbon: { type: 'ribbon2', color: 'yellow' },
-      seed: 1,
+      seed: 325045251,
     },
   ],
   위로: [
@@ -74,7 +74,7 @@ export const RECIPES = {
       wrapping: { type: 'wrapping1', color: 'white' },
       liner: { color: 'blue' },
       ribbon: { type: 'ribbon2', color: 'navy' },
-      seed: 1,
+      seed: 243226462,
     },
   ],
   애도: [

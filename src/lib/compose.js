@@ -215,8 +215,8 @@ export function composeBouquet(state) {
       x: NECK.x - rc.kx * rScale, y: NECK.y - rc.ky * rScale,
       w: rc.w * rScale, h: rc.h * rScale,
     });
-  } else if (!hasWrap && total > 0) {
-    // 포장지·리본 모두 없음 → 끈으로 묶기 (빈 꽃다발엔 표시 안 함)
+  } else if (!hasWrap && total > 1) {
+    // 포장지·리본 모두 없음 → 끈으로 묶기 (빈 꽃다발·한 송이엔 표시 안 함)
     const t = TWINE[twineSize(total)];
     const k = Math.max(bundle * 1.1, 34) / t.w;   // 줄기 묶음 굵기에 맞춤 (최소 34)
     layers.push({

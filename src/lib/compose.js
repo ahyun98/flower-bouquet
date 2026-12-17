@@ -13,6 +13,16 @@ const LEAF_SCALE = 0.55;
 // 포장지 너비 대비 리본 너비 (새틴 리본은 나비가 커서 작게)
 const RIBBON_WIDTH = { ribbon1: 0.42, ribbon2: 0.3 };
 
+// 포장지·리본을 고르지 않았을 때 줄기를 묶는 끈 (scripts/make-twine.py 로 생성)
+// w·h: 이미지 크기, kx·ky: 매듭 위치, width: 줄기 묶음 굵기에 맞춘 표시 너비
+const TWINE = {
+  s: { src: 'twine/twine_s.webp', w: 480, h: 260, kx: 240, ky: 75, width: 80 },
+  m: { src: 'twine/twine_m.webp', w: 492, h: 365, kx: 248, ky: 112, width: 120 },
+  l: { src: 'twine/twine_l.webp', w: 506, h: 479, kx: 254, ky: 150, width: 160 },
+};
+// 송이 수 → 끈 크기 (S 1송이용 / M 3~6송이용 / L 10송이 이상)
+const twineSize = (n) => (n <= 2 ? 's' : n <= 9 ? 'm' : 'l');
+
 // 송이 수 → 포장지 크기, 너비, 꽃 크기
 const SIZES = [
   { max: 3, size: 's', width: 470, liner: 'single', rx: 90, flowerScale: 0.62 },   // 1~3송이: 꽃을 크게
@@ -48,6 +58,24 @@ function headTargets(n, rx, cy, rand) {
 }
 
 // 이미지 한 장을 "줄기 끝 → 목표 지점" 으로 배치
+// 미리보기 영역에 맞추기 위한 레이어 범위 (회전 포함)
+function layerBounds(layers) {
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const l of layers) {
+    const pts = [[l.x, l.y], [l.x + l.w, l.y], [l.x, l.y + l.h], [l.x + l.w, l.y + l.h]];
+    for (let [x, y] of pts) {
+      if (l.rot) {
+        y += l.ty;
+        const r = (l.rot * Math.PI) / 180, dx = x - NECK.x, dy = y - NECK.y;
+        x = NECK.x + dx * Math.cos(r) - dy * Math.sin(r);
+        y = NECK.y + dx * Math.sin(r) + dy * Math.cos(r);
+      }
+      x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y);
+    }
+  }
+  return { x0, y0, x1, y1 };
+}
+
 function placeStem(img, scale, target, sinkJitter = 0, maxShift = Infinity) {
   const len = (img.by - img.hy) * scale;               // 줄기 끝 ~ 꽃머리 길이
   const dx = target.x - NECK.x;
@@ -61,6 +89,8 @@ function placeStem(img, scale, target, sinkJitter = 0, maxShift = Infinity) {
     y: NECK.y - img.by * scale,
     w: img.w * scale,
     h: img.h * scale,
+    rot: angle,
+    ty: -shift,
     transform: `rotate(${angle.toFixed(2)} ${NECK.x} ${NECK.y}) translate(0 ${(-shift).toFixed(1)})`,
   };
 }
@@ -148,14 +178,33 @@ export function composeBouquet(state) {
   if (hasWrap) layers.push({ key: 'wrap-front', src: wImg.front, ...wRect });
 
   // 리본: 매듭을 묶는 지점에
-  const rType = ribbonById[state.ribbon.type];
-  const rc = findColor(rType.colors, state.ribbon.color) || rType.colors[0];
-  const rScale = (sz.width * (RIBBON_WIDTH[state.ribbon.type] || 0.4)) / rc.w;
-  layers.push({
-    key: 'ribbon', src: rc.src,
-    x: NECK.x - rc.kx * rScale, y: NECK.y - rc.ky * rScale,
-    w: rc.w * rScale, h: rc.h * rScale,
-  });
+  if (state.ribbon) {
+    const rType = ribbonById[state.ribbon.type];
+    const rc = findColor(rType.colors, state.ribbon.color) || rType.colors[0];
+    const rScale = (sz.width * (RIBBON_WIDTH[state.ribbon.type] || 0.4)) / rc.w;
+    layers.push({
+      key: 'ribbon', src: rc.src,
+      x: NECK.x - rc.kx * rScale, y: NECK.y - rc.ky * rScale,
+      w: rc.w * rScale, h: rc.h * rScale,
+    });
+  } else if (!hasWrap && total > 0) {
+    // 포장지·리본 모두 없음 → 끈으로 묶기 (빈 꽃다발엔 표시 안 함)
+    const t = TWINE[twineSize(flowers.length + leaves.length)];
+    const k = t.width / t.w;
+    layers.push({
+      key: 'twine', src: t.src,
+      x: NECK.x - t.kx * k, y: NECK.y - t.ky * k,
+      w: t.w * k, h: t.h * k,
+    });
+  }
 
-  return { layers, total };
+  // 보여줄 영역: 내용에 맞추되 너무 확대되지 않게 최소 크기 유지 (가로:세로 = 5:6)
+  const b = layers.length ? layerBounds(layers) : { x0: 300, y0: 500, x1: 700, y1: 1000 };
+  const MIN_H = 760, PAD = 30;
+  const h = Math.max(b.y1 - b.y0 + PAD * 2, (b.x1 - b.x0 + PAD * 2) * 1.2, MIN_H);
+  const w = h / 1.2;
+  const cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2;
+  const viewBox = `${(cx - w / 2).toFixed(0)} ${(cy - h / 2).toFixed(0)} ${w.toFixed(0)} ${h.toFixed(0)}`;
+
+  return { layers, total, viewBox };
 }

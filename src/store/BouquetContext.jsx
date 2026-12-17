@@ -4,8 +4,8 @@ import { createContext, useContext, useEffect, useReducer } from 'react';
   꽃다발 상태
   flowers: { "rose:blue": 2, ... }   꽃id:색id → 송이 수
   leaves:  { "ruscus": 1, ... }
-  wrapping: { type, color } | null (포장지 없음)
-  liner / ribbon: { type, color }
+  wrapping / ribbon: { type, color } | null (없음)
+  liner: { type, color }
   seed: 배치 시드 (섞기 버튼)
 */
 export const MAX_FLOWERS = 20;
@@ -16,7 +16,7 @@ const initial = {
   leaves: {},
   wrapping: null,                              // 처음엔 포장지 없음
   liner: { type: 'auto', color: 'white' },   // auto = 송이 수에 맞춰 자동
-  ribbon: { type: 'ribbon1', color: 'pink' },
+  ribbon: null,                                // 처음엔 리본 없음 (끈으로 묶임)
   seed: 1,
 };
 
@@ -65,7 +65,7 @@ function reducer(state, action) {
   }
 }
 
-const KEY = 'bouquet-draft-v2';   // 기본값이 바뀌어 저장 키 변경
+const KEY = 'bouquet-draft-v3';   // 기본값이 바뀌어 저장 키 변경
 const Ctx = createContext(null);
 
 export function BouquetProvider({ children }) {

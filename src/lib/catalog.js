@@ -41,9 +41,12 @@ export const SWATCH = {
 
 // "기본 흰색 포장지 · 얇은 리본 분홍"
 export function materialSummary(state) {
-  const r = ribbonById[state.ribbon.type];
-  const rc = findColor(r.colors, state.ribbon.color);
-  const ribbon = `${r.name} ${rc?.label ?? ''}`;
+  if (!state.wrapping && !state.ribbon) return '포장지·리본 없음';
+  let ribbon = '리본 없음';
+  if (state.ribbon) {
+    const r = ribbonById[state.ribbon.type];
+    ribbon = `${r.name} ${findColor(r.colors, state.ribbon.color)?.label ?? ''}`;
+  }
   if (!state.wrapping) return `포장지 없음 · ${ribbon}`;
   const w = wrappingById[state.wrapping.type];
   const wc = findColor(w.colors, state.wrapping.color);

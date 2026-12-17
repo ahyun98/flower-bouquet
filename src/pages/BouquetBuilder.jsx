@@ -61,7 +61,7 @@ export default function BouquetBuilder() {
   const matShown = matItems.filter((i) => matFilter.colors.length === 0 || matFilter.colors.includes(i.color));
   const current = matTab === 'wrapping' ? state.wrapping : state.ribbon;
   const currentLabel = (() => {
-    if (!current) return '포장지 없음';
+    if (!current) return matTab === 'wrapping' ? '포장지 없음' : '리본 없음';
     const t = (matTab === 'wrapping' ? wrappingById : ribbonById)[current.type];
     return `${t.name} ${findColor(t.colors, current.color)?.label ?? ''}`;
   })();
@@ -244,9 +244,8 @@ export default function BouquetBuilder() {
                     <button type="button" className={`card card--mat ${picked ? 'is-picked' : ''}`} aria-pressed={picked}
                       onClick={() => {
                         const value = { type: i.type, color: i.color };
-                        // 포장지는 선택된 카드를 다시 누르면 해제 (포장지 없음)
-                        if (matTab === 'wrapping') dispatch({ type: 'setWrapping', value: picked ? null : value });
-                        else dispatch({ type: 'setRibbon', value });
+                        // 선택된 카드를 다시 누르면 해제 (없음)
+                        dispatch({ type: matTab === 'wrapping' ? 'setWrapping' : 'setRibbon', value: picked ? null : value });
                       }}>
                       <span className="card__thumb">
                         {i.imgs.map((src) => <img key={src} src={imgUrl(src)} alt="" loading="lazy" />)}

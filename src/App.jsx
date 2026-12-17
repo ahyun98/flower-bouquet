@@ -13,7 +13,7 @@ const Router = import.meta.env.VITE_PREVIEW ? MemoryRouter : BrowserRouter;
 
 export default function App() {
   return (
-    <Router>
+    <Router basename={import.meta.env.VITE_PREVIEW ? undefined : import.meta.env.BASE_URL}>
       <div className="app-frame">
       <Routes>
         <Route path="/" element={<Onboarding />} />

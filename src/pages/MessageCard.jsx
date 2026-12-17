@@ -4,6 +4,7 @@ import StepHeader from '../components/StepHeader';
 import HelpModal from '../components/HelpModal';
 import CardView from '../components/CardView';
 import Chip from '../components/Chip';
+import { solidBg } from '../lib/solidBg';
 import { CARD_DESIGNS, CARD_KINDS, PHRASES, designOf, FONTS, DELIVERY, MESSAGE_MAX, ensureCardFonts, fontOf, isHalfCard, HALF_MAX } from '../data/cards';
 import { useBouquet, flowerTotal } from '../store/BouquetContext';
 import './MessageCard.css';
@@ -47,18 +48,34 @@ export default function MessageCard() {
         <Section title="카드 디자인">
           <div className="chips msg__kinds">
             {CARD_KINDS.map((k) => (
-              <Chip key={k.id} selected={kind === k.id} onClick={() => setKind(k.id)}>{k.label}</Chip>
+              <Chip key={k.id} selected={kind === k.id} onClick={() => {
+                setKind(k.id);
+                // 다른 종류로 바꾸면 그 종류의 첫 표지를 바로 골라 미리보기에 보여줌
+                if (designOf(m).kind !== k.id) set({ design: CARD_DESIGNS.find((d) => d.kind === k.id).id });
+                setSide('cover');
+              }}>{k.label}</Chip>
             ))}
           </div>
-          <div className="msg__options">
-            {CARD_DESIGNS.filter((d) => d.kind === kind).map((d) => (
-              <button key={d.id} type="button" className={`msg__opt${m.design === d.id ? ' is-on' : ''}`}
-                aria-pressed={m.design === d.id} onClick={() => { set({ design: d.id }); setSide('cover'); }}>
-                <CardView message={{ design: d.id, phrase: m.phrase }} size="mini" className="msg__optcard" />
-                <span>{d.label}</span>
-              </button>
-            ))}
-          </div>
+          {kind === 'flower' ? (
+            <div className="msg__options">
+              {CARD_DESIGNS.filter((d) => d.kind === 'flower').map((d) => (
+                <button key={d.id} type="button" className={`msg__opt${m.design === d.id ? ' is-on' : ''}`}
+                  aria-pressed={m.design === d.id} onClick={() => { set({ design: d.id }); setSide('cover'); }}>
+                  <CardView message={{ design: d.id }} size="mini" className="msg__optcard" />
+                  <span>{d.label}</span>
+                </button>
+              ))}
+            </div>
+          ) : (
+            // 단색: 컬러칩만
+            <div className="msg__swatches">
+              {CARD_DESIGNS.filter((d) => d.kind === 'plain').map((d) => (
+                <button key={d.id} type="button" className={`msg__swatch${m.design === d.id ? ' is-on' : ''}`}
+                  style={{ background: solidBg(d.bg) }} aria-label={d.label} aria-pressed={m.design === d.id}
+                  onClick={() => { set({ design: d.id }); setSide('cover'); }} />
+              ))}
+            </div>
+          )}
           {kind === 'plain' && (
             <>
               <h3 className="msg__subh">문구</h3>

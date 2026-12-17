@@ -33,6 +33,10 @@
   --font-title: 'NostalgicGukhanbakOchungiWriterKim', serif;
   --font-body: 'Presentation', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
 
+  /* 카드 표지 문구 글꼴 (cards.js 의 ensureCardFonts 에서 불러옴) */
+  --phrase-font: 'Great Vibes', cursive;
+  --phrase-scale: 1;
+
   /* 레이아웃: PC/태블릿에서도 폰 비율 유지 */
   --frame-ratio: 9 / 19.5;
   --page-padding: 20px;

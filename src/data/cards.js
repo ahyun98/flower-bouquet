@@ -1,6 +1,6 @@
-// 메시지 카드 표지 (16:9). 안쪽은 표지와 같은 종이 질감·색으로 만든 이미지
+// 메시지 카드 표지 (4:3, 원본 16:9에서 꽃 그림은 그대로 두고 좌우만 줄임). 안쪽은 표지와 같은 종이 질감·색으로 만든 이미지
 // kind: flower 꽃 그림 / plain 단색(문구를 고를 수 있음)
-// gold: 단색 표지 문구 색 (테두리 금색. 밝은 표지는 가는 글씨가 잘 보이게 조금 진하게), ink: 안쪽 메시지 글씨 색
+// bg: 단색 컬러칩 색, gold: 단색 표지 문구 색 (테두리 금색. 밝은 표지는 가는 글씨가 잘 보이게 조금 진하게), ink: 안쪽 메시지 글씨 색
 // TODO(확인 필요): 이름·색 값은 이미지에서 뽑은 임시값
 export const CARD_KINDS = [
   { id: 'flower', label: '꽃 그림' },
@@ -13,17 +13,17 @@ export const CARD_DESIGNS = [
   { id: 'flower_white', kind: 'flower', label: '하얀 꽃다발', gold: '#B08D57', ink: '#3C291D' },
   { id: 'flower_yellow', kind: 'flower', label: '노란 꽃다발', gold: '#B08D57', ink: '#3C291D' },
   { id: 'flower_chrysanthemum', kind: 'flower', label: '국화', gold: '#C9B27C', ink: '#EFE6D2' },
-  { id: 'plain_white', kind: 'plain', label: '화이트', gold: '#A8864F', ink: '#3C291D' },
-  { id: 'plain_yellow', kind: 'plain', label: '옐로', gold: '#A8864F', ink: '#3C291D' },
-  { id: 'plain_pink', kind: 'plain', label: '핑크', gold: '#A8864F', ink: '#3C291D' },
-  { id: 'plain_lavender', kind: 'plain', label: '라벤더', gold: '#A8864F', ink: '#3C291D' },
-  { id: 'plain_mint', kind: 'plain', label: '민트', gold: '#A8864F', ink: '#3C291D' },
-  { id: 'plain_skyblue', kind: 'plain', label: '하늘', gold: '#A8864F', ink: '#3C291D' },
-  { id: 'plain_blue', kind: 'plain', label: '블루', gold: '#DCD4AF', ink: '#EFE6D2' },
-  { id: 'plain_purple', kind: 'plain', label: '퍼플', gold: '#C9AD8C', ink: '#EFE6D2' },
-  { id: 'plain_burgundy', kind: 'plain', label: '버건디', gold: '#E6C487', ink: '#EFE6D2' },
-  { id: 'plain_green', kind: 'plain', label: '그린', gold: '#C2B585', ink: '#EFE6D2' },
-  { id: 'plain_black', kind: 'plain', label: '블랙', gold: '#C4A66F', ink: '#EFE6D2' },
+  { id: 'plain_white', kind: 'plain', bg: '#F9F6EF', label: '화이트', gold: '#A8864F', ink: '#3C291D' },
+  { id: 'plain_yellow', kind: 'plain', bg: '#FBEABE', label: '옐로', gold: '#A8864F', ink: '#3C291D' },
+  { id: 'plain_pink', kind: 'plain', bg: '#ECCFD1', label: '핑크', gold: '#A8864F', ink: '#3C291D' },
+  { id: 'plain_lavender', kind: 'plain', bg: '#D4CCDB', label: '라벤더', gold: '#A8864F', ink: '#3C291D' },
+  { id: 'plain_mint', kind: 'plain', bg: '#E0E8D3', label: '민트', gold: '#A8864F', ink: '#3C291D' },
+  { id: 'plain_skyblue', kind: 'plain', bg: '#D2DFE7', label: '하늘', gold: '#A8864F', ink: '#3C291D' },
+  { id: 'plain_blue', kind: 'plain', bg: '#597BA1', label: '블루', gold: '#DCD4AF', ink: '#EFE6D2' },
+  { id: 'plain_purple', kind: 'plain', bg: '#40244D', label: '퍼플', gold: '#C9AD8C', ink: '#EFE6D2' },
+  { id: 'plain_burgundy', kind: 'plain', bg: '#752B38', label: '버건디', gold: '#E6C487', ink: '#EFE6D2' },
+  { id: 'plain_green', kind: 'plain', bg: '#2C4035', label: '그린', gold: '#C2B585', ink: '#EFE6D2' },
+  { id: 'plain_black', kind: 'plain', bg: '#1A1917', label: '블랙', gold: '#C4A66F', ink: '#EFE6D2' },
 ].map((d) => ({ ...d, cover: `card/cover_${d.id}.webp`, inside: `card/inside_${d.id}.webp` }));
 export const designById = Object.fromEntries(CARD_DESIGNS.map((d) => [d.id, d]));
 export const designOf = (m) => designById[m?.design] || CARD_DESIGNS[0];

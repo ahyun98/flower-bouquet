@@ -111,16 +111,16 @@ export default function MessageCard() {
 
       <footer className="msg__footer">
         {hasText ? (
-          <p className="msg__hint">카드가 준비됐어요</p>
+          <>
+            <p className="msg__hint">카드가 준비됐어요</p>
+            <button type="button" className="builder__next" onClick={() => navigate('/complete')}>다음</button>
+          </>
         ) : (
-          // 메시지가 비어 있으면 건너뛰기를 크게 보여줌
+          // 메시지가 비어 있으면 다음 버튼 대신 건너뛰기를 가득 채워 보여줌
           <button type="button" className="msg__skip" onClick={() => navigate('/complete')}>
             카드 없이 건너뛰기
           </button>
         )}
-        <button type="button" className="builder__next" disabled={!hasText} onClick={() => navigate('/complete')}>
-          다음
-        </button>
       </footer>
 
       <HelpModal open={help} onClose={() => setHelp(false)} />

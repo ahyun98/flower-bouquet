@@ -1,10 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
 import StepHeader from '../components/StepHeader';
 import BouquetPreview from '../components/BouquetPreview';
 import CardView from '../components/CardView';
 import { ensureCardFonts } from '../data/cards';
 import { materialSummary } from '../lib/catalog';
+import { shareBouquet, shareUrl } from '../lib/shareLink';
 import { useBouquet, flowerTotal, leafTotal } from '../store/BouquetContext';
 import './Complete.css';
 
@@ -14,14 +15,23 @@ export default function Complete() {
   const navigate = useNavigate();
   const { state } = useBouquet();
   const m = state.message;
+  const [toast, setToast] = useState('');
+  const [fallbackUrl, setFallbackUrl] = useState('');
 
   useEffect(() => { ensureCardFonts(); }, []);
 
   if (flowerTotal(state) === 0) return <Navigate to="/build" replace />;
   const hasCard = m.text.trim().length > 0;   // 메시지를 안 쓰면 카드 없이 건넴
   const attach = hasCard && m.delivery === 'attach';
-  // 로그인 후 돌아올 곳과 하려던 일
+  // 보관은 로그인 후 (로그인 뒤 돌아올 곳과 하려던 일을 넘김)
   const login = (intent) => navigate('/login', { state: { from: '/complete', intent } });
+  // 링크로 건네기: 로그인 없이 바로
+  const share = async () => {
+    const r = await shareBouquet(state);
+    if (r === 'copied') setToast('링크를 복사했어요. 원하는 곳에 붙여 넣어 건네세요');
+    else if (r === 'failed') setFallbackUrl(shareUrl(state));
+    if (r === 'copied') setTimeout(() => setToast(''), 2600);
+  };
 
   return (
     <div className="done">
@@ -54,18 +64,25 @@ export default function Complete() {
 
         {/* 로그인 안내 */}
         <section className="done__login">
-          <p className="done__logintitle">링크로 건네려면 로그인이 필요해요</p>
+          <p className="done__logintitle">링크는 로그인 없이 바로 건넬 수 있어요</p>
           <p className="done__logintext">
-            로그인하면 꽃다발을 링크로 공유하고,<br />보관함에 저장해 언제든 다시 볼 수 있어요.
+            보낸 꽃다발을 보관함에 저장해 두고 싶다면<br />로그인해 주세요.
           </p>
+          {fallbackUrl && (
+            <label className="done__url">
+              <span>아래 링크를 복사해 건네주세요</span>
+              <input readOnly value={fallbackUrl} onFocus={(e) => e.target.select()} />
+            </label>
+          )}
         </section>
       </div>
 
       <footer className="done__footer">
         <button type="button" className="done__secondary" onClick={() => login('save')}>보관하기</button>
-        <button type="button" className="builder__next done__primary" onClick={() => login('share')}>
-          로그인하고 링크 만들기
+        <button type="button" className="builder__next done__primary" onClick={share}>
+          링크로 건네기
         </button>
+        {toast && <p className="done__toast" role="status">{toast}</p>}
       </footer>
     </div>
   );

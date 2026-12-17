@@ -1,0 +1,17 @@
+.recv {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  background: var(--color-bg); color: var(--color-brown);
+}
+.recv--empty { align-items: center; justify-content: center; gap: 8px; padding: 24px; text-align: center; }
+.recv__scroll { flex: 1 1 auto; overflow-y: auto; padding: calc(20px + env(safe-area-inset-top)) 20px 24px; }
+.recv__lead { margin-bottom: 14px; text-align: center; font-size: 18px; font-weight: 600; color: var(--color-title); word-break: keep-all; }
+.recv__sub { font-size: 14px; color: var(--color-muted); }
+.recv__stage { position: relative; aspect-ratio: 5 / 6; border-radius: 18px; overflow: hidden; }
+.recv__bouquet { position: absolute; inset: 0; width: 100%; height: 100%; }
+.recv__tucked { position: absolute; width: 22%; left: 58%; top: 50%; transform: rotate(9deg); }
+.recv__cardsec { margin-top: 24px; display: flex; justify-content: center; }
+.recv__card { width: 66%; max-width: 280px; }
+.recv__footer { flex: none; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); }
+.recv__cta { width: 100%; }
+.recv--empty .recv__cta { width: 220px; margin-top: 16px; }

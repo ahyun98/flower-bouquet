@@ -3,7 +3,7 @@ import { Navigate, useNavigate } from 'react-router-dom';
 import StepHeader from '../components/StepHeader';
 import HelpModal from '../components/HelpModal';
 import CardView from '../components/CardView';
-import { CARD_COLORS, COVERS, FONTS, DELIVERY, MESSAGE_MAX, ensureCardFonts } from '../data/cards';
+import { CARD_COLORS, COVERS, FONTS, DELIVERY, MESSAGE_MAX, ensureCardFonts, fontById } from '../data/cards';
 import { solidBg } from '../lib/solidBg';
 import { useBouquet, flowerTotal } from '../store/BouquetContext';
 import './MessageCard.css';
@@ -22,7 +22,10 @@ export default function MessageCard() {
 
   if (flowerTotal(state) === 0) return <Navigate to="/build" replace />;
 
-  const ready = m.text.trim().length > 0;
+  const hasText = m.text.trim().length > 0;   // 비워 두면 카드 없이 건넴
+  const font = fontById[m.font] || fontById.body;
+  // 입력칸도 고른 글씨체로 (크기는 글씨체별 보정)
+  const inputFont = (px) => ({ fontFamily: font.family, fontSize: `${px * font.scale}px` });
 
   return (
     <div className="msg">
@@ -74,21 +77,21 @@ export default function MessageCard() {
           </div>
         </Section>
 
-        <Section title="메시지">
+        <Section title="메시지 (선택)">
           <label className="msg__field">
             <span>To.</span>
-            <input value={m.to} maxLength={NAME_MAX} placeholder="받는 분" onFocus={() => setSide('inside')}
+            <input value={m.to} maxLength={NAME_MAX} placeholder="받는 분" style={inputFont(15)} onFocus={() => setSide('inside')}
               onChange={(e) => set({ to: e.target.value })} />
           </label>
           <div className="msg__textwrap">
-            <textarea value={m.text} maxLength={MESSAGE_MAX} rows={5} onFocus={() => setSide('inside')}
+            <textarea value={m.text} maxLength={MESSAGE_MAX} rows={5} style={inputFont(15)} onFocus={() => setSide('inside')}
               placeholder="전하고 싶은 마음을 적어 주세요" aria-label="메시지"
               onChange={(e) => set({ text: e.target.value })} />
             <span className="msg__count">{m.text.length} / {MESSAGE_MAX}</span>
           </div>
           <label className="msg__field">
             <span>From.</span>
-            <input value={m.from} maxLength={NAME_MAX} placeholder="보내는 분" onFocus={() => setSide('inside')}
+            <input value={m.from} maxLength={NAME_MAX} placeholder="보내는 분" style={inputFont(15)} onFocus={() => setSide('inside')}
               onChange={(e) => set({ from: e.target.value })} />
           </label>
         </Section>
@@ -107,8 +110,8 @@ export default function MessageCard() {
       </div>
 
       <footer className="msg__footer">
-        <p className="msg__hint">{ready ? '카드가 준비됐어요' : '메시지를 적으면 다음으로 넘어갈 수 있어요'}</p>
-        <button type="button" className="builder__next" disabled={!ready} onClick={() => navigate('/complete')}>
+        <p className="msg__hint">{hasText ? '카드가 준비됐어요' : '메시지를 비워 두면 카드 없이 건네요'}</p>
+        <button type="button" className="builder__next" onClick={() => navigate('/complete')}>
           다음
         </button>
       </footer>

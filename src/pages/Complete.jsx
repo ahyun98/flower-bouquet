@@ -18,9 +18,8 @@ export default function Complete() {
   useEffect(() => { ensureCardFonts(); }, []);
 
   if (flowerTotal(state) === 0) return <Navigate to="/build" replace />;
-  if (!m.text.trim()) return <Navigate to="/message" replace />;
-
-  const attach = m.delivery === 'attach';
+  const hasCard = m.text.trim().length > 0;   // 메시지를 안 쓰면 카드 없이 건넴
+  const attach = hasCard && m.delivery === 'attach';
   // 로그인 후 돌아올 곳과 하려던 일
   const login = (intent) => navigate('/login', { state: { from: '/complete', intent } });
 
@@ -40,12 +39,18 @@ export default function Complete() {
           꽃 {flowerTotal(state)}송이 · 잎 {leafTotal(state)} · {materialSummary(state)}
         </p>
 
-        {/* 카드 */}
+        {/* 카드 (메시지를 썼을 때만) */}
+        {hasCard ? (
         <section className="done__cardsec">
           <h2 className="done__h">{attach ? '꽃다발에 꽂힌 카드' : '따로 전달되는 카드'}</h2>
           <CardView message={m} side="inside" className="done__card" />
           <button type="button" className="done__edit" onClick={() => navigate('/message')}>카드 다시 쓰기</button>
         </section>
+        ) : (
+          <button type="button" className="done__edit done__addcard" onClick={() => navigate('/message')}>
+            카드 없이 건네요 · 카드 쓰러 가기
+          </button>
+        )}
 
         {/* 로그인 안내 */}
         <section className="done__login">

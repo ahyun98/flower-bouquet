@@ -23,7 +23,7 @@
   width: 16px; height: 16px; border-radius: 50%;
   box-shadow: inset 0 0 0 1px rgba(60, 41, 29, 0.2);
 }
-.sheet-title { font-family: var(--font-body); font-size: 22px; font-weight: 700; color: var(--color-brown); }
+.sheet-title { font-family: var(--font-body); font-size: 22px; font-weight: 600; color: var(--color-title); }
 .sheet-label { margin: 14px 0 8px; font-size: 14px; font-weight: 700; color: var(--color-brown); }
 .sheet-actions { display: flex; gap: 8px; margin-top: 20px; }
 .btn-secondary {

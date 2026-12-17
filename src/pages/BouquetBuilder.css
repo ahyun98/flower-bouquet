@@ -32,7 +32,8 @@
 .builder__title {
   font-family: var(--font-body);
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 600;
+  color: var(--color-title);
 }
 .icon-btn {
   width: 44px;

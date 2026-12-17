@@ -10,6 +10,7 @@
   --color-text-soft: #3A332C;     /* TODO(확인 필요): 갈색/덜 쨍한 검정 — 임시값 */
 
   /* 디자인 시안 기준 */
+  --color-title: #20331D;         /* 제목 (SemiBold 600) */
   --color-point: #20331D;         /* 포인트: 선택 테두리·수량 배지·다음 버튼 */
   --color-brown: #3C291D;         /* 기본 글자·주요 버튼 */
   --color-brown-soft: #75593F;    /* 꽃말·보조 글자 */

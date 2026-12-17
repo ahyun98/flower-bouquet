@@ -1,5 +1,5 @@
 .pick__head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 8px; }
-.pick__title { font-family: var(--font-body); font-weight: 700; font-size: 22px; color: var(--color-brown); }
+.pick__title { font-family: var(--font-body); font-weight: 600; font-size: 22px; color: var(--color-title); }
 .pick__subtitle { font-size: 13px; color: var(--color-brown-soft); }
 .pick__list { list-style: none; overflow-y: auto; margin: 0 -4px 12px; padding: 0 4px; }
 .pick__row { display: flex; align-items: center; gap: 14px; padding: 9px 0; }

@@ -3011,7 +3011,7 @@ export const WRAPPINGS = [
               351,
               500
             ],
-            "ftop": 184
+            "ftop": 95
           },
           "s": {
             "front": "wrapping/wrapping2_s_burgundy_front.webp",
@@ -3077,7 +3077,7 @@ export const WRAPPINGS = [
               351,
               499
             ],
-            "ftop": 184
+            "ftop": 95
           },
           "s": {
             "front": "wrapping/wrapping2_s_green_front.webp",
@@ -3143,7 +3143,7 @@ export const WRAPPINGS = [
               351,
               500
             ],
-            "ftop": 184
+            "ftop": 95
           },
           "s": {
             "front": "wrapping/wrapping2_s_lightgreen_front.webp",
@@ -3209,7 +3209,7 @@ export const WRAPPINGS = [
               351,
               500
             ],
-            "ftop": 185
+            "ftop": 96
           },
           "s": {
             "front": "wrapping/wrapping2_s_lilac_front.webp",
@@ -3275,7 +3275,7 @@ export const WRAPPINGS = [
               351,
               500
             ],
-            "ftop": 185
+            "ftop": 95
           },
           "s": {
             "front": "wrapping/wrapping2_s_purple_front.webp",
@@ -3341,7 +3341,7 @@ export const WRAPPINGS = [
               351,
               500
             ],
-            "ftop": 184
+            "ftop": 95
           },
           "s": {
             "front": "wrapping/wrapping2_s_red_front.webp",
@@ -3407,7 +3407,7 @@ export const WRAPPINGS = [
               350,
               499
             ],
-            "ftop": 185
+            "ftop": 97
           },
           "s": {
             "front": "wrapping/wrapping2_s_skyblue_front.webp",

@@ -15,6 +15,8 @@ RINGS = {
     'l': {'crop': (1340, 390, 1880, 960), 'ellipse': (1610, 465, 215, 30)},
 }
 
+LIGHTEN = 0.28   # 0 = 원본 색, 1 = 흰색
+
 src = np.array(Image.open(sys.argv[1]).convert('RGB')).astype(np.float32)
 bg = np.median(src[:40, :40].reshape(-1, 3), axis=0)
 
@@ -34,6 +36,8 @@ for size, cfg in RINGS.items():
     u = (gx - cx) / rxo
     arc = cy + ry * np.sqrt(np.clip(1 - u ** 2, 0, 1))
     alpha[gy < arc] = 0
+    # 조금 더 밝게: 흰색 쪽으로 섞기
+    rgb = rgb + (255 - rgb) * LIGHTEN
     out = np.dstack([rgb, alpha * 255]).astype(np.uint8)
     im = Image.fromarray(out, 'RGBA')
     im = im.crop(im.getbbox())

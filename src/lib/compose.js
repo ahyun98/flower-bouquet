@@ -148,7 +148,7 @@ export function composeBouquet(state) {
   let headCy;
   // 포장지 없을 때: 줄기를 실제 묶음처럼 모으고(굵기 bw) 묶는 지점 아래로 줄기가 이어지게
   const bundle = Math.min(14 + 5 * total, 90);
-  const BELOW = 95;                           // 묶는 지점 아래로 내려오는 줄기 길이(평균)
+  const BELOW = 55;                           // 묶는 지점 아래로 내려오는 줄기 길이(평균): 줄기 아래쪽에서 묶이게
   const rx = hasWrap ? sz.rx : sz.rx * 0.8;   // 포장지 없으면 덜 펼침
   if (hasWrap) {
     // 꽃머리 높이: 포장지 앞면 위쪽 가장자리 근처
@@ -162,7 +162,7 @@ export function composeBouquet(state) {
     if (hasWrap) return [Infinity, NECK.x];
     const side = Math.max(-1, Math.min(1, (target.x - NECK.x) / rx));
     const px = NECK.x + side * bundle * 0.42 + (rand() - 0.5) * bundle * 0.2;
-    return [-(BELOW - 25 + rand() * 50), px];
+    return [-(BELOW - 15 + rand() * 30), px];
   };
 
   // 잎: 바깥쪽, 꽃 뒤
@@ -200,7 +200,7 @@ export function composeBouquet(state) {
   } else if (!hasWrap && total > 0) {
     // 포장지·리본 모두 없음 → 끈으로 묶기 (빈 꽃다발엔 표시 안 함)
     const t = TWINE[twineSize(total)];
-    const k = Math.max(bundle * 1.5, 52) / t.w;   // 줄기 묶음 굵기에 맞춤 (매듭이 보이게 최소 52)
+    const k = Math.max(bundle * 1.1, 34) / t.w;   // 줄기 묶음 굵기에 맞춤 (최소 34)
     layers.push({
       key: 'twine', src: t.src,
       x: NECK.x - t.kx * k, y: NECK.y - t.ky * k,

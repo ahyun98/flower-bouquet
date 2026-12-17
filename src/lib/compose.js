@@ -11,7 +11,9 @@ const NECK = { x: 500, y: 930 };
 const FLOWER_SCALE = 0.5;
 const SIZE_JITTER = 0.1;
 // 그림 자체가 큰 꽃 보정 (해바라기 원본이 다른 꽃보다 약 1.5배 큼)
-const FLOWER_SIZE = { sunflower: 0.6 };   // 송이마다 ±10% 크기 변화
+const FLOWER_SIZE = { sunflower: 0.6, tulip: 1.12 };
+// 꽃별로 더 깊이 꽂기 (원본 이미지 px). 튤립은 잎 때문에 기준점이 낮아 머리가 위로 솟음
+const FLOWER_SINK = { tulip: 110 };   // 송이마다 ±10% 크기 변화
 const LEAF_SCALE = 0.55;
 const LINER_WIDTH = 0.74;   // 포장지 너비 대비 속지 너비
 const LINER_RAISE = 140;    // 속지를 묶는 지점보다 위로 올리는 정도
@@ -30,7 +32,7 @@ const twineSize = (n) => (n <= 2 ? 's' : n <= 9 ? 'm' : 'l');
 
 // 송이 수 → 포장지 크기, 너비, 꽃 크기
 const SIZES = [
-  { max: 1, size: 'xs', width: 340, liner: 'single', rx: 0, flowerScale: 0.6 },    // 1송이 전용 초미니
+  { max: 1, size: 'xs', width: 340, liner: 'single', rx: 70, flowerScale: 0.6 },    // 1송이 전용 초미니
   { max: 3, size: 's', width: 470, liner: 'single', rx: 90, flowerScale: 0.7 },    // 2~3송이: 꽃을 크게
   { max: 6, size: 's', width: 500, liner: 'single', rx: 120, flowerScale: 0.57 },
   { max: 9, size: 'm', width: 680, liner: 'medium2', rx: 175 },
@@ -197,7 +199,7 @@ export function composeBouquet(state) {
   flowers.forEach((color, i) => {
     const img = color.images[Math.floor(rand() * color.images.length)];
     const s = fScale * (FLOWER_SIZE[color.fid] ?? 1) * (1 + (rand() * 2 - 1) * SIZE_JITTER);
-    layers.push({ key: `flower-${i}`, plant: true, ...placeStem(img, s, targets[i], rand() * 10, ...stemOpts(targets[i])) });
+    layers.push({ key: `flower-${i}`, plant: true, ...placeStem(img, s, targets[i], rand() * 10 - (FLOWER_SINK[color.fid] ?? 0) * s, ...stemOpts(targets[i])) });
   });
 
   if (hasWrap) layers.push({ key: 'wrap-front', src: wImg.front, ...wRect });

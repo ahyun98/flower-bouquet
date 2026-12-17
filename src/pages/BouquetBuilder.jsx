@@ -7,7 +7,7 @@ import PickSheet from '../components/PickSheet';
 import FilterSheet from '../components/FilterSheet';
 import CartSheet from '../components/CartSheet';
 import RecommendSheet from '../components/RecommendSheet';
-import { IconHelp, IconBack, IconSearch, IconFilter, IconShuffle, IconSparkle, IconChevronUp } from '../components/Icons';
+import { IconHelp, IconBack, IconSearch, IconFilter, IconShuffle, IconUndo, IconSparkle, IconChevronUp } from '../components/Icons';
 import { FLOWERS, LEAVES, THEMES, WRAPPINGS, RIBBONS } from '../data/flowers';
 import { imgUrl, repColor, allMeanings, SWATCH, MAT_SWATCH, COLOR_GROUPS, materialSummary, wrappingById, linerById, ribbonById, findColor } from '../lib/catalog';
 import { linerKindFor, sizeFor } from '../lib/compose';
@@ -55,7 +55,7 @@ const colorOptions = (items) => [...new Map(items.map((i) => [i.color, { id: i.c
 
 export default function BouquetBuilder() {
   const navigate = useNavigate();
-  const { state, dispatch } = useBouquet();
+  const { state, dispatch, canUndo } = useBouquet();
   const [tab, setTab] = useState('flower');
   const [query, setQuery] = useState('');
   const [picking, setPicking] = useState(null);   // { kind: 'flower'|'leaf', id }
@@ -146,6 +146,15 @@ export default function BouquetBuilder() {
         {fTotal === 0 && <p className="builder__empty">아래에서 꽃을 골라 담아 보세요</p>}
         <button type="button" className="builder__recommend" onClick={() => setOpen('recommend')}>
           <IconSparkle /> 추천 받기
+        </button>
+        <button
+          type="button"
+          className="builder__shuffle builder__undo"
+          onClick={() => dispatch({ type: 'undo' })}
+          disabled={!canUndo}
+          aria-label="실행취소"
+        >
+          <IconUndo />
         </button>
         <button
           type="button"

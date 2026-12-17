@@ -94,6 +94,8 @@
 .builder__recommend svg { width: 15px; height: 15px; }
 .builder__shuffle svg { width: 18px; height: 18px; }
 .builder__shuffle:disabled { opacity: 0.5; cursor: default; }
+.builder__undo { right: 76px; }   /* 섞기 버튼 왼쪽 */
+.builder__undo svg { width: 17px; height: 17px; }
 
 /* ── 탭 ── */
 .builder__tabs {

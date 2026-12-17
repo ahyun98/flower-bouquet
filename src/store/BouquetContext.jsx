@@ -70,24 +70,37 @@ function reducer(state, action) {
   }
 }
 
+// 실행취소: 바뀌기 전 상태를 최근 30개까지 메모리에만 보관 (새로고침하면 기록은 사라짐)
+const UNDO_LIMIT = 30;
+function withHistory({ cur, past }, action) {
+  if (action.type === 'undo') {
+    return past.length ? { cur: past[past.length - 1], past: past.slice(0, -1) } : { cur, past };
+  }
+  const next = reducer(cur, action);
+  if (next === cur) return { cur, past };                 // 바뀐 게 없으면 기록 안 함
+  if (action.type === 'reset') return { cur: next, past: [] };
+  return { cur: next, past: [...past, cur].slice(-UNDO_LIMIT) };
+}
+
 const KEY = 'bouquet-draft-v5';   // 기본값이 바뀌어 저장 키 변경
 const Ctx = createContext(null);
 
 export function BouquetProvider({ children }) {
-  const [state, dispatch] = useReducer(reducer, initial, (init) => {
+  const [{ cur: state, past }, dispatch] = useReducer(withHistory, initial, (init) => {
+    let cur = init;
     try {
       const saved = JSON.parse(sessionStorage.getItem(KEY));
-      return saved ? { ...init, ...saved } : init;
-    } catch {
-      return init;
-    }
+      if (saved) cur = { ...init, ...saved };
+    } catch { /* 무시 */ }
+    return { cur, past: [] };
   });
+  const canUndo = past.length > 0;
 
   useEffect(() => {
     try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch { /* 무시 */ }
   }, [state]);
 
-  return <Ctx.Provider value={{ state, dispatch }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ state, dispatch, canUndo }}>{children}</Ctx.Provider>;
 }
 
 export const useBouquet = () => useContext(Ctx);

@@ -1,13 +1,45 @@
-// 메시지 카드
-// 접는 카드: 아래에서 위로 펼침 (표지 = 윗장 앞면, 안쪽 = 윗장 뒷면 + 아랫장)
-// TODO(확인 필요): 시안 이미지(2000×1500)에서 잘라 2배 키운 것 → 고해상도 원본으로 교체
-export const CARD_DESIGNS = [
-  { id: 'thankyou', label: 'Thank you', cover: 'card/fold_thankyou_cover.webp', inside: 'card/fold_burgundy_inside.webp', ink: '#DCA67E' },
-  { id: 'iloveyou', label: 'I Love You', cover: 'card/fold_iloveyou_cover.webp', inside: 'card/fold_burgundy_inside.webp', ink: '#DCA67E' },
-  { id: 'birthday', label: 'Happy Birthday', cover: 'card/fold_birthday_cover.webp', inside: 'card/fold_burgundy_inside.webp', ink: '#DCA67E' },
+// 메시지 카드 표지 (16:9). 안쪽은 표지와 같은 종이 질감·색으로 만든 이미지
+// kind: flower 꽃 그림 / plain 단색(문구를 고를 수 있음)
+// gold: 단색 표지 문구 색 (테두리 금색. 밝은 표지는 가는 글씨가 잘 보이게 조금 진하게), ink: 안쪽 메시지 글씨 색
+// TODO(확인 필요): 이름·색 값은 이미지에서 뽑은 임시값
+export const CARD_KINDS = [
+  { id: 'flower', label: '꽃 그림' },
+  { id: 'plain', label: '단색' },
 ];
+export const CARD_DESIGNS = [
+  { id: 'flower_rose', kind: 'flower', label: '빨간 장미', gold: '#B08D57', ink: '#3C291D' },
+  { id: 'flower_hydrangea', kind: 'flower', label: '보라 수국', gold: '#B08D57', ink: '#3C291D' },
+  { id: 'flower_blue', kind: 'flower', label: '파란 꽃다발', gold: '#B08D57', ink: '#3C291D' },
+  { id: 'flower_white', kind: 'flower', label: '하얀 꽃다발', gold: '#B08D57', ink: '#3C291D' },
+  { id: 'flower_yellow', kind: 'flower', label: '노란 꽃다발', gold: '#B08D57', ink: '#3C291D' },
+  { id: 'flower_chrysanthemum', kind: 'flower', label: '국화', gold: '#C9B27C', ink: '#EFE6D2' },
+  { id: 'plain_white', kind: 'plain', label: '화이트', gold: '#A8864F', ink: '#3C291D' },
+  { id: 'plain_yellow', kind: 'plain', label: '옐로', gold: '#A8864F', ink: '#3C291D' },
+  { id: 'plain_pink', kind: 'plain', label: '핑크', gold: '#A8864F', ink: '#3C291D' },
+  { id: 'plain_lavender', kind: 'plain', label: '라벤더', gold: '#A8864F', ink: '#3C291D' },
+  { id: 'plain_mint', kind: 'plain', label: '민트', gold: '#A8864F', ink: '#3C291D' },
+  { id: 'plain_skyblue', kind: 'plain', label: '하늘', gold: '#A8864F', ink: '#3C291D' },
+  { id: 'plain_blue', kind: 'plain', label: '블루', gold: '#DCD4AF', ink: '#EFE6D2' },
+  { id: 'plain_purple', kind: 'plain', label: '퍼플', gold: '#C9AD8C', ink: '#EFE6D2' },
+  { id: 'plain_burgundy', kind: 'plain', label: '버건디', gold: '#E6C487', ink: '#EFE6D2' },
+  { id: 'plain_green', kind: 'plain', label: '그린', gold: '#C2B585', ink: '#EFE6D2' },
+  { id: 'plain_black', kind: 'plain', label: '블랙', gold: '#C4A66F', ink: '#EFE6D2' },
+].map((d) => ({ ...d, cover: `card/cover_${d.id}.webp`, inside: `card/inside_${d.id}.webp` }));
 export const designById = Object.fromEntries(CARD_DESIGNS.map((d) => [d.id, d]));
 export const designOf = (m) => designById[m?.design] || CARD_DESIGNS[0];
+
+// 단색 표지 문구 (필기체 Great Vibes)
+export const PHRASES = [
+  { id: 'none', label: '문구 없음', text: '' },
+  { id: 'congrats', label: 'Congratulations', text: 'Congratulations' },
+  { id: 'birthday', label: 'Happy Birthday', text: 'Happy Birthday' },
+  { id: 'love', label: 'I Love You', text: 'I Love You' },
+  { id: 'thanks', label: 'Thank You', text: 'Thank You' },
+  { id: 'fighting', label: 'Fighting', text: 'Fighting' },
+];
+export const phraseById = Object.fromEntries(PHRASES.map((p) => [p.id, p]));
+// 꽃 그림 표지에는 문구 없음
+export const phraseOf = (m) => (designOf(m).kind === 'plain' ? phraseById[m?.phrase]?.text || '' : '');
 
 // 카드 글씨체 (사용자 지정 목록). scale: 같은 크기로 보이도록 보정
 // TODO(확인 필요): scale 값은 실제 폰트로 비교 전 추정치
@@ -37,13 +69,18 @@ export const isHalfCard = (m) => {
 export const fontById = Object.fromEntries(FONTS.map((f) => [f.id, f]));
 export const fontOf = (m) => fontById[m?.font] || FONTS[0];
 
-// 나눔손글씨 붓(Google Fonts)은 카드가 보이는 페이지에서만 한 번 불러옴 (나머지는 card-fonts.css)
+// 나눔손글씨 붓·표지 문구 필기체(Google Fonts)는 카드가 보이는 페이지에서만 한 번 불러옴 (나머지는 card-fonts.css)
 let fontsLoaded = false;
 export function ensureCardFonts() {
   if (fontsLoaded || typeof document === 'undefined') return;
   fontsLoaded = true;
-  const link = document.createElement('link');
-  link.rel = 'stylesheet';
-  link.href = 'https://fonts.googleapis.com/earlyaccess/nanumbrushscript.css';
-  document.head.appendChild(link);
+  for (const href of [
+    'https://fonts.googleapis.com/earlyaccess/nanumbrushscript.css',
+    'https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap',   // 표지 문구
+  ]) {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = href;
+    document.head.appendChild(link);
+  }
 }

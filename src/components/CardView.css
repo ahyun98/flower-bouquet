@@ -1,7 +1,7 @@
-/* 펼친 카드 한 장 = 540×758 (윗장·아랫장 각 540×379) */
+/* 펼친 카드 한 장 = 16:18 (윗장·아랫장 각 16:9) */
 .fold {
   position: relative;
-  aspect-ratio: 540 / 758;
+  aspect-ratio: 16 / 18;
   perspective: 1400px;
   container-type: inline-size;   /* 글자 크기를 카드 폭에 맞춤 (cqw) */
 }
@@ -52,7 +52,7 @@
 .fold__from { text-align: right; font-weight: normal; }
 
 /* 반장 카드: 한 장 앞뒤 (Y축으로 뒤집기) */
-.flip { position: relative; aspect-ratio: 540 / 379; perspective: 1400px; container-type: inline-size; }
+.flip { position: relative; aspect-ratio: 16 / 9; perspective: 1400px; container-type: inline-size; }
 .flip__body {
   position: absolute; inset: 0; transform-style: preserve-3d;
   transition: transform 1s cubic-bezier(0.45, 0, 0.2, 1);
@@ -68,7 +68,16 @@
 .flip .fold__text { top: 0; height: 100%; padding: 8cqw 9cqw 7cqw; }
 
 /* 작은 카드: 표지만 */
-.fold--mini { aspect-ratio: 540 / 379; box-shadow: 0 3px 10px rgba(40, 12, 16, 0.25); }
+.fold--mini { position: relative; aspect-ratio: 16 / 9; container-type: inline-size; }
+.fold__mini { box-shadow: 0 3px 10px rgba(40, 12, 16, 0.25); backface-visibility: visible; }
+
+/* 단색 표지 문구: 필기체, 테두리와 같은 색 */
+.card-phrase {
+  position: absolute; inset: 0;
+  display: grid; place-items: center;
+  font-family: 'Great Vibes', cursive;
+  font-size: 10cqw; line-height: 1; white-space: nowrap;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .fold__body, .fold__flap, .flip__body { transition: none; }

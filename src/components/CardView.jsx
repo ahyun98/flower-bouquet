@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react';
-import { designOf, fontOf, isHalfCard } from '../data/cards';
+import { designOf, fontOf, isHalfCard, phraseOf } from '../data/cards';
 import { imgUrl } from '../lib/catalog';
 import '../styles/card-fonts.css';
 import './CardView.css';
@@ -18,8 +18,20 @@ export default function CardView({ message, side = 'inside', size = 'full', clas
   const rootRef = useRef(null);
   useFitText(rootRef, [message.text, message.font, message.to, message.from, size]);
 
+  const phrase = phraseOf(message);
+  // 표지: 그림 + (단색 표지면) 필기체 문구
+  const cover = (cls) => (
+    <div className={cls} style={bg(d.cover)}>
+      {phrase && <span className="card-phrase" style={{ color: d.gold }}>{phrase}</span>}
+    </div>
+  );
+
   if (size === 'mini') {
-    return <div className={`fold fold--mini ${className}`} style={bg(d.cover)} role="img" aria-label="메시지 카드" />;
+    return (
+      <div className={`fold--mini ${className}`} role="img" aria-label={`메시지 카드 표지 ${d.label} ${phrase}`}>
+        {cover('fold__face fold__mini')}
+      </div>
+    );
   }
 
   const font = fontOf(message);
@@ -36,7 +48,7 @@ export default function CardView({ message, side = 'inside', size = 'full', clas
       <div ref={rootRef} className={`flip${side === 'inside' ? ' is-open' : ''} ${className}`}
         role="img" aria-label={side === 'inside' ? `메시지 카드: ${message.text || ''}` : '메시지 카드 표지'}>
         <div className="flip__body">
-          <div className="flip__face flip__front" style={bg(d.cover)} />
+          {cover('flip__face flip__front')}
           <div className="flip__face flip__back" style={bg(d.inside)}>{text}</div>
         </div>
       </div>
@@ -51,7 +63,7 @@ export default function CardView({ message, side = 'inside', size = 'full', clas
         <div className="fold__base" style={bg(d.inside)}>{text}</div>
         {/* 윗장: 앞면 = 표지, 뒷면 = 글의 위 절반 */}
         <div className="fold__flap">
-          <div className="fold__face fold__front" style={bg(d.cover)} />
+          {cover('fold__face fold__front')}
           <div className="fold__face fold__back" style={bg(d.inside)}>{text}</div>
         </div>
       </div>

@@ -3,7 +3,8 @@ import { Navigate, useNavigate } from 'react-router-dom';
 import StepHeader from '../components/StepHeader';
 import HelpModal from '../components/HelpModal';
 import CardView from '../components/CardView';
-import { CARD_DESIGNS, FONTS, DELIVERY, MESSAGE_MAX, ensureCardFonts, fontOf, isHalfCard, HALF_MAX } from '../data/cards';
+import Chip from '../components/Chip';
+import { CARD_DESIGNS, CARD_KINDS, PHRASES, designOf, FONTS, DELIVERY, MESSAGE_MAX, ensureCardFonts, fontOf, isHalfCard, HALF_MAX } from '../data/cards';
 import { useBouquet, flowerTotal } from '../store/BouquetContext';
 import './MessageCard.css';
 
@@ -15,6 +16,7 @@ export default function MessageCard() {
   const m = state.message;
   const [side, setSide] = useState('inside');   // 미리보기: 표지 / 내용
   const [help, setHelp] = useState(false);
+  const [kind, setKind] = useState(() => designOf(m).kind);   // 표지 칩: 꽃 그림 / 단색
   const set = (updates) => dispatch({ type: 'setMessage', updates });
 
   useEffect(() => { ensureCardFonts(); }, []);
@@ -43,15 +45,31 @@ export default function MessageCard() {
         </section>
 
         <Section title="카드 디자인">
+          <div className="chips msg__kinds">
+            {CARD_KINDS.map((k) => (
+              <Chip key={k.id} selected={kind === k.id} onClick={() => setKind(k.id)}>{k.label}</Chip>
+            ))}
+          </div>
           <div className="msg__options">
-            {CARD_DESIGNS.map((d) => (
+            {CARD_DESIGNS.filter((d) => d.kind === kind).map((d) => (
               <button key={d.id} type="button" className={`msg__opt${m.design === d.id ? ' is-on' : ''}`}
                 aria-pressed={m.design === d.id} onClick={() => { set({ design: d.id }); setSide('cover'); }}>
-                <CardView message={{ design: d.id }} size="mini" className="msg__optcard" />
+                <CardView message={{ design: d.id, phrase: m.phrase }} size="mini" className="msg__optcard" />
                 <span>{d.label}</span>
               </button>
             ))}
           </div>
+          {kind === 'plain' && (
+            <>
+              <h3 className="msg__subh">문구</h3>
+              <div className="chips chips--scroll msg__phrases">
+                {PHRASES.map((p) => (
+                  <Chip key={p.id} selected={m.phrase === p.id}
+                    onClick={() => { set({ phrase: p.id }); setSide('cover'); }}>{p.label}</Chip>
+                ))}
+              </div>
+            </>
+          )}
         </Section>
 
         <Section title="글씨체">

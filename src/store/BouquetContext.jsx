@@ -7,7 +7,7 @@ import { createContext, useContext, useEffect, useReducer } from 'react';
   wrapping / ribbon: { type, color } | null (없음)
   liner: { color } | null (없음) — 모양은 포장지 크기로 자동, 포장지가 있을 때만 보임
   seed: 배치 시드 (섞기 버튼)
-  message: 메시지 카드 { color, cover, font, delivery, to, text, from }
+  message: 메시지 카드 { design, font, delivery, to, text, from }
 */
 export const MAX_FLOWERS = 20;
 export const MAX_LEAVES = 10;
@@ -20,7 +20,7 @@ const initial = {
   ribbon: null,                                // 처음엔 리본 없음 (끈으로 묶임)
   seed: 1,
   message: {
-    color: 'ivory', cover: 'sprig', font: 'body', delivery: 'attach',
+    design: 'thankyou', font: 'body', delivery: 'attach',
     to: '', text: '', from: '',
   },
 };

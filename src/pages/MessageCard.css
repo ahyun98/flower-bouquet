@@ -7,7 +7,7 @@
 
 /* 미리보기 */
 .msg__preview { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 8px 0 4px; }
-.msg__card { width: 54%; max-width: 230px; }
+.msg__card { width: 62%; max-width: 260px; }
 .msg__side { display: flex; gap: 4px; padding: 3px; border-radius: 10px; background: var(--color-chip); }
 .msg__side button { height: 30px; padding: 0 16px; border-radius: 8px; font-size: 13px; color: var(--color-muted); }
 .msg__side button.is-on { background: var(--color-card); color: var(--color-brown); font-weight: 600; box-shadow: 0 1px 4px rgba(60, 41, 29, 0.08); }
@@ -16,17 +16,10 @@
 .msg__section { margin-top: 22px; }
 .msg__h { font-size: 15px; font-weight: 600; color: var(--color-title); margin-bottom: 10px; }
 
-.msg__swatches { display: flex; gap: 12px; flex-wrap: wrap; }
-.msg__swatch {
-  width: 36px; height: 36px; border-radius: 50%;
-  border: 1px solid rgba(60, 41, 29, 0.15);
-}
-.msg__swatch.is-on { outline: 2px solid var(--color-point); outline-offset: 2px; }
-
-.msg__options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.msg__options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .msg__opt { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12.5px; color: var(--color-muted); }
-.msg__optcard { width: 100%; border: 1.5px solid transparent; }
-.msg__opt.is-on .msg__optcard { border-color: var(--color-point); }
+.msg__optcard { width: 100%; outline: 2px solid transparent; outline-offset: 2px; }
+.msg__opt.is-on .msg__optcard { outline-color: var(--color-point); }
 .msg__opt.is-on { color: var(--color-brown); font-weight: 600; }
 
 .msg__fonts { display: flex; flex-wrap: wrap; gap: 8px; }

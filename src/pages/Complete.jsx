@@ -17,6 +17,8 @@ export default function Complete() {
   const m = state.message;
   const [toast, setToast] = useState('');
   const [fallbackUrl, setFallbackUrl] = useState('');
+  const [opened, setOpened] = useState(false);   // 카드: 닫힌 채로 보였다가 펼쳐짐
+  useEffect(() => { const t = setTimeout(() => setOpened(true), 700); return () => clearTimeout(t); }, []);
 
   useEffect(() => { ensureCardFonts(); }, []);
 
@@ -53,7 +55,7 @@ export default function Complete() {
         {hasCard ? (
         <section className="done__cardsec">
           <h2 className="done__h">{attach ? '꽃다발에 꽂힌 카드' : '따로 전달되는 카드'}</h2>
-          <CardView message={m} side="inside" className="done__card" />
+          <CardView message={m} side={opened ? 'inside' : 'cover'} className="done__card" />
           <button type="button" className="done__edit" onClick={() => navigate('/message')}>카드 다시 쓰기</button>
         </section>
         ) : (

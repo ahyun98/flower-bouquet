@@ -3,8 +3,7 @@ import { Navigate, useNavigate } from 'react-router-dom';
 import StepHeader from '../components/StepHeader';
 import HelpModal from '../components/HelpModal';
 import CardView from '../components/CardView';
-import { CARD_COLORS, COVERS, FONTS, DELIVERY, MESSAGE_MAX, ensureCardFonts, fontById } from '../data/cards';
-import { solidBg } from '../lib/solidBg';
+import { CARD_DESIGNS, FONTS, DELIVERY, MESSAGE_MAX, ensureCardFonts, fontById } from '../data/cards';
 import { useBouquet, flowerTotal } from '../store/BouquetContext';
 import './MessageCard.css';
 
@@ -43,23 +42,13 @@ export default function MessageCard() {
           </div>
         </section>
 
-        <Section title="카드 색">
-          <div className="msg__swatches">
-            {CARD_COLORS.map((c) => (
-              <button key={c.id} type="button" className={`msg__swatch${m.color === c.id ? ' is-on' : ''}`}
-                style={{ background: solidBg(c.bg) }} aria-label={c.label} aria-pressed={m.color === c.id}
-                onClick={() => set({ color: c.id })} />
-            ))}
-          </div>
-        </Section>
-
-        <Section title="표지">
-          <div className="msg__options msg__options--cover">
-            {COVERS.map((c) => (
-              <button key={c.id} type="button" className={`msg__opt${m.cover === c.id ? ' is-on' : ''}`}
-                aria-pressed={m.cover === c.id} onClick={() => { set({ cover: c.id }); setSide('cover'); }}>
-                <CardView message={{ ...m, cover: c.id, to: '' }} side="cover" size="mini" className="msg__optcard" />
-                <span>{c.label}</span>
+        <Section title="카드 디자인">
+          <div className="msg__options">
+            {CARD_DESIGNS.map((d) => (
+              <button key={d.id} type="button" className={`msg__opt${m.design === d.id ? ' is-on' : ''}`}
+                aria-pressed={m.design === d.id} onClick={() => { set({ design: d.id }); setSide('cover'); }}>
+                <CardView message={{ design: d.id }} size="mini" className="msg__optcard" />
+                <span>{d.label}</span>
               </button>
             ))}
           </div>

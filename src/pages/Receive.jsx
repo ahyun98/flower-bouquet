@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import BouquetPreview from '../components/BouquetPreview';
 import CardView from '../components/CardView';
@@ -14,6 +14,8 @@ export default function Receive() {
   const navigate = useNavigate();
   const data = useMemo(() => decodeBouquet(id || ''), [id]);
   useEffect(() => { ensureCardFonts(); }, []);
+  const [opened, setOpened] = useState(false);   // 받은 카드: 잠시 뒤 스르르 펼쳐짐
+  useEffect(() => { const t = setTimeout(() => setOpened(true), 1200); return () => clearTimeout(t); }, []);
 
   if (!data) {
     return (
@@ -39,7 +41,7 @@ export default function Receive() {
         </section>
         {m && (
           <section className="recv__cardsec">
-            <CardView message={m} side="inside" className="recv__card" />
+            <CardView message={m} side={opened ? 'inside' : 'cover'} className="recv__card" />
           </section>
         )}
       </div>

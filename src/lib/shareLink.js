@@ -3,7 +3,7 @@
   - 코드 = 짧은 키로 줄인 JSON → UTF-8 → base64url
   - 링크를 가진 사람은 누구나 내용을 볼 수 있음 (로그인·서버 저장 전 임시 방식)
 */
-const V = 1;
+const V = 2;   // 2: 카드 디자인(design) 방식
 
 export function encodeBouquet(state) {
   const m = state.message || {};
@@ -12,7 +12,7 @@ export function encodeBouquet(state) {
     v: V,
     f: state.flowers, l: state.leaves,
     w: state.wrapping, n: state.liner, r: state.ribbon, s: state.seed,
-    c: hasCard ? [m.color, m.cover, m.font, m.delivery, m.to, m.text, m.from] : null,
+    c: hasCard ? [m.design, m.font, m.delivery, m.to, m.text, m.from] : null,
   };
   const bytes = new TextEncoder().encode(JSON.stringify(data));
   let bin = '';
@@ -27,11 +27,11 @@ export function decodeBouquet(code) {
     const bytes = Uint8Array.from(bin, (ch) => ch.charCodeAt(0));
     const d = JSON.parse(new TextDecoder().decode(bytes));
     if (d.v !== V || !d.f) return null;
-    const [color, cover, font, delivery, to, text, from] = d.c || [];
+    const [design, font, delivery, to, text, from] = d.c || [];
     return {
       flowers: d.f, leaves: d.l || {},
       wrapping: d.w ?? null, liner: d.n ?? null, ribbon: d.r ?? null, seed: d.s ?? 1,
-      message: d.c ? { color, cover, font, delivery, to, text, from } : null,
+      message: d.c ? { design, font, delivery, to, text, from } : null,
     };
   } catch {
     return null;

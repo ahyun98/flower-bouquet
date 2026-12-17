@@ -3,7 +3,7 @@ import { Navigate, useNavigate } from 'react-router-dom';
 import StepHeader from '../components/StepHeader';
 import HelpModal from '../components/HelpModal';
 import CardView from '../components/CardView';
-import { CARD_DESIGNS, FONTS, DELIVERY, MESSAGE_MAX, ensureCardFonts, fontById } from '../data/cards';
+import { CARD_DESIGNS, FONTS, DELIVERY, MESSAGE_MAX, ensureCardFonts, fontOf } from '../data/cards';
 import { useBouquet, flowerTotal } from '../store/BouquetContext';
 import './MessageCard.css';
 
@@ -22,7 +22,7 @@ export default function MessageCard() {
   if (flowerTotal(state) === 0) return <Navigate to="/build" replace />;
 
   const hasText = m.text.trim().length > 0;   // 비워 두면 카드 없이 건넴
-  const font = fontById[m.font] || fontById.body;
+  const font = fontOf(m);
   // 입력칸도 고른 글씨체로 (크기는 글씨체별 보정)
   const inputFont = (px) => ({ fontFamily: font.family, fontSize: `${px * font.scale}px` });
 
@@ -57,9 +57,9 @@ export default function MessageCard() {
         <Section title="글씨체">
           <div className="msg__fonts">
             {FONTS.map((f) => (
-              <button key={f.id} type="button" className={`msg__font${m.font === f.id ? ' is-on' : ''}`}
+              <button key={f.id} type="button" className={`msg__font${font.id === f.id ? ' is-on' : ''}`}
                 style={{ fontFamily: f.family, fontSize: `${15 * f.scale}px` }}
-                aria-pressed={m.font === f.id} onClick={() => { set({ font: f.id }); setSide('inside'); }}>
+                aria-pressed={font.id === f.id} onClick={() => { set({ font: f.id }); setSide('inside'); }}>
                 {f.label}
               </button>
             ))}

@@ -1,5 +1,6 @@
-import { designOf, fontById } from '../data/cards';
+import { designOf, fontOf } from '../data/cards';
 import { imgUrl } from '../lib/catalog';
+import '../styles/card-fonts.css';
 import './CardView.css';
 
 /*
@@ -16,7 +17,7 @@ export default function CardView({ message, side = 'inside', size = 'full', clas
     return <div className={`fold fold--mini ${className}`} style={bg(d.cover)} role="img" aria-label="메시지 카드" />;
   }
 
-  const font = fontById[message.font] || fontById.body;
+  const font = fontOf(message);
   const text = (
     <div className="fold__text" style={{ color: d.ink, fontFamily: font.family, '--card-font-scale': font.scale }}>
       <p className="fold__to">To. {message.to || '받는 분'}</p>

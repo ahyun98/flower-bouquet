@@ -20,7 +20,7 @@ const initial = {
   ribbon: null,                                // 처음엔 리본 없음 (끈으로 묶임)
   seed: 1,
   message: {
-    design: 'thankyou', font: 'body', delivery: 'attach',
+    design: 'thankyou', font: 'incheon', delivery: 'attach',
     to: '', text: '', from: '',
   },
 };

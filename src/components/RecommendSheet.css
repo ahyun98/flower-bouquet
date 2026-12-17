@@ -1,11 +1,14 @@
+/* 칩 줄이 시트 끝까지 닿게 좌우 20px 넓히고, 가로 스크롤은 막음 */
+.rec { overflow-y: auto; overflow-x: clip; margin: 0 -20px; padding: 0 20px; }
 .rec__ask { margin: 4px 0 14px; font-size: 14px; color: var(--color-muted); }
-.rec__title { margin: 16px 0 6px; font-size: 15px; font-weight: 700; color: var(--color-green); }
-.rec__list { list-style: none; }
-.rec__row { display: flex; align-items: center; gap: 14px; padding: 7px 0; }
-.rec__img { width: 44px; height: 56px; object-fit: contain; object-position: top; flex: none; }
-.rec__name { flex: 1; font-size: 15px; color: var(--color-brown-soft); }
-.rec__name strong { color: var(--color-brown); }
-.rec__count { font-size: 15px; font-weight: 700; color: var(--color-brown); }
-.rec__material { margin-top: 10px; font-size: 14px; color: var(--color-muted); }
-.rec__warn { margin-top: 14px; font-size: 13px; color: #B5543C; }
-.rec__material + .btn-primary, .rec__warn + .btn-primary { margin-top: 12px; }
+.rec__tabs { display: flex; gap: 8px; margin-top: 14px; }
+.rec__tab {
+  flex: 1; height: 34px; border-radius: 10px; font-size: 13px;
+  border: 1px solid var(--color-tabbar); background: none; color: var(--color-brown-soft);
+}
+.rec__tab.is-on { border-color: var(--color-point); color: var(--color-point); font-weight: 600; }
+.rec__preview { margin-top: 14px; border-radius: 16px; overflow: hidden; aspect-ratio: 5 / 6; max-height: 46vh; margin-inline: auto; }
+.rec__canvas { display: block; width: 100%; height: 100%; }
+.rec__title { margin: 12px 0 4px; text-align: center; font-size: 15px; font-weight: 600; color: var(--color-title); }
+.rec__warn { margin-top: 10px; font-size: 13px; color: #B5543C; text-align: center; }
+.rec__title + .btn-primary, .rec__warn + .btn-primary { margin-top: 12px; }

@@ -56,7 +56,10 @@ function reducer(state, action) {
       return { ...state, ribbon: action.value };
     case 'applyRecipe': {
       const r = action.recipe;
-      return { ...state, flowers: { ...r.flowers }, leaves: { ...r.leaves }, wrapping: r.wrapping, ribbon: r.ribbon };
+      return {
+        ...state, flowers: { ...r.flowers }, leaves: { ...r.leaves },
+        wrapping: r.wrapping, liner: r.liner ?? null, ribbon: r.ribbon, seed: r.seed ?? state.seed,
+      };
     }
     case 'shuffle':
       return { ...state, seed: Math.floor(Math.random() * 1e9) };

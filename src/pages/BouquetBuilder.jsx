@@ -15,6 +15,13 @@ import { useBouquet, flowerTotal, leafTotal, MAX_FLOWERS, MAX_LEAVES } from '../
 import './BouquetBuilder.css';
 
 // 미리보기 배경: 강제 다크모드에서도 밝게 유지되도록 배경색 대신 1px 이미지로 깖
+// ?dev 로 한 번 열면 이 탭에서는 계속 배치 번호 표시 (추천 꽃다발 seed 고르기용)
+const DEV = (() => {
+  try {
+    if (new URLSearchParams(window.location.search).has('dev')) sessionStorage.setItem('dev', '1');
+    return sessionStorage.getItem('dev') === '1';
+  } catch { return false; }
+})();
 const PREVIEW_BG = { background: `url(${import.meta.env.BASE_URL}images/ui/bg-light.png) 0 0 / 100% 100%` };
 
 const TABS = [
@@ -135,6 +142,7 @@ export default function BouquetBuilder() {
 
       <section className="builder__preview" style={PREVIEW_BG}>
         <BouquetPreview state={state} className="builder__svg" />
+        {DEV && <p className="builder__seed">배치 #{state.seed}</p>}
         {fTotal === 0 && <p className="builder__empty">아래에서 꽃을 골라 담아 보세요</p>}
         <button type="button" className="builder__recommend" onClick={() => setOpen('recommend')}>
           <IconSparkle /> 추천 받기

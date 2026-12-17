@@ -310,3 +310,8 @@
   border: 2px solid #c9bfb2;
   background: linear-gradient(135deg, transparent calc(50% - 1px), #c9bfb2 calc(50% - 1px), #c9bfb2 calc(50% + 1px), transparent calc(50% + 1px));
 }
+/* ?dev 전용: 현재 배치 번호 */
+.builder__seed {
+  position: absolute; left: 12px; top: 8px; z-index: 2;
+  font-size: 12px; color: var(--color-brown-soft); user-select: all;
+}

@@ -9,7 +9,9 @@ import { flowerById, leafById, wrappingById, linerById, ribbonById, findColor } 
 export const VIEW = { w: 1000, h: 1200 };
 const NECK = { x: 500, y: 930 };
 const FLOWER_SCALE = 0.5;
-const SIZE_JITTER = 0.1;   // 송이마다 ±10% 크기 변화
+const SIZE_JITTER = 0.1;
+// 그림 자체가 큰 꽃 보정 (해바라기 원본이 다른 꽃보다 약 1.5배 큼)
+const FLOWER_SIZE = { sunflower: 0.6 };   // 송이마다 ±10% 크기 변화
 const LEAF_SCALE = 0.55;
 const LINER_WIDTH = 0.74;   // 포장지 너비 대비 속지 너비
 const LINER_RAISE = 140;    // 속지를 묶는 지점보다 위로 올리는 정도
@@ -28,7 +30,7 @@ const twineSize = (n) => (n <= 2 ? 's' : n <= 9 ? 'm' : 'l');
 
 // 송이 수 → 포장지 크기, 너비, 꽃 크기
 const SIZES = [
-  { max: 1, size: 'xs', width: 340, liner: 'single', rx: 0, flowerScale: 0.7 },    // 1송이 전용 초미니
+  { max: 1, size: 'xs', width: 340, liner: 'single', rx: 0, flowerScale: 0.6 },    // 1송이 전용 초미니
   { max: 3, size: 's', width: 470, liner: 'single', rx: 90, flowerScale: 0.7 },    // 2~3송이: 꽃을 크게
   { max: 6, size: 's', width: 500, liner: 'single', rx: 120, flowerScale: 0.57 },
   { max: 9, size: 'm', width: 680, liner: 'medium2', rx: 175 },
@@ -114,7 +116,7 @@ export function composeBouquet(state) {
     const [fid, cid] = key.split(':');
     const color = findColor(flowerById[fid]?.colors || [], cid);
     if (!color) continue;
-    for (let i = 0; i < count; i++) flowers.push(color);
+    for (let i = 0; i < count; i++) flowers.push({ ...color, fid });
   }
   let leaves = [];
   for (const [lid, count] of Object.entries(state.leaves)) {
@@ -192,7 +194,7 @@ export function composeBouquet(state) {
   const targets = headTargets(flowers.length, rx, headCy, rand).sort((a, b) => a.y - b.y);
   flowers.forEach((color, i) => {
     const img = color.images[Math.floor(rand() * color.images.length)];
-    const s = fScale * (1 + (rand() * 2 - 1) * SIZE_JITTER);
+    const s = fScale * (FLOWER_SIZE[color.fid] ?? 1) * (1 + (rand() * 2 - 1) * SIZE_JITTER);
     layers.push({ key: `flower-${i}`, ...placeStem(img, s, targets[i], rand() * 10, ...stemOpts(targets[i])) });
   });
 

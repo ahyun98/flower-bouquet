@@ -2666,16 +2666,16 @@ export const WRAPPINGS = [
             "front": "wrapping/wrapping1_m_black_front.webp",
             "back": "wrapping/wrapping1_m_black_back.webp",
             "w": 510,
-            "h": 644,
+            "h": 580,
             "nx": 256,
-            "ny": 454,
+            "ny": 409,
             "box": [
               10,
-              11,
+              10,
               498,
-              621
+              559
             ],
-            "ftop": 174
+            "ftop": 115
           },
           "s": {
             "front": "wrapping/wrapping1_s_black_front.webp",
@@ -2732,16 +2732,16 @@ export const WRAPPINGS = [
             "front": "wrapping/wrapping1_m_blue_front.webp",
             "back": "wrapping/wrapping1_m_blue_back.webp",
             "w": 510,
-            "h": 644,
+            "h": 580,
             "nx": 256,
-            "ny": 453,
+            "ny": 408,
             "box": [
               10,
-              12,
+              11,
               497,
-              622
+              560
             ],
-            "ftop": 174
+            "ftop": 116
           },
           "s": {
             "front": "wrapping/wrapping1_s_blue_front.webp",
@@ -2798,16 +2798,16 @@ export const WRAPPINGS = [
             "front": "wrapping/wrapping1_m_pink_front.webp",
             "back": "wrapping/wrapping1_m_pink_back.webp",
             "w": 510,
-            "h": 644,
+            "h": 580,
             "nx": 256,
-            "ny": 454,
+            "ny": 409,
             "box": [
               11,
-              10,
+              9,
               498,
-              620
+              558
             ],
-            "ftop": 175
+            "ftop": 116
           },
           "s": {
             "front": "wrapping/wrapping1_s_pink_front.webp",
@@ -2864,16 +2864,16 @@ export const WRAPPINGS = [
             "front": "wrapping/wrapping1_m_white_front.webp",
             "back": "wrapping/wrapping1_m_white_back.webp",
             "w": 510,
-            "h": 644,
+            "h": 580,
             "nx": 254,
-            "ny": 453,
+            "ny": 408,
             "box": [
               11,
-              11,
+              10,
               497,
-              621
+              559
             ],
-            "ftop": 174
+            "ftop": 118
           },
           "s": {
             "front": "wrapping/wrapping1_s_white_front.webp",
@@ -2930,16 +2930,16 @@ export const WRAPPINGS = [
             "front": "wrapping/wrapping1_m_yellow_front.webp",
             "back": "wrapping/wrapping1_m_yellow_back.webp",
             "w": 510,
-            "h": 644,
+            "h": 580,
             "nx": 254,
-            "ny": 454,
+            "ny": 409,
             "box": [
               11,
-              11,
+              10,
               498,
-              621
+              559
             ],
-            "ftop": 174
+            "ftop": 113
           },
           "s": {
             "front": "wrapping/wrapping1_s_yellow_front.webp",

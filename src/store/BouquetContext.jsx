@@ -46,8 +46,8 @@ function reducer(state, action) {
       const next = { ...state.leaves }; delete next[action.id];
       return { ...state, leaves: next };
     }
-    case 'clearItems':
-      return { ...state, flowers: {}, leaves: {} };
+    case 'clearItems':   // 모두 비우기: 꽃·잎과 함께 포장지·속지·리본도 비움
+      return { ...state, flowers: {}, leaves: {}, wrapping: null, liner: null, ribbon: null };
     case 'setWrapping':
       return { ...state, wrapping: action.value };
     case 'setLiner':

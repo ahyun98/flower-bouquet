@@ -18,9 +18,11 @@ export default function PickSheet({ open, onClose, title, subtitle, rows, initia
 }
 
 function Body({ title, subtitle, rows, initial, room, unit, onSubmit }) {
-  const [draft, setDraft] = useState(initial);
-  const total = useMemo(() => Object.values(draft).reduce((a, b) => a + b, 0), [draft]);
   const initialTotal = Object.values(initial).reduce((a, b) => a + b, 0);
+  // 고를 항목이 하나뿐(단색 꽃·잎)이고 아직 안 담았으면 1부터 시작
+  const [draft, setDraft] = useState(() =>
+    rows.length === 1 && initialTotal === 0 && room > 0 ? { [rows[0].key]: 1 } : initial);
+  const total = useMemo(() => Object.values(draft).reduce((a, b) => a + b, 0), [draft]);
   const set = (key, v) => setDraft((d) => ({ ...d, [key]: Math.max(0, v) }));
 
   let label = `${title} ${total}${unit} 담기`;

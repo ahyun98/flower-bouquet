@@ -173,7 +173,7 @@ for f in sorted(os.listdir(os.path.join(IMG, 'wrapping'))):
     wrappings.setdefault(t, {'id': t, 'name': WRAP_NAMES[t], 'colors': {}})
     wrappings[t]['colors'].setdefault(color, {'id': color, 'label': MAT_COLORS[color], 'sizes': {}})
     wrappings[t]['colors'][color]['sizes'][size] = {
-        'front': front, 'back': back, 'w': w, 'h': h, 'nx': nx, 'ny': ny, 'box': bbox(back)}
+        'front': front, 'back': back, 'w': w, 'h': h, 'nx': nx, 'ny': ny, 'box': bbox(back), 'ftop': bbox(front)[1]}
 wrappings = [dict(v, colors=list(v['colors'].values())) for v in wrappings.values()]
 
 liners = {}

@@ -141,6 +141,8 @@ export function composeBouquet(state) {
   const wY = NECK.y - wImg.ny * wScale;
   const wRect = { x: wX, y: wY, w: wImg.w * wScale, h: wImg.h * wScale };
   if (hasWrap) layers.push({ key: 'wrap-back', src: wImg.back, ...wRect });
+  // 포장지 앞면 윗선보다 아래에서 포장지 밖으로 나간 잎·줄기는 숨김 (포장지 안에 들어간 것처럼)
+  const plantMask = hasWrap ? { src: wImg.back, ...wRect, cutY: wY + wImg.ftop * wScale } : null;
 
   // 속지 (포장지가 있을 때만)
   const lType = hasWrap && !['xs', 's'].includes(sz.size) && state.liner && linerById[sz.liner];   // XS·S 포장지는 속지 없음, 모양은 크기로 자동
@@ -187,7 +189,7 @@ export function composeBouquet(state) {
       x: NECK.x + side * rx * spread * 1.05,
       y: headCy - 40 - rand() * 40 + spread * 30,
     };
-    layers.push({ key: `leaf-${i}`, ...placeStem(img, LEAF_SCALE, target, 30 + rand() * 30, ...stemOpts(target)) });
+    layers.push({ key: `leaf-${i}`, plant: true, ...placeStem(img, LEAF_SCALE, target, 30 + rand() * 30, ...stemOpts(target)) });
   });
 
   // 꽃: 뒤쪽(위)부터 앞쪽(아래) 순서로
@@ -195,7 +197,7 @@ export function composeBouquet(state) {
   flowers.forEach((color, i) => {
     const img = color.images[Math.floor(rand() * color.images.length)];
     const s = fScale * (FLOWER_SIZE[color.fid] ?? 1) * (1 + (rand() * 2 - 1) * SIZE_JITTER);
-    layers.push({ key: `flower-${i}`, ...placeStem(img, s, targets[i], rand() * 10, ...stemOpts(targets[i])) });
+    layers.push({ key: `flower-${i}`, plant: true, ...placeStem(img, s, targets[i], rand() * 10, ...stemOpts(targets[i])) });
   });
 
   if (hasWrap) layers.push({ key: 'wrap-front', src: wImg.front, ...wRect });
@@ -229,5 +231,5 @@ export function composeBouquet(state) {
   const cx = (b.x0 + b.x1) / 2, cy = (b.y0 + b.y1) / 2;
   const viewBox = `${(cx - w / 2).toFixed(0)} ${(cy - h / 2).toFixed(0)} ${w.toFixed(0)} ${h.toFixed(0)}`;
 
-  return { layers, total, viewBox };
+  return { layers, total, viewBox, plantMask };
 }

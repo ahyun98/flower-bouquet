@@ -44,7 +44,7 @@
 .help-modal__steps li {
   position: relative;
   display: flex; align-items: center; gap: 14px;
-  font-size: 14px; color: var(--color-brown);
+  font-size: 14px; color: var(--color-brown-soft);
 }
 .help-modal__steps li + li { margin-top: 16px; }
 .help-modal__steps li + li::before {
@@ -55,7 +55,7 @@
 .help-modal__num {
   flex: none; width: 24px; height: 24px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center;
-  border: 1.5px solid var(--color-step); color: var(--color-brown);
+  border: 1.5px solid var(--color-step); color: var(--color-brown-soft);
   font-size: 11px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums;
   padding-top: 2px;
   background: var(--color-bg);

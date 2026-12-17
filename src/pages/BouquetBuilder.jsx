@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import BouquetPreview from '../components/BouquetPreview';
+import CanvasImg from '../components/CanvasImg';
 import PickSheet from '../components/PickSheet';
 import FilterSheet from '../components/FilterSheet';
 import CartSheet from '../components/CartSheet';
@@ -11,6 +12,9 @@ import { imgUrl, shortMeaning, SWATCH, MAT_SWATCH, COLOR_GROUPS, materialSummary
 import { linerKindFor, sizeFor } from '../lib/compose';
 import { useBouquet, flowerTotal, leafTotal, MAX_FLOWERS, MAX_LEAVES } from '../store/BouquetContext';
 import './BouquetBuilder.css';
+
+// 미리보기 배경: 강제 다크모드에서도 밝게 유지되도록 배경색 대신 1px 이미지로 깖
+const PREVIEW_BG = { background: `url(${import.meta.env.BASE_URL}images/ui/bg-light.png) 0 0 / 100% 100%` };
 
 const TABS = [
   { id: 'flower', label: '꽃' },
@@ -122,7 +126,7 @@ export default function BouquetBuilder() {
         <span className="icon-btn" aria-hidden="true" />
       </header>
 
-      <section className="builder__preview">
+      <section className="builder__preview" style={PREVIEW_BG}>
         <BouquetPreview state={state} className="builder__svg" />
         {fTotal === 0 && <p className="builder__empty">아래에서 꽃을 골라 담아 보세요</p>}
         <button type="button" className="builder__recommend" onClick={() => setOpen('recommend')}>
@@ -273,7 +277,7 @@ export default function BouquetBuilder() {
                         dispatch({ type: MAT.action, value: picked ? null : value });
                       }}>
                       <span className="card__thumb">
-                        {i.imgs.map((src) => <img key={src} src={imgUrl(src)} alt="" loading="lazy" />)}
+                        {i.imgs.map((src) => <CanvasImg key={src} src={imgUrl(src)} />)}
                       </span>
                       <strong className="card__name">{i.label}</strong>
                       <span className="card__sub">{i.sub}</span>

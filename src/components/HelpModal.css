@@ -43,19 +43,21 @@
 .help-modal__steps { list-style: none; position: relative; }
 .help-modal__steps li {
   position: relative;
-  display: flex; align-items: center; gap: 16px;
-  font-size: 15px; color: var(--color-brown);
+  display: flex; align-items: center; gap: 14px;
+  font-size: 14px; color: var(--color-brown);
 }
-.help-modal__steps li + li { margin-top: 18px; }
+.help-modal__steps li + li { margin-top: 16px; }
 .help-modal__steps li + li::before {
-  content: ''; position: absolute; left: 15px; top: -18px; width: 1.5px; height: 18px;
+  content: ''; position: absolute; left: 11.25px; top: -16px; width: 1.5px; height: 16px;
   background: var(--color-step);
 }
+/* 번호 원: 숫자가 정확히 가운데 오도록 line-height 1 + flex 가운데 정렬 */
 .help-modal__num {
-  flex: none; width: 32px; height: 32px; border-radius: 50%;
-  display: grid; place-items: center;
+  flex: none; width: 24px; height: 24px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
   border: 1.5px solid var(--color-step); color: var(--color-brown);
-  font-size: 14px; background: var(--color-bg);
+  font-size: 12px; line-height: 1; font-variant-numeric: tabular-nums;
+  background: var(--color-bg);
 }
 
 @keyframes help-fade { from { opacity: 0; } }

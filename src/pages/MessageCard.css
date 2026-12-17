@@ -16,14 +16,22 @@
 .msg__section { margin-top: 22px; }
 .msg__h { font-size: 15px; font-weight: 600; color: var(--color-title); margin-bottom: 10px; }
 
-.msg__options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+/* 표지·글씨체: 가로 스크롤 (시트 끝까지 닿게 좌우 20px 넓힘, 선택 테두리 안 잘리게 위아래 여유) */
+.msg__options, .msg__fonts {
+  display: flex; flex-wrap: nowrap; gap: 10px;
+  overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding-inline: 20px;
+  margin: 0 -20px; padding: 4px 20px 6px;
+}
+.msg__options::-webkit-scrollbar, .msg__fonts::-webkit-scrollbar { display: none; }
+.msg__options > *, .msg__fonts > * { flex: none; scroll-snap-align: start; }
+.msg__opt { width: 128px; }
 .msg__opt { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12.5px; color: var(--color-muted); }
 .msg__optcard { width: 100%; outline: 2px solid transparent; outline-offset: 2px; }
 .msg__opt.is-on .msg__optcard { outline-color: var(--color-point); }
 .msg__opt.is-on { color: var(--color-brown); font-weight: 600; }
 
-.msg__fonts { display: flex; flex-wrap: wrap; gap: 8px; }
 .msg__font {
+  white-space: nowrap;
   height: 40px; padding: 0 14px; border-radius: 12px;
   background: var(--color-chip); border: 1.5px solid transparent; color: var(--color-brown);
 }

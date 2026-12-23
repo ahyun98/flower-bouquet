@@ -9,6 +9,10 @@
   padding: 4px 8px 0;
 }
 .builder__help { color: var(--color-meaning); }
+/* 좌우 폭을 같게 해 제목이 가운데에 오게 (오른쪽: 도움말 + 내 꽃함) */
+.builder__side { flex: 0 0 88px; display: flex; }
+.builder__side--right { justify-content: flex-end; }
+.builder__my { color: var(--color-meaning); }
 .builder__progress {
   list-style: none;
   flex: 0 0 100%;

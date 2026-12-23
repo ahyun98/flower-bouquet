@@ -4,7 +4,7 @@ import BouquetBuilder from './pages/BouquetBuilder';
 import MessageCard from './pages/MessageCard';
 import Complete from './pages/Complete';
 import Receive from './pages/Receive';
-import Archive from './pages/Archive';
+import MyPage from './pages/MyPage';
 import Login from './pages/Login';
 import { BouquetProvider } from './store/BouquetContext';
 
@@ -22,7 +22,8 @@ export default function App() {
         <Route path="/message" element={<MessageCard />} />
         <Route path="/complete" element={<Complete />} />
         <Route path="/b/:id" element={<Receive />} />
-        <Route path="/archive" element={<Archive />} />
+        <Route path="/my" element={<MyPage />} />
+        <Route path="/archive" element={<Navigate to="/my" replace />} />
         <Route path="/login" element={<Login />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

@@ -4,6 +4,7 @@ import BouquetPreview from '../components/BouquetPreview';
 import CardView from '../components/CardView';
 import { ensureCardFonts } from '../data/cards';
 import { decodeBouquet } from '../lib/shareLink';
+import { addReceived } from '../lib/history';
 import './Receive.css';
 
 const PREVIEW_BG = { background: `url(${import.meta.env.BASE_URL}images/ui/bg-light.png) 0 0 / 100% 100%` };
@@ -14,6 +15,7 @@ export default function Receive() {
   const navigate = useNavigate();
   const data = useMemo(() => decodeBouquet(id || ''), [id]);
   useEffect(() => { ensureCardFonts(); }, []);
+  useEffect(() => { if (data) addReceived(id, data); }, [id, data]);   // 받은 꽃다발은 내 꽃함 '받은 꽃'에 기록
   const [opened, setOpened] = useState(false);   // 받은 카드: 잠시 뒤 스르르 펼쳐짐
   useEffect(() => { const t = setTimeout(() => setOpened(true), 1200); return () => clearTimeout(t); }, []);
 

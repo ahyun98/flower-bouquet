@@ -6,6 +6,7 @@ import CardView from '../components/CardView';
 import { ensureCardFonts } from '../data/cards';
 import { materialSummary } from '../lib/catalog';
 import { shareBouquet, shareUrl } from '../lib/shareLink';
+import { addSent } from '../lib/history';
 import { useBouquet, flowerTotal, leafTotal } from '../store/BouquetContext';
 import './Complete.css';
 
@@ -30,6 +31,7 @@ export default function Complete() {
   // 링크로 건네기: 로그인 없이 바로
   const share = async () => {
     const r = await shareBouquet(state);
+    if (r !== 'cancelled') addSent(state);   // 건넨 꽃다발은 내 꽃함 '보낸 꽃'에 기록
     if (r === 'copied') setToast('링크를 복사했어요. 원하는 곳에 붙여 넣어 건네세요');
     else if (r === 'failed') setFallbackUrl(shareUrl(state));
     if (r === 'copied') setTimeout(() => setToast(''), 2600);

@@ -18,3 +18,4 @@ export function IconHelp(props) {
     </svg>
   );
 }
+export const IconUser = () => (<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="8.5" r="3.8" {...P} /><path d="M4.5 20c.9-3.6 3.9-5.6 7.5-5.6s6.6 2 7.5 5.6" {...P} /></svg>);

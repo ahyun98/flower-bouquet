@@ -157,7 +157,9 @@ export default function BouquetBuilder() {
         </button>
       </section>
 
-      <nav className="builder__tabs" role="tablist">
+      <nav className="builder__tabs" role="tablist"
+        style={{ '--tab-i': Math.max(0, TABS.findIndex((t) => t.id === tab)), '--tab-n': TABS.length }}>
+        <span className="builder__tabline" aria-hidden="true" />
         {TABS.map((t) => (
           <button
             key={t.id}

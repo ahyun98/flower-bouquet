@@ -30,6 +30,7 @@
   --color-sand: #E3D6CC;          /* 보조 버튼 테두리 */
 
   /* 폰트 */
+  --font-serif: 'Noto Serif KR', 'Nanum Myeongjo', serif;   /* 제목·섹션 제목 (PETAL 느낌) */
   --font-title: 'NostalgicGukhanbakOchungiWriterKim', serif;
   --font-body: 'Presentation', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
 

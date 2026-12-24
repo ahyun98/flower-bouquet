@@ -5,8 +5,7 @@
   display: grid;
   place-items: center;
   padding: var(--page-padding);
-  background: rgba(32, 51, 29, 0.35);
-  animation: help-fade 250ms ease;
+  background-color: rgba(32, 51, 29, 0.35);
 }
 
 .help-modal__card {
@@ -20,7 +19,7 @@
   background: var(--color-bg);
   color: var(--color-brown);
   box-shadow: 0 12px 40px rgba(32, 51, 29, 0.18);
-  animation: help-rise 300ms ease;
+  will-change: transform, opacity;
 }
 
 .help-modal__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }

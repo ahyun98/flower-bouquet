@@ -5,13 +5,13 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
+  overflow: hidden;
 }
-/* 어두운 배경: 열 때 서서히, 닫을 때 서서히 사라짐 (끌어내리는 동안은 JS가 투명도 조절) */
+/* 어두운 배경: 시트 위치에 따라 JS가 투명도를 맞춤 */
 .sheet__back {
   position: absolute; inset: 0;
   background: rgba(60, 41, 29, 0.32);
-  animation: sheet-fade 320ms ease;
-  transition: opacity 260ms ease;
+  opacity: 0;
 }
 .sheet--peek .sheet__back { background: rgba(60, 41, 29, 0.12); }
 .sheet__panel {
@@ -23,11 +23,18 @@
   background: var(--color-bg);
   padding: 10px 20px calc(16px + env(safe-area-inset-bottom));
   box-shadow: 0 -6px 24px rgba(60, 41, 29, 0.08);
-  animation: sheet-up 360ms cubic-bezier(0.22, 1, 0.36, 1);
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);   /* 조금 끌었다 놓으면 제자리로 */
+  transform: translate3d(0, 100%, 0);   /* 첫 그리기 전 화면 밖 (JS가 바로 이어받음) */
   will-change: transform;
+  user-select: none; -webkit-user-select: none;   /* 끄는 동안 글자가 선택되지 않게 */
+  -webkit-touch-callout: none;
 }
-.sheet--peek .sheet__panel { max-height: 58%; }   /* 뒤의 꽃다발이 보이게 */
+/* 위로 끌어 고무줄처럼 올라갈 때 아래 틈이 보이지 않게 배경을 아래로 연장 */
+.sheet__panel::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 120px;
+  background: var(--color-bg);
+}
+.sheet--peek .sheet__panel { max-height: 58%; }
+.sheet__panel input, .sheet__panel textarea { user-select: text; -webkit-user-select: text; }   /* 뒤의 꽃다발이 보이게 */
 .sheet__handle {
   width: 40px;
   height: 4px;
@@ -35,16 +42,4 @@
   border-radius: 2px;
   background: #E8DFD0;
   flex: none;
-}
-/* 닫기: 아래로 스르륵 */
-.sheet.is-closing { pointer-events: none; }
-.sheet.is-closing .sheet__back { opacity: 0 !important; }
-.sheet.is-closing .sheet__panel {
-  transform: translateY(100%) !important;
-  transition: transform 260ms cubic-bezier(0.4, 0, 1, 1);
-}
-@keyframes sheet-fade { from { opacity: 0; } }
-@keyframes sheet-up { from { transform: translateY(100%); } }
-@media (prefers-reduced-motion: reduce) {
-  .sheet__back, .sheet__panel { animation: none; transition: none !important; }
 }

@@ -4,6 +4,7 @@ import StepHeader from '../components/StepHeader';
 import HelpModal from '../components/HelpModal';
 import CardView from '../components/CardView';
 import Chip from '../components/Chip';
+import Segmented from '../components/Segmented';
 import { CARD_DESIGNS, CARD_KINDS, PHRASES, PHRASE_MAX, hasHangul, designOf, FONTS, DELIVERY, MESSAGE_MAX, ensureCardFonts, fontOf, isHalfCard, HALF_MAX } from '../data/cards';
 import { useBouquet, flowerTotal } from '../store/BouquetContext';
 import './MessageCard.css';
@@ -45,12 +46,8 @@ export default function MessageCard() {
         {/* 카드 미리보기 */}
         <section className="msg__preview">
           <CardView message={m} side={side} className="msg__card" />
-          <div className="msg__side" role="tablist" aria-label="카드 미리보기">
-            {[['cover', '표지'], ['inside', '내용']].map(([id, label]) => (
-              <button key={id} type="button" role="tab" aria-selected={side === id}
-                className={side === id ? 'is-on' : ''} onClick={() => setSide(id)}>{label}</button>
-            ))}
-          </div>
+          <Segmented className="msg__side" label="카드 미리보기" value={side} onChange={setSide}
+            options={[['cover', '표지'], ['inside', '내용']]} />
         </section>
 
         <Section title="카드 디자인">

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import BouquetPreview from '../components/BouquetPreview';
 import CanvasImg from '../components/CanvasImg';
+import ImgCard from '../components/ImgCard';
 import HelpModal from '../components/HelpModal';
 import StepHeader from '../components/StepHeader';
 import PickSheet from '../components/PickSheet';
@@ -200,13 +201,14 @@ export default function BouquetBuilder() {
                 const n = countOfFlower(f.id);
                 return (
                   <li key={f.id}>
-                    <button
-                      type="button"
+                    <ImgCard
+                      src={imgUrl(repColor(f).images[0].src)}
+                      dots
                       className={`card card--flower ${n ? 'is-picked' : ''}`}
                       onClick={() => setPicking({ kind: 'flower', id: f.id })}
                     >
                       {n > 0 && <span className="card__badge">{n}</span>}
-                      <img className="card__img" src={imgUrl(repColor(f).images[0].src)} alt="" loading="lazy" />
+                      <img className="card__img" src={imgUrl(repColor(f).images[0].src)} alt="" />
                       <span className="card__dots" aria-hidden="true">
                         {f.colors.map((c) => (
                           <i key={c.id} style={{ background: SWATCH[c.id] }} />
@@ -214,7 +216,7 @@ export default function BouquetBuilder() {
                       </span>
                       <strong className="card__name">{f.name}</strong>
                       <span className="card__meanings">{allMeanings(f) || ' '}</span>
-                    </button>
+                    </ImgCard>
                   </li>
                 );
               })}
@@ -231,15 +233,15 @@ export default function BouquetBuilder() {
                 const n = state.leaves[l.id] || 0;
                 return (
                   <li key={l.id}>
-                    <button
-                      type="button"
+                    <ImgCard
+                      src={imgUrl(l.images[0].src)}
                       className={`card ${n ? 'is-picked' : ''}`}
                       onClick={() => setPicking({ kind: 'leaf', id: l.id })}
                     >
                       {n > 0 && <span className="card__badge">{n}</span>}
-                      <img className="card__img" src={imgUrl(l.images[0].src)} alt="" loading="lazy" />
+                      <img className="card__img" src={imgUrl(l.images[0].src)} alt="" />
                       <strong className="card__name">{l.name}</strong>
-                    </button>
+                    </ImgCard>
                   </li>
                 );
               })}

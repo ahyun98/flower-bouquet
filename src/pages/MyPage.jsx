@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import BouquetPreview from '../components/BouquetPreview';
 import { IconBack, IconUser } from '../components/Icons';
+import Segmented from '../components/Segmented';
 import { getHistory } from '../lib/history';
 import { decodeBouquet } from '../lib/shareLink';
 import '../components/StepHeader.css';
@@ -39,14 +40,8 @@ export default function MyPage() {
           <button type="button" className="my__login" onClick={() => navigate('/login', { state: { from: '/my' } })}>로그인</button>
         </section>
 
-        <div className="my__tabs" role="tablist" aria-label="내 꽃함">
-          {TABS.map(([id, label]) => (
-            <button key={id} type="button" role="tab" aria-selected={tab === id}
-              className={tab === id ? 'is-on' : ''} onClick={() => setTab(id)}>
-              {label} <em>{history[id].length}</em>
-            </button>
-          ))}
-        </div>
+        <Segmented className="my__tabs" label="내 꽃함" value={tab} onChange={setTab}
+          options={TABS.map(([id, label]) => [id, <>{label} <em>{history[id].length}</em></>])} />
 
         {list.length ? (
           <ul className="my__grid">

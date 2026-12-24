@@ -21,8 +21,15 @@
   gap: 5px;
   padding: 6px 56px 8px;   /* 제목 폭에 가깝게 좌우를 더 비움 */
 }
-.builder__progress li { height: 4px; border-radius: 2px; background: var(--color-progress-off); }
-.builder__progress li.is-on { background: var(--color-progress); }
+.builder__progress li { height: 4px; border-radius: 2px; background: var(--color-progress-off); overflow: hidden; }
+/* 채워진 칸: 왼쪽부터 부드럽게 채워짐 */
+.builder__progress li i {
+  display: block; height: 100%; border-radius: inherit; background: var(--color-progress);
+  transform: scaleX(0); transform-origin: left center;
+  transition: transform 700ms cubic-bezier(0.65, 0, 0.35, 1);
+}
+.builder__progress li.is-on i { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { .builder__progress li i { transition: none; } }
 .builder__title {
   font-family: var(--font-body);
   font-size: 18px;

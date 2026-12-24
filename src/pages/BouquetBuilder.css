@@ -270,3 +270,19 @@
   position: absolute; left: 12px; top: 8px; z-index: 2;
   font-size: 12px; color: var(--color-brown-soft); user-select: all;
 }
+
+/* 카드 스켈레톤: 이미지를 불러오는 동안 카드 모양 자리표시를 은은하게 깜빡임 */
+.card.is-skeleton { pointer-events: none; }
+.skel { display: block; border-radius: 6px; background: var(--color-chip); animation: skel-pulse 1.6s ease-in-out infinite; }
+.skel--img { align-self: center; width: 72px; height: 62px; margin: 2px 0 12px; border-radius: 10px; }
+.skel--dots { width: 46%; height: 10px; margin-bottom: 10px; border-radius: 5px; }
+.skel--line { width: 70%; height: 13px; margin-bottom: 8px; }
+.skel--short { width: 92%; height: 10px; }
+@keyframes skel-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+/* 다 불러오면 내용이 부드럽게 나타남 */
+.card.is-fadein > * { animation: card-in 320ms ease both; }
+@keyframes card-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .skel { animation: none; }
+  .card.is-fadein > * { animation: none; }
+}

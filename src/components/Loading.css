@@ -1,0 +1,29 @@
+/* 로딩 화면: 살짝 늦게 서서히 나타남 (금방 끝나면 깜빡이지 않게) */
+.loading {
+  position: absolute; inset: 0; z-index: 50;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
+  background: rgba(253, 252, 248, 0.92);
+  animation: loading-in 240ms ease 150ms both;
+}
+.loading__text { font-size: 14px; color: var(--color-brown-soft); }
+@keyframes loading-in { from { opacity: 0; } }
+
+/* 원형 스피너: 회전 + 호 길이가 늘었다 줄었다 */
+.spinner { animation: spinner-rotate 1.4s linear infinite; }
+.spinner__track { fill: none; stroke: var(--color-progress-off); stroke-width: 4; }
+.spinner__arc {
+  fill: none; stroke: var(--color-progress); stroke-width: 4; stroke-linecap: round;
+  stroke-dasharray: 1 126; stroke-dashoffset: 0;
+  animation: spinner-dash 1.4s ease-in-out infinite;
+}
+@keyframes spinner-rotate { to { transform: rotate(360deg); } }
+@keyframes spinner-dash {
+  0% { stroke-dasharray: 1 126; stroke-dashoffset: 0; }
+  50% { stroke-dasharray: 90 126; stroke-dashoffset: -30; }
+  100% { stroke-dasharray: 90 126; stroke-dashoffset: -124; }
+}
+.spinner { transform-origin: center; }
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation-duration: 2.8s; }
+  .spinner__arc { animation: none; stroke-dasharray: 60 126; }
+}

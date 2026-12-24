@@ -37,7 +37,7 @@ a { color: inherit; text-decoration: none; }
   .app-frame {
     width: calc(100dvh * 9 / 19.5);
     max-width: 100vw;
-    box-shadow: 0 0 40px rgba(32, 51, 29, 0.08);
+    box-shadow: 0 0 40px rgba(var(--color-shadow), 0.08);
   }
 }
 

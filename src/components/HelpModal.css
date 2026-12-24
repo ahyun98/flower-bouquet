@@ -5,7 +5,7 @@
   display: grid;
   place-items: center;
   padding: var(--page-padding);
-  background-color: rgba(32, 51, 29, 0.35);
+  background-color: rgba(var(--color-shadow), 0.35);
 }
 
 .help-modal__card {
@@ -18,7 +18,7 @@
   border-radius: 18px;
   background: var(--color-bg);
   color: var(--color-brown);
-  box-shadow: 0 12px 40px rgba(32, 51, 29, 0.18);
+  box-shadow: 0 12px 40px rgba(var(--color-shadow), 0.18);
   will-change: transform, opacity;
 }
 
@@ -35,7 +35,7 @@
 .help-modal__who { margin: 10px 0 12px; padding-left: 1.2em; }
 .help-modal__who li { font-size: 14px; font-weight: 700; line-height: 2.1; color: var(--color-brown-soft); }
 
-.help-modal__divider { border: 0; border-top: 1px solid #E6DED0; margin: 22px 0 20px; }
+.help-modal__divider { border: 0; border-top: 1px solid var(--color-line); margin: 22px 0 20px; }
 .help-modal__sub { font-family: var(--font-body); font-size: 16px; font-weight: 600; color: var(--color-title); margin-bottom: 14px; }
 
 /* 번호 원 + 세로 연결선 */

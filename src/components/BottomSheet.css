@@ -10,10 +10,10 @@
 /* 어두운 배경: 시트 위치에 따라 JS가 투명도를 맞춤 */
 .sheet__back {
   position: absolute; inset: 0;
-  background: rgba(60, 41, 29, 0.32);
+  background: rgba(var(--color-shadow), 0.32);
   opacity: 0;
 }
-.sheet--peek .sheet__back { background: rgba(60, 41, 29, 0.12); }
+.sheet--peek .sheet__back { background: rgba(var(--color-shadow), 0.12); }
 .sheet__panel {
   position: relative;
   max-height: 88%;
@@ -22,7 +22,7 @@
   border-radius: 24px 24px 0 0;
   background: var(--color-bg);
   padding: 10px 20px calc(16px + env(safe-area-inset-bottom));
-  box-shadow: 0 -6px 24px rgba(60, 41, 29, 0.08);
+  box-shadow: 0 -6px 24px rgba(var(--color-shadow), 0.08);
   transform: translate3d(0, 100%, 0);   /* 첫 그리기 전 화면 밖 (JS가 바로 이어받음) */
   will-change: transform;
   user-select: none; -webkit-user-select: none;   /* 끄는 동안 글자가 선택되지 않게 */
@@ -40,6 +40,6 @@
   height: 4px;
   margin: 0 auto 14px;
   border-radius: 2px;
-  background: #E8DFD0;
+  background: var(--color-line);
   flex: none;
 }

@@ -7,4 +7,4 @@
 .pick__text { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .pick__text strong { font-size: 16px; color: var(--color-brown); }
 .pick__text span { font-size: 13px; line-height: 1.4; color: var(--color-meaning); word-break: keep-all; }
-.pick__limit { font-size: 13px; color: #B5543C; text-align: center; margin-bottom: 8px; }
+.pick__limit { font-size: 13px; color: var(--color-text); text-align: center; margin-bottom: 8px; }

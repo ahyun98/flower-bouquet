@@ -26,9 +26,9 @@
   position: absolute;
   inset: 0;
   background: linear-gradient(to bottom,
-    rgba(243, 240, 233, 0) 0%,        /* 시안 기준 F3F0E9: 0% → 56% → 100% */
-    rgba(243, 240, 233, 0.56) 34%,
-    rgb(243, 240, 233) 100%);
+    rgba(250, 248, 245, 0) 0%,        /* 시안 기준 F3F0E9: 0% → 56% → 100% */
+    rgba(250, 248, 245, 0.56) 34%,
+    rgb(250, 248, 245) 100%);
   opacity: 0;
   transition: opacity var(--fade) ease;
   pointer-events: none;
@@ -69,7 +69,7 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: rgba(253, 252, 248, 0.75);
+  background: rgba(250, 248, 245, 0.75);
   color: var(--color-text);
 }
 .onboarding__help:focus-visible { outline: 2px solid var(--color-text); outline-offset: 2px; }

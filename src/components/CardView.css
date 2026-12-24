@@ -17,7 +17,7 @@
   position: absolute; left: 0; right: 0; top: 50%; height: 50%;
 }
 .fold__base, .fold__face, .fold--mini { background-size: 100% 100%; background-repeat: no-repeat; }
-.fold__base { overflow: hidden; box-shadow: 0 8px 22px rgba(40, 12, 16, 0.22); }
+.fold__base { overflow: hidden; box-shadow: 0 8px 22px rgba(var(--color-shadow), 0.22); }
 
 .fold__flap {
   transform-origin: 50% 0;               /* 접힌 선(윗장 위쪽 모서리)을 축으로 */
@@ -30,8 +30,8 @@
   position: absolute; inset: 0; overflow: hidden;
   backface-visibility: hidden; -webkit-backface-visibility: hidden;
 }
-.fold__front { box-shadow: 0 8px 22px rgba(40, 12, 16, 0.22); }
-.fold__back { transform: rotateX(180deg); box-shadow: 0 -4px 14px rgba(40, 12, 16, 0.12); }
+.fold__front { box-shadow: 0 8px 22px rgba(var(--color-shadow), 0.22); }
+.fold__back { transform: rotateX(180deg); box-shadow: 0 -4px 14px rgba(var(--color-shadow), 0.12); }
 
 /* 글: 펼친 한 장 기준으로 배치 → 윗장 뒷면엔 위 절반, 아랫장엔 아래 절반이 보임 */
 .fold__text {
@@ -62,14 +62,14 @@
   position: absolute; inset: 0; overflow: hidden;
   background-size: 100% 100%; background-repeat: no-repeat;
   backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  box-shadow: 0 8px 22px rgba(40, 12, 16, 0.22);
+  box-shadow: 0 8px 22px rgba(var(--color-shadow), 0.22);
 }
 .flip__back { transform: rotateY(180deg); }
 .flip .fold__text { top: 0; height: 100%; padding: 8cqw 9cqw 7cqw; }
 
 /* 작은 카드: 표지만 */
 .fold--mini { position: relative; aspect-ratio: 4 / 3; container-type: inline-size; }
-.fold__mini { box-shadow: 0 3px 10px rgba(40, 12, 16, 0.25); backface-visibility: visible; }
+.fold__mini { box-shadow: 0 3px 10px rgba(var(--color-shadow), 0.25); backface-visibility: visible; }
 
 /* 단색 표지 문구: 필기체, 테두리와 같은 색 */
 .card-phrase {

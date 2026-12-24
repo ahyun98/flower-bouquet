@@ -8,11 +8,11 @@
   margin-top: env(safe-area-inset-top);
   padding: 4px 8px 0;
 }
-.builder__help { color: var(--color-meaning); }
+.builder__help { color: var(--color-text); }
 /* 좌우 폭을 같게 해 제목이 가운데에 오게 (오른쪽: 도움말 + 내 꽃함) */
 .builder__side { flex: 0 0 88px; display: flex; }
 .builder__side--right { justify-content: flex-end; }
-.builder__my { color: var(--color-meaning); }
+.builder__my { color: var(--color-text); }
 .builder__progress {
   list-style: none;
   flex: 0 0 100%;
@@ -53,7 +53,7 @@
   height: 48px;
   border-radius: 14px;
   background: var(--color-progress);
-  color: #FDFCF8;
+  color: var(--color-text-inverse);
   font-size: 17px;
   font-weight: 700;
 }

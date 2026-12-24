@@ -30,11 +30,11 @@
 .done__footer {
   flex: none; display: flex; gap: 8px;
   padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
-  border-top: 1px solid rgba(60, 41, 29, 0.06);
+  border-top: 1px solid rgba(var(--color-shadow), 0.06);
 }
 .done__secondary {
   flex: none; width: 104px; height: 48px; border-radius: 14px;
-  border: 1.5px solid var(--color-progress); color: var(--color-progress);
+  border: 1.5px solid var(--color-text); color: var(--color-text);
   font-size: 16px; font-weight: 700;
 }
 .done__primary { flex: 1; width: auto; font-size: 16px; }

@@ -307,7 +307,16 @@
   .card.is-fadein > * { animation: none; }
 }
 
-/* 패널(흰 면) 위 카드: 배경과 구분되게 아이보리 바탕 + 얇은 선, 그림자는 약하게 */
-.builder__sheet .card { background: var(--color-bg); box-shadow: none; border-color: var(--color-line); }
-.builder__sheet .card.is-picked { border-color: var(--color-point); }
+/* 패널 위 카드: 종이 카드 (흰 면 + 얇은 선 + 아래쪽만 짧고 단단한 그림자) */
+.builder__sheet .cards { padding-bottom: 8px; }
+.builder__sheet .card {
+  border: 0;
+  background: var(--color-card);
+  box-shadow: inset 0 0 0 1px var(--color-line), 0 2px 0 var(--color-line);
+  transition: transform 200ms cubic-bezier(0.32, 0.72, 0, 1), box-shadow 200ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.builder__sheet .card.is-picked { box-shadow: inset 0 0 0 1.5px var(--color-point), 0 2px 0 var(--color-point); }
+/* 누르면 종이를 꾹 누른 듯 2px 내려가고 아래 그림자가 사라짐 */
+.builder__sheet .card:active { transform: translateY(2px); box-shadow: inset 0 0 0 1px var(--color-line), 0 0 0 var(--color-line); }
+.builder__sheet .card.is-picked:active { box-shadow: inset 0 0 0 1.5px var(--color-point), 0 0 0 var(--color-point); }
 .builder__sheet .builder__bar { border-top: 1px solid var(--color-line); }

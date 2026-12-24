@@ -107,9 +107,9 @@ export default function BouquetBuilder() {
       subtitle: f.colors.length > 1 ? '색을 골라 담아 주세요' : '수량을 골라 담아 주세요',
       unit: '송이',
       rows: f.colors.map((c) => ({ key: `${f.id}:${c.id}`, img: c.images[0].src, title: c.label, sub: c.meaning })),
-      initial,
+      values: initial,
       room: MAX_FLOWERS - (fTotal - mine),
-      onSubmit: (draft) => dispatch({ type: 'setFlowers', updates: draft }),
+      onChange: (key, v) => dispatch({ type: 'setFlowers', updates: { [key]: v } }),
     };
   } else if (picking?.kind === 'leaf') {
     const l = LEAVES.find((x) => x.id === picking.id);
@@ -119,9 +119,9 @@ export default function BouquetBuilder() {
       subtitle: '수량을 골라 담아 주세요',
       unit: '줄기',
       rows: [{ key: l.id, img: l.images[0].src, title: l.name }],
-      initial,
+      values: initial,
       room: MAX_LEAVES - (lTotal - initial[l.id]),
-      onSubmit: (draft) => dispatch({ type: 'setLeaves', updates: draft }),
+      onChange: (key, v) => dispatch({ type: 'setLeaves', updates: { [key]: v } }),
     };
   }
 
@@ -343,8 +343,7 @@ export default function BouquetBuilder() {
       <RecommendSheet open={open === 'recommend'} onClose={() => setOpen(null)} />
       <HelpModal open={open === 'help'} onClose={() => setOpen(null)} />
 
-      <PickSheet open={!!sheet} onClose={() => setPicking(null)} {...(sheet || {})}
-        onSubmit={(d) => { sheet.onSubmit(d); setPicking(null); }} />
+      <PickSheet open={!!sheet} onClose={() => setPicking(null)} {...(sheet || {})} />
     </div>
   );
 }

@@ -1,4 +1,3 @@
-import { useMemo, useState } from 'react';
 import BottomSheet from './BottomSheet';
 import Stepper from './Stepper';
 import { imgUrl } from '../lib/catalog';
@@ -7,27 +6,19 @@ import './PickSheet.css';
 /*
   꽃 색 고르기 / 잎 담기 공용 시트
   rows: [{ key, img, title, sub }]
-  initial: { key: count }   room: 이 시트 밖에서 이미 담긴 수를 뺀 남은 자리
+  values: { key: count } 지금 담긴 수   room: 이 시트 밖에서 이미 담긴 수를 뺀 남은 자리
+  onChange(key, count): 누를 때마다 바로 꽃다발에 반영 (시트 뒤 미리보기도 바로 바뀜)
 */
-export default function PickSheet({ open, onClose, title, subtitle, rows, initial, room, unit, onSubmit }) {
+export default function PickSheet({ open, onClose, title, subtitle, rows, values, room, unit, onChange }) {
   return (
-    <BottomSheet open={open} onClose={onClose} label={title}>
-      {open && <Body {...{ onClose, title, subtitle, rows, initial, room, unit, onSubmit }} />}
+    <BottomSheet open={open} onClose={onClose} label={title} peek>
+      {open && <Body {...{ onClose, title, subtitle, rows, values, room, unit, onChange }} />}
     </BottomSheet>
   );
 }
 
-function Body({ title, subtitle, rows, initial, room, unit, onSubmit }) {
-  const initialTotal = Object.values(initial).reduce((a, b) => a + b, 0);
-  // 고를 항목이 하나뿐(단색 꽃·잎)이고 아직 안 담았으면 1부터 시작
-  const [draft, setDraft] = useState(() =>
-    rows.length === 1 && initialTotal === 0 && room > 0 ? { [rows[0].key]: 1 } : initial);
-  const total = useMemo(() => Object.values(draft).reduce((a, b) => a + b, 0), [draft]);
-  const set = (key, v) => setDraft((d) => ({ ...d, [key]: Math.max(0, v) }));
-
-  let label = `${title} ${total}${unit} 담기`;
-  if (total === 0) label = initialTotal > 0 ? `${title} 빼기` : '담을 수량을 골라 주세요';
-
+function Body({ onClose, title, subtitle, rows, values, room, unit, onChange }) {
+  const total = Object.values(values).reduce((a, b) => a + b, 0);
   return (
     <>
       <div className="pick__head">
@@ -43,8 +34,8 @@ function Body({ title, subtitle, rows, initial, room, unit, onSubmit }) {
               {r.sub && <span>{r.sub}</span>}   {/* 색별 꽃말 전체 */}
             </div>
             <Stepper
-              value={draft[r.key] || 0}
-              onChange={(v) => set(r.key, v)}
+              value={values[r.key] || 0}
+              onChange={(v) => onChange(r.key, Math.max(0, v))}
               canAdd={total < room}
               label={r.title}
               strongPlus
@@ -53,13 +44,8 @@ function Body({ title, subtitle, rows, initial, room, unit, onSubmit }) {
         ))}
       </ul>
       {total >= room && <p className="pick__limit">더 담을 수 없어요</p>}
-      <button
-        type="button"
-        className="btn-primary"
-        disabled={total === 0 && initialTotal === 0}
-        onClick={() => onSubmit(draft)}
-      >
-        {label}
+      <button type="button" className="btn-primary" onClick={onClose}>
+        {total > 0 ? `${title} ${total}${unit} 담았어요` : '닫기'}
       </button>
     </>
   );

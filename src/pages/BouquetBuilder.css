@@ -55,7 +55,7 @@
   background: var(--color-card);
   box-shadow: 0 4px 14px rgba(var(--color-shadow), 0.1);
 }
-.builder__recommend svg { width: 15px; height: 15px; color: var(--color-accent); }   /* 반짝이: Mist */
+.builder__recommend svg { width: 15px; height: 15px; color: var(--color-accent); }   /* 반짝이: Powder Blue */
 .builder__shuffle svg { width: 18px; height: 18px; }
 .builder__shuffle:disabled { opacity: 0.5; cursor: default; }
 .builder__undo { right: 76px; }   /* 섞기 버튼 왼쪽 */
@@ -205,8 +205,8 @@
   padding: 0 6px;
   display: grid; place-items: center;
   border-radius: 12px;
-  background: var(--color-progress);
-  color: var(--color-text-inverse);
+  background: var(--color-sage);
+  color: var(--color-text);
   font-size: 13px;
   font-weight: 700;
 }

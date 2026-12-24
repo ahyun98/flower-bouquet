@@ -1,30 +1,33 @@
 :root {
   color-scheme: only light;   /* 강제 다크모드 끄기 */
-  /* CALM 팔레트: Sage #6B7F6E · Moss #A7B8A7 · Mist #D9E1D9 · Ivory #F4EFE8 · Sand #C9BDAF */
-  --color-bg: #F4EFE8;            /* Ivory: 페이지 배경 */
-  --color-bg-sub: #EEE8E0;
-  --color-card: #FAF7F2;          /* 카드·패널 면 (Ivory보다 한 단계 밝게) */
-  --color-chip: #ECE6DD;          /* 칩·입력창 배경 */
-  --color-line: #E1DAD0;          /* 구분선 */
-  --color-text: #1F2A22;          /* 짙은 그린 블랙: 제목·본문 */
-  --color-text-inverse: #FAF7F2;
-  --color-text-soft: #5C655D;
-  --color-title: #1F2A22;
-  --color-point: #6B7F6E;         /* 선택 테두리: Sage */
-  --color-brown: #1F2A22;         /* (이름만 남음) 기본 글자 */
-  --color-brown-soft: #5C655D;
-  --color-muted: #8A8F87;
-  --color-green: #6B7F6E;         /* (이름만 남음) 선택 칩·추천 받기: Sage */
-  --color-tabbar: #ECE6DD;
-  --color-meaning: #5E7262;       /* 꽃말: Sage보다 조금 진하게(작은 글자 대비) */
-  --color-step: #6B7F6E;
-  --color-progress-off: #D9E1D9;  /* Mist: 진행 바 남은 칸 */
-  --color-shadow: 74, 66, 54;     /* 그림자 rgb (따뜻한 회갈색, 옅게만 사용) */
+  /* PETAL 팔레트: Ivory #FAF7F2 · Blush #EBC4C6 · Sage #A7B894 · Powder Blue #D7E3F1 */
+  --color-bg: #FAF7F2;            /* Ivory: 페이지 배경 */
+  --color-bg-sub: #F5F0E9;
+  --color-card: #FFFDF9;          /* 카드·패널 면 */
+  --color-chip: #F2EDE6;          /* 칩·입력창 배경 */
+  --color-line: #EAE3DA;          /* 구분선 */
+  --color-text: #2E2A27;          /* 웜 차콜: 제목·본문 */
+  --color-text-inverse: #FFFDF9;
+  --color-text-soft: #6A625D;
+  --color-title: #2E2A27;
+  --color-point: #2E2A27;         /* 선택 테두리 */
+  --color-brown: #2E2A27;         /* (이름만 남음) 기본 글자 */
+  --color-brown-soft: #6A625D;
+  --color-muted: #9A918A;
+  --color-green: #2E2A27;         /* (이름만 남음) 선택 칩·추천 받기: 차콜 */
+  --color-tabbar: #F2EDE6;
+  --color-meaning: #9C5F67;       /* 꽃말: 더스티 로즈 (작은 글자 대비 맞춤) */
+  --color-step: #9C5F67;
+  --color-progress-off: #EFE6DF;  /* 진행 바 남은 칸 */
+  --color-shadow: 90, 70, 60;     /* 그림자 rgb (옅게만 사용) */
 
   /* 포인트 */
-  --color-progress: #6B7F6E;      /* Sage: 주 버튼·진행 바 */
-  --color-accent: #D9E1D9;        /* Mist: 추천 받기 반짝이 */
-  --color-sand: #C9BDAF;          /* Sand: 보조 테두리 */
+  --color-progress: #EBC4C6;      /* Blush: 주 버튼·진행 바 (글자는 차콜) */
+  --color-on-progress: #2E2A27;
+  --color-rose: #D49BA1;          /* 진행 바 채움·스피너 (Blush보다 한 단계 진하게) */
+  --color-accent: #D7E3F1;        /* Powder Blue: 추천 받기 반짝이 */
+  --color-sage: #A7B894;          /* Sage: 꽃 수량 배지 */
+  --color-sand: #E3D6CC;          /* 보조 버튼 테두리 */
 
   /* 폰트 */
   --font-title: 'NostalgicGukhanbakOchungiWriterKim', serif;

@@ -4,7 +4,7 @@
   display: grid; place-items: center;
   background: var(--color-chip); color: var(--color-brown);
 }
-.stepper__btn--strong { background: var(--color-progress); color: var(--color-text-inverse); }
+.stepper__btn--strong { background: var(--color-progress); color: var(--color-on-progress); }
 .stepper__btn:disabled { opacity: 0.4; cursor: default; }
 .stepper__btn:focus-visible { outline: 2px solid var(--color-brown); outline-offset: 2px; }
 .stepper__value { min-width: 28px; text-align: center; font-size: 16px; color: var(--color-brown); }

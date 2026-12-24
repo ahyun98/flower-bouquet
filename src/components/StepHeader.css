@@ -24,7 +24,7 @@
 .builder__progress li { height: 4px; border-radius: 2px; background: var(--color-progress-off); overflow: hidden; }
 /* 채워진 칸: 왼쪽부터 부드럽게 채워짐 */
 .builder__progress li i {
-  display: block; height: 100%; border-radius: inherit; background: var(--color-progress);
+  display: block; height: 100%; border-radius: inherit; background: var(--color-rose);
   transform: scaleX(0); transform-origin: left center;
   transition: transform 700ms cubic-bezier(0.65, 0, 0.35, 1);
 }
@@ -53,7 +53,7 @@
   height: 48px;
   border-radius: 999px;
   background: var(--color-progress);
-  color: var(--color-text-inverse);
+  color: var(--color-on-progress);
   font-size: 17px;
   font-weight: 700;
 }

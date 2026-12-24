@@ -55,7 +55,7 @@
   background: var(--color-card);
   box-shadow: 0 4px 14px rgba(var(--color-shadow), 0.1);
 }
-.builder__recommend svg { width: 15px; height: 15px; color: var(--color-accent); }   /* 포인트: 반짝이만 Rob Roy */
+.builder__recommend svg { width: 15px; height: 15px; color: var(--color-accent); }   /* 반짝이: Mist */
 .builder__shuffle svg { width: 18px; height: 18px; }
 .builder__shuffle:disabled { opacity: 0.5; cursor: default; }
 .builder__undo { right: 76px; }   /* 섞기 버튼 왼쪽 */
@@ -205,8 +205,8 @@
   padding: 0 6px;
   display: grid; place-items: center;
   border-radius: 12px;
-  background: var(--color-accent);
-  color: var(--color-text);
+  background: var(--color-progress);
+  color: var(--color-text-inverse);
   font-size: 13px;
   font-weight: 700;
 }
@@ -307,7 +307,21 @@
   .card.is-fadein > * { animation: none; }
 }
 
-/* 패널(흰 면) 위 카드: 배경과 구분되게 아이보리 바탕 + 얇은 선, 그림자는 약하게 */
-.builder__sheet .card { background: var(--color-bg); box-shadow: none; border-color: var(--color-line); }
-.builder__sheet .card.is-picked { border-color: var(--color-point); }
+/* 패널 위 카드: CALM 스타일 (밝은 면 + 윗변 하이라이트 + 넓고 옅은 그림자) */
+.builder__sheet .cards { padding-top: 4px; padding-bottom: 16px; }
+.builder__sheet .card {
+  border: 0;
+  border-radius: 18px;
+  background: var(--color-card);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(var(--color-shadow), 0.05),
+    0 8px 20px -8px rgba(var(--color-shadow), 0.18);
+}
+.builder__sheet .card.is-picked {
+  box-shadow:
+    inset 0 0 0 1.5px var(--color-point),
+    0 1px 2px rgba(var(--color-shadow), 0.05),
+    0 8px 20px -8px rgba(var(--color-shadow), 0.18);
+}
 .builder__sheet .builder__bar { border-top: 1px solid var(--color-line); }

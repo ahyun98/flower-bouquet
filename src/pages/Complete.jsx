@@ -10,7 +10,7 @@ import { addSent } from '../lib/history';
 import { useBouquet, flowerTotal, leafTotal } from '../store/BouquetContext';
 import './Complete.css';
 
-const PREVIEW_BG = { background: `url(${import.meta.env.BASE_URL}images/ui/bg-light.png) 0 0 / 100% 100%` };
+const PREVIEW_BG = { background: `url(${import.meta.env.BASE_URL}images/ui/bg-warm.png) 0 0 / 100% 100%` };
 
 export default function Complete() {
   const navigate = useNavigate();

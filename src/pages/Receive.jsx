@@ -7,7 +7,7 @@ import { decodeBouquet } from '../lib/shareLink';
 import { addReceived } from '../lib/history';
 import './Receive.css';
 
-const PREVIEW_BG = { background: `url(${import.meta.env.BASE_URL}images/ui/bg-light.png) 0 0 / 100% 100%` };
+const PREVIEW_BG = { background: `url(${import.meta.env.BASE_URL}images/ui/bg-warm.png) 0 0 / 100% 100%` };
 
 // 받는 페이지 (임시: 디자인 시안 전, 펼치는 애니메이션 없이 꽃다발과 카드만 보여줌)
 export default function Receive() {

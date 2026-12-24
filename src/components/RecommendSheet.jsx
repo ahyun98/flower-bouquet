@@ -8,7 +8,7 @@ import { useBouquet, flowerTotal, leafTotal } from '../store/BouquetContext';
 import './RecommendSheet.css';
 
 // 강제 다크모드에서도 밝게 보이도록 1px 이미지 배경 (BouquetBuilder 와 동일)
-const PREVIEW_BG = { background: `url(${import.meta.env.BASE_URL}images/ui/bg-light.png) 0 0 / 100% 100%` };
+const PREVIEW_BG = { background: `url(${import.meta.env.BASE_URL}images/ui/bg-warm.png) 0 0 / 100% 100%` };
 
 export default function RecommendSheet({ open, onClose }) {
   return (

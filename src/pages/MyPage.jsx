@@ -8,7 +8,7 @@ import { decodeBouquet } from '../lib/shareLink';
 import '../components/StepHeader.css';
 import './MyPage.css';
 
-const PREVIEW_BG = { background: `url(${import.meta.env.BASE_URL}images/ui/bg-light.png) 0 0 / 100% 100%` };
+const PREVIEW_BG = { background: `url(${import.meta.env.BASE_URL}images/ui/bg-warm.png) 0 0 / 100% 100%` };
 const TABS = [['sent', '보낸 꽃'], ['received', '받은 꽃']];
 
 // 내 꽃함 (개인 페이지): 보낸 꽃 / 받은 꽃

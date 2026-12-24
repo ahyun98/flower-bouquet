@@ -157,6 +157,8 @@ export default function BouquetBuilder() {
         </button>
       </section>
 
+      {/* 고르는 곳: 탭·검색·목록·하단 요약을 하나의 패널로 묶음 (위는 보는 곳) */}
+      <div className="builder__sheet">
       <nav className="builder__tabs" role="tablist"
         style={{ '--tab-i': Math.max(0, TABS.findIndex((t) => t.id === tab)), '--tab-n': TABS.length }}>
         <span className="builder__tabline" aria-hidden="true" />
@@ -321,6 +323,7 @@ export default function BouquetBuilder() {
           다음
         </button>
       </footer>
+      </div>
 
       <FilterSheet
         open={open === 'filter'}

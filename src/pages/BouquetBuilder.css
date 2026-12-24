@@ -62,12 +62,23 @@
 .builder__undo svg { width: 17px; height: 17px; }
 
 /* ── 탭 ── */
+/* 아래 패널: 둥근 위 모서리 + 위쪽 그림자로 미리보기와 구분 */
+.builder__sheet {
+  position: relative; z-index: 1;
+  flex: none;
+  display: flex; flex-direction: column;
+  border-radius: 24px 24px 0 0;
+  background: var(--color-card);
+  box-shadow: 0 -8px 28px rgba(var(--color-shadow), 0.07), 0 -1px 0 rgba(var(--color-shadow), 0.04);
+  padding-top: 6px;
+}
 .builder__tabs {
   position: relative;
   flex: none;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  background: var(--color-chip);
+  margin: 0 8px;
+  border-bottom: 1px solid var(--color-line);   /* 탭 아래 얇은 선: 밑줄이 이 선 위를 미끄러짐 */
 }
 .builder__tab {
   position: relative;
@@ -295,3 +306,8 @@
   .skel { animation: none; }
   .card.is-fadein > * { animation: none; }
 }
+
+/* 패널(흰 면) 위 카드: 배경과 구분되게 아이보리 바탕 + 얇은 선, 그림자는 약하게 */
+.builder__sheet .card { background: var(--color-bg); box-shadow: none; border-color: var(--color-line); }
+.builder__sheet .card.is-picked { border-color: var(--color-point); }
+.builder__sheet .builder__bar { border-top: 1px solid var(--color-line); }

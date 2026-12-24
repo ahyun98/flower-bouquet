@@ -62,14 +62,14 @@
 .builder__undo svg { width: 17px; height: 17px; }
 
 /* ── 탭 ── */
-/* 아래 패널: 둥근 위 모서리 + 위쪽 그림자로 미리보기와 구분 */
+/* 아래 패널: 둥근 위 모서리 + 얇은 선으로 미리보기와 구분 */
 .builder__sheet {
   position: relative; z-index: 1;
   flex: none;
   display: flex; flex-direction: column;
   border-radius: 24px 24px 0 0;
   background: var(--color-card);
-  box-shadow: 0 -8px 28px rgba(var(--color-shadow), 0.07), 0 -1px 0 rgba(var(--color-shadow), 0.04);
+  box-shadow: 0 0 0 1px var(--color-line);   /* 번지는 그림자 대신 얇은 선: 위쪽 배경색이 그대로 유지됨 */
   padding-top: 6px;
 }
 .builder__tabs {

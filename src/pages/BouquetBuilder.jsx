@@ -24,7 +24,7 @@ const DEV = (() => {
     return sessionStorage.getItem('dev') === '1';
   } catch { return false; }
 })();
-const PREVIEW_BG = { background: `url(${import.meta.env.BASE_URL}images/ui/bg-light.png) 0 0 / 100% 100%` };
+const PREVIEW_BG = { background: `url(${import.meta.env.BASE_URL}images/ui/bg-warm.png) 0 0 / 100% 100%` };   // 페이지 배경(#FAF8F5)과 같은 색: 패널 둥근 모서리 뒤로 같은 색이 보이게
 
 const TABS = [
   { id: 'flower', label: '꽃' },
